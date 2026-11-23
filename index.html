@@ -1,1402 +1,1404 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-HK">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>福岡・九州北部 8日7夜｜2026.12.05–12.12</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2324425f'/%3E%3Cpath d='M50 12 L57 36 L77 28 L69 49 L90 55 L69 64 L77 85 L56 75 L50 95 L44 75 L23 85 L31 64 L10 55 L31 49 L23 28 L43 36 Z' fill='%23d9a05b'/%3E%3C/svg%3E">
-<style>
-  :root{
-    --paper:#f7f3ea;
-    --paper-2:#efe8da;
-    --card:#fffdf8;
-    --ink:#1d2530;
-    --ink-2:#4a5563;
-    --ink-3:#7b8593;
-    --indigo:#24425f;
-    --indigo-2:#35597c;
-    --vermilion:#b23b2e;
-    --gold:#a98552;
-    --line:#e3d9c7;
-    --shadow:0 10px 30px rgba(36,66,95,.08);
-    --radius:18px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;
-    background:
-      radial-gradient(1200px 600px at 10% -10%, #fdfaf3 0%, rgba(253,250,243,0) 60%),
-      radial-gradient(900px 500px at 100% 0%, #f2ece1 0%, rgba(242,236,225,0) 55%),
-      var(--paper);
-    color:var(--ink);
-    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Hiragino Sans",system-ui,-apple-system,sans-serif;
-    line-height:1.75;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3,h4,.serif{
-    font-family:"Noto Serif TC","Songti TC","PMingLiU",Georgia,"Times New Roman",serif;
-    font-weight:600;
-    letter-spacing:.02em;
-  }
-  a{color:var(--indigo-2);text-decoration:none;border-bottom:1px solid rgba(53,89,124,.25)}
-  a:hover{color:var(--vermilion);border-bottom-color:rgba(178,59,46,.4)}
-  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>福岡・九州北部 8日7夜自駕行程（2026.12.05–12.12）</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --card: #ffffff;
+      --ink: #1f2421;
+      --muted: #646b66;
+      --accent: #b84a27;
+      --accent-dark: #93381b;
+      --accent-soft: #f9ece7;
+      --teal: #216869;
+      --teal-dark: #174c4d;
+      --teal-soft: #e6f3f3;
+      --sand: #e5e0d8;
+      --warn-bg: #fff8e6;
+      --warn-border: #e6b84c;
+      --ok-bg: #edf7f1;
+      --ok-border: #8ec9a6;
+      --ok-ink: #1d4d32;
+      --radius: 16px;
+      --shadow: 0 4px 16px rgba(31, 36, 33, 0.05);
+    }
 
-  /* ---------- HERO ---------- */
-  .hero{
-    position:relative;overflow:hidden;
-    background:linear-gradient(150deg,#1b3049 0%,#24425f 45%,#2f5578 100%);
-    color:#f6f1e6;
-    padding:58px 0 46px;
-  }
-  .hero svg.pattern{position:absolute;inset:0;width:100%;height:100%;opacity:.13}
-  .hero .wrap{position:relative;z-index:2}
-  .kicker{
-    display:inline-flex;align-items:center;gap:10px;
-    font-size:12px;letter-spacing:.32em;text-transform:uppercase;
-    color:#d9c7a3;border:1px solid rgba(217,199,163,.35);
-    padding:6px 14px;border-radius:999px;margin-bottom:22px;
-  }
-  .kicker i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
-  .hero h1{
-    font-size:clamp(30px,5.4vw,54px);line-height:1.18;margin:0 0 12px;
-    letter-spacing:.04em;
-  }
-  .hero h1 small{display:block;font-size:.42em;letter-spacing:.28em;color:#cdb98f;margin-bottom:10px;font-weight:500}
-  .hero p.lead{margin:0;color:#d8e1ea;font-size:15.5px;max-width:760px}
-  .dates{
-    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
-    margin-top:26px;font-family:"Noto Serif TC",Georgia,serif;
-  }
-  .dates .big{font-size:clamp(22px,3.4vw,30px);letter-spacing:.06em;color:#fff}
-  .dates .dash{width:34px;height:1px;background:rgba(255,255,255,.5);display:inline-block}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-  .chip{
-    font-size:12.5px;padding:6px 13px;border-radius:999px;
-    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
-    color:#e9eef3;letter-spacing:.05em;
-  }
-  .chip.warn{background:rgba(178,59,46,.22);border-color:rgba(255,160,140,.45);color:#ffd9cf}
-  .chip.ok{background:rgba(74,124,89,.28);border-color:rgba(150,200,160,.4);color:#d7f0dc}
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
 
-  /* ---------- NAV ---------- */
-  nav.toc{
-    position:sticky;top:0;z-index:40;
-    background:rgba(247,243,234,.92);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-  nav.toc .wrap::-webkit-scrollbar{display:none}
-  nav.toc a{
-    flex:0 0 auto;padding:14px 13px;font-size:13.5px;color:var(--ink-2);
-    border-bottom:2px solid transparent;border-radius:0;letter-spacing:.06em;
-  }
-  nav.toc a:hover,nav.toc a.on{color:var(--vermilion);border-bottom-color:var(--vermilion)}
-  nav.toc a.cta{color:var(--vermilion);font-weight:600}
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 18px; }
 
-  /* ---------- SECTIONS ---------- */
-  section{padding:52px 0 6px}
-  .sec-head{display:flex;align-items:flex-end;gap:16px;margin-bottom:24px;flex-wrap:wrap}
-  .sec-head .num{
-    font-family:Georgia,serif;font-size:12px;letter-spacing:.3em;color:var(--gold);
-    padding-bottom:6px;
-  }
-  .sec-head h2{margin:0;font-size:clamp(22px,3.2vw,30px);line-height:1.3}
-  .sec-head .sub{margin-left:auto;font-size:13px;color:var(--ink-3);padding-bottom:8px}
-  .rule{height:1px;background:linear-gradient(90deg,var(--line),rgba(227,217,199,0));margin-bottom:26px}
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #212929 0%, #322a27 55%, #422e25 100%);
+      color: #fff;
+      padding: 40px 0 32px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      color: #e8b69c;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    header h1 {
+      margin: 8px 0 12px;
+      font-size: clamp(24px, 4.2vw, 38px);
+      line-height: 1.2;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      color: #dcd6ce;
+      max-width: 780px;
+      margin: 0 0 18px;
+      font-size: 15px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.11);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .badge.ok {
+      background: rgba(33, 138, 92, 0.25);
+      border-color: rgba(110, 231, 183, 0.35);
+      color: #d1fae5;
+    }
 
-  /* ---------- ROUTE ---------- */
-  .route{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:22px 20px;box-shadow:var(--shadow);
-  }
-  .stop{position:relative;padding:0 14px}
-  .stop:not(:last-child):after{
-    content:"";position:absolute;right:-6px;top:16px;width:12px;height:1px;background:var(--line);
-  }
-  .stop .k{font-size:11px;letter-spacing:.22em;color:var(--gold)}
-  .stop .n{font-size:17px;font-family:"Noto Serif TC",serif;margin:2px 0 4px}
-  .stop .t{font-size:12.5px;color:var(--ink-3)}
-  .logic{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
-  .logic .item{
-    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;
-  }
-  .logic .item b{display:block;font-size:14.5px;margin-bottom:6px;color:var(--indigo)}
-  .logic .item p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.7}
+    /* Sticky Nav */
+    nav {
+      position: sticky; top: 0; z-index: 900;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--sand);
+    }
+    .nav-inner {
+      display: flex; align-items: center; gap: 6px;
+      padding: 10px 18px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    nav a:hover { background: var(--accent-soft); color: var(--accent); }
+    .print-btn {
+      margin-left: auto;
+      border: none;
+      background: var(--ink);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .print-btn:hover { background: var(--accent); }
 
-  .callout{
-    margin-top:18px;background:#fff8ee;border:1px solid #ecd9b8;border-left:4px solid var(--gold);
-    border-radius:10px;padding:14px 18px;font-size:13.5px;color:#6b5528;
-  }
-  .callout b{color:#4a3a18}
+    /* Main Sections */
+    main { padding: 32px 0 64px; }
+    section { margin-bottom: 48px; scroll-margin-top: 72px; }
+    .sec-head {
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+    }
+    .sec-num { font-size: 14px; font-weight: 900; color: var(--accent); }
+    .sec-head h2 { margin: 0; font-size: 22px; font-weight: 800; }
+    .sec-sub { font-size: 13px; color: var(--muted); margin-left: auto; }
 
-  /* ---------- KOYO ---------- */
-  .koyo-card{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:22px 24px 20px;box-shadow:var(--shadow);position:relative;
-  }
-  .koyo-legend{
-    display:flex;justify-content:flex-end;align-items:center;gap:7px;
-    font-size:11.5px;color:var(--vermilion);letter-spacing:.08em;margin-bottom:6px;
-  }
-  .koyo-legend i{
-    width:13px;height:11px;border-radius:2px;display:inline-block;
-    background:rgba(178,59,46,.10);border-left:1px dashed rgba(178,59,46,.55);border-right:1px dashed rgba(178,59,46,.55);
-  }
-  .koyo-rows{position:relative}
-  .koyo-rows:before{
-    content:"";position:absolute;top:0;bottom:0;
-    left:calc(68% + 51px);width:calc(14% - 22px);
-    background:rgba(178,59,46,.05);
-    border-left:1px dashed rgba(178,59,46,.38);
-    border-right:1px dashed rgba(178,59,46,.38);
-    pointer-events:none;z-index:0;
-  }
-  .koyo-axis{position:relative;margin:6px 0 4px 160px;height:24px;border-bottom:1px solid var(--line)}
-  .koyo-axis span{position:absolute;top:0;font-size:11.5px;color:var(--ink-3);transform:translateX(-50%)}
-  .koyo-row{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:10px;margin:10px 0}
-  .koyo-row .name{font-size:13.5px;color:var(--ink-2);line-height:1.4}
-  .koyo-row .name b{display:block;color:var(--ink);font-weight:600}
-  .track{position:relative;height:26px;background:#f1ebdf;border-radius:6px;overflow:hidden}
-  .bar{position:absolute;top:0;bottom:0;border-radius:6px;opacity:.85}
-  .bar.peak{opacity:1}
-  .band{
-    position:absolute;top:-14px;bottom:-14px;left:68%;width:14%;
-    background:rgba(178,59,46,.07);border-left:1px dashed rgba(178,59,46,.45);border-right:1px dashed rgba(178,59,46,.45);
-    z-index:0;pointer-events:none;
-  }
-  .band-label{font-size:11px;color:var(--vermilion);letter-spacing:.1em;margin-left:150px;margin-bottom:10px}
-  .koyo-note{font-size:12.5px;color:var(--ink-3);margin-top:12px;line-height:1.7}
+    /* Filter Pills */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid var(--sand);
+      background: #fff;
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .pill-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 
-  /* ---------- DAY ---------- */
-  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
-  .filters button{
-    font:inherit;font-size:12.5px;padding:7px 14px;border-radius:999px;cursor:pointer;
-    background:var(--card);border:1px solid var(--line);color:var(--ink-2);transition:.18s;
-  }
-  .filters button:hover{border-color:var(--gold);color:var(--ink)}
-  .filters button.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+    /* Interactive SVG Map */
+    .map-container {
+      position: relative;
+      background: #dcecf5;
+      border: 1px solid var(--sand);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      user-select: none;
+      touch-action: none;
+    }
+    #kyushu-svg {
+      display: block;
+      width: 100%;
+      height: 480px;
+      cursor: grab;
+    }
+    #kyushu-svg:active { cursor: grabbing; }
+    .map-controls {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 20;
+    }
+    .map-ctrl-btn {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(31,36,33,0.15);
+      background: rgba(255,255,255,0.94);
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: background 0.15s, color 0.15s;
+    }
+    .map-ctrl-btn:hover { background: var(--ink); color: #fff; }
+    .map-legend {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(4px);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      border: 1px solid rgba(0,0,0,0.08);
+      pointer-events: none;
+    }
 
-  .day{
-    display:grid;grid-template-columns:118px 1fr;gap:0;
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden;
-    transition:opacity .25s, filter .25s, transform .25s;
-  }
-  .day.dim{opacity:.28;filter:grayscale(.6)}
-  .day-side{
-    background:linear-gradient(180deg,#f3ecdd,#efe6d4);
-    border-right:1px solid var(--line);
-    padding:22px 14px;text-align:center;
-  }
-  .day-side .dow{font-size:11.5px;letter-spacing:.2em;color:var(--gold)}
-  .day-side .date{font-family:Georgia,serif;font-size:30px;line-height:1.1;color:var(--indigo);margin:4px 0 2px}
-  .day-side .mon{font-size:11.5px;color:var(--ink-3);letter-spacing:.12em}
-  .day-side .base{
-    margin-top:14px;font-size:11px;letter-spacing:.06em;color:var(--ink-2);
-    border-top:1px solid rgba(169,133,82,.28);padding-top:10px;line-height:1.5;
-  }
-  .day-main{padding:22px 24px 18px}
-  .day-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
-  .day-top h3{margin:0;font-size:20px}
-  .day-top .theme{font-size:12.5px;color:var(--ink-3);letter-spacing:.05em}
-  .tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
-  .tag{font-size:11px;padding:3px 9px;border-radius:999px;letter-spacing:.06em;border:1px solid transparent}
-  .t-koyo{background:#fbebe8;color:#a3352a;border-color:#f2d2cc}
-  .t-reki{background:#eef1f5;color:#4b5e73;border-color:#dbe3ec}
-  .t-food{background:#fbf3e2;color:#8a6420;border-color:#f0e0bd}
-  .t-nature{background:#eaf3ec;color:#3f6a4c;border-color:#d5e6da}
-  .t-night{background:#eceef7;color:#3d4a78;border-color:#d9ddef}
-  .t-heritage{background:#f3ede6;color:#75563a;border-color:#e6d9c9}
-  .t-shop{background:#f8ecf3;color:#8d4a6d;border-color:#eed7e3}
-  .t-move{background:#f1f2f3;color:#5c6672;border-color:#e2e5e8}
+    /* Floating Info Card inside Map */
+    .map-info-card {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      width: min(340px, calc(100% - 28px));
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--sand);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.16);
+      z-index: 30;
+      display: none;
+    }
+    .map-info-card.open { display: block; animation: popIn 0.18s ease-out; }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .mic-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .mic-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+    .mic-close {
+      border: none; background: #f1ede6; color: var(--ink);
+      width: 26px; height: 26px; border-radius: 8px;
+      font-weight: 800; cursor: pointer; flex-shrink: 0;
+    }
+    .mic-close:hover { background: var(--accent); color: #fff; }
+    .mic-title { font-size: 15px; font-weight: 800; margin: 2px 0 4px; line-height: 1.3; }
+    .mic-desc { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; line-height: 1.5; }
+    .mic-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 
-  .tl{list-style:none;margin:0;padding:0}
-  .tl li{position:relative;padding:0 0 14px 82px;font-size:13.8px}
-  .tl li:before{
-    content:"";position:absolute;left:64px;top:9px;width:7px;height:7px;border-radius:50%;
-    background:#fff;border:2px solid var(--gold);
-  }
-  .tl li:after{
-    content:"";position:absolute;left:67px;top:20px;bottom:0;width:1px;background:var(--line);
-  }
-  .tl li:last-child{padding-bottom:0}
-  .tl li:last-child:after{display:none}
-  .tl .tm{
-    position:absolute;left:0;top:0;width:56px;text-align:right;
-    font-family:Georgia,serif;font-size:12.5px;color:var(--ink-3);letter-spacing:.02em;
-  }
-  .tl b{font-weight:600;color:var(--ink)}
-  .tl .sub{color:var(--ink-2);font-size:13px}
-  .tl .note{display:block;margin-top:3px;font-size:12.3px;color:var(--ink-3)}
-  .drive{
-    display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--indigo-2);
-    background:#eef3f7;border:1px solid #dbe6ee;border-radius:999px;padding:2px 9px;margin-left:6px;
-  }
-  .day-foot{
-    margin-top:16px;padding-top:13px;border-top:1px dashed var(--line);
-    font-size:12.5px;color:var(--ink-2);display:flex;gap:10px;flex-wrap:wrap;
-  }
-  .day-foot .lbl{color:var(--gold);font-size:11px;letter-spacing:.18em;flex:0 0 auto;padding-top:2px}
+    /* SVG Route Animation */
+    .route-line {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 8 6;
+      animation: dashFlow 22s linear infinite;
+    }
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 280; }
+      to { stroke-dashoffset: 0; }
+    }
+    .map-pin { cursor: pointer; transition: transform 0.15s ease; }
+    .map-pin:hover circle.pin-bg { filter: brightness(1.15); }
 
-  /* ---------- OPTIONS ---------- */
-  .opt-bar{
-    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
-    background:#f1f7f2;border:1px solid #d8e8db;border-radius:12px;
-    padding:12px 16px;margin-bottom:16px;font-size:13px;color:var(--ink-2);
-  }
-  .opt-bar b{color:var(--vermilion);font-size:15px}
-  .opt-bar .btn{margin-left:auto}
-  .opt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .opt{
-    background:var(--card);border:1px solid var(--line);border-radius:16px;
-    padding:18px 18px 16px;display:flex;flex-direction:column;transition:.2s;
-  }
-  .opt.on{border-color:var(--vermilion);box-shadow:0 8px 24px rgba(178,59,46,.12)}
-  .opt-top{display:flex;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:.06em;color:var(--ink-3);margin-bottom:8px}
-  .opt-fit{color:#3f6a4c}
-  .opt h4{margin:0 0 6px;font-size:15.5px}
-  .opt p{margin:0 0 10px;font-size:12.8px;color:var(--ink-2);line-height:1.65;flex:1}
-  .opt-meta{font-size:11.5px;color:var(--ink-3);border-top:1px dotted var(--line);padding-top:8px;margin-bottom:10px}
-  .opt-btn{justify-content:center;font-size:12px;padding:7px 12px}
-  .opt.on .opt-btn{background:var(--vermilion);border-color:var(--vermilion)}
+    /* Grids & Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--sand);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .base-label { font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: 0.06em; }
+    .base-title { font-size: 16px; font-weight: 800; margin: 3px 0 6px; }
+    .base-desc { font-size: 13px; color: var(--muted); margin: 0; }
 
-  /* ---------- STAY ---------- */
-  .stay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .stay{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:22px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;
-  }
-  .stay .city{font-size:11px;letter-spacing:.22em;color:var(--gold)}
-  .stay h4{margin:4px 0 2px;font-size:18px}
-  .stay .nights{font-size:12.5px;color:var(--ink-3)}
-  .stay ul{margin:14px 0 0;padding-left:0;list-style:none}
-  .stay li{font-size:13px;color:var(--ink-2);padding:7px 0;border-bottom:1px dotted var(--line);line-height:1.6}
-  .stay li:last-child{border-bottom:0}
-  .stay li b{color:var(--ink);font-weight:600}
-  .price{font-size:12px;color:var(--vermilion);letter-spacing:.04em}
+    .callout {
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      border: 1px solid var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+    }
 
-  .airbnb-check ul{
-    margin:10px 0 0;padding:0;list-style:none;
-    display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;
-  }
-  .airbnb-check li{font-size:13px;line-height:1.65}
-  .airbnb-check li b{color:#8a3a2a}
+    /* Day Cards */
+    .day-card {
+      background: var(--card);
+      border: 1px solid var(--sand);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 135px 1fr;
+    }
+    .day-side {
+      background: #282d2b;
+      color: #fff;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .d-num { font-size: 11px; letter-spacing: 0.12em; opacity: 0.72; font-weight: 700; }
+    .d-date { font-size: 24px; font-weight: 900; line-height: 1.15; margin: 2px 0; }
+    .d-wk { font-size: 12px; font-weight: 700; color: #f0b89e; }
+    .d-stay {
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.16);
+      font-size: 12px;
+      color: #d8d4cd;
+    }
+    .day-body { padding: 18px 20px; }
+    .day-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed var(--sand);
+    }
+    .day-top h3 { margin: 0; font-size: 18px; font-weight: 800; }
+    .day-meta { font-size: 12.5px; color: var(--muted); display: block; margin-top: 2px; }
 
-  /* ---------- BUDGET ---------- */
-  .budget{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
-  .panel h4{margin:0 0 14px;font-size:15px;color:var(--indigo);letter-spacing:.06em}
-  .inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .field label{display:block;font-size:11.5px;color:var(--ink-3);margin-bottom:4px;letter-spacing:.04em}
-  .field input{
-    width:100%;font:inherit;font-size:14px;padding:8px 10px;border-radius:8px;
-    border:1px solid var(--line);background:#fffdf9;color:var(--ink);
-  }
-  .field input:focus{outline:2px solid rgba(36,66,95,.18);border-color:var(--indigo-2)}
-  .total{
-    margin-top:18px;padding-top:16px;border-top:1px solid var(--line);
-    display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;
-  }
-  .total .lbl{font-size:12px;color:var(--ink-3);letter-spacing:.14em}
-  .total .val{font-family:Georgia,serif;font-size:26px;color:var(--indigo)}
-  .total .per{font-size:12.5px;color:var(--ink-2);width:100%}
-  .bars{margin-top:6px}
-  .brow{display:grid;grid-template-columns:92px 1fr 86px;gap:10px;align-items:center;font-size:12px;margin:9px 0}
-  .brow .n{color:var(--ink-2)}
-  .btrack{height:8px;background:#f0eade;border-radius:99px;overflow:hidden}
-  .bfill{height:100%;border-radius:99px;background:linear-gradient(90deg,#b23b2e,#d08050)}
-  .bval{text-align:right;font-family:Georgia,serif;color:var(--ink-2)}
-  .disclaimer{font-size:11.5px;color:var(--ink-3);margin-top:14px;line-height:1.7}
+    .timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .stop-row {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .stop-row:hover { background: #faf8f4; border-color: var(--sand); }
+    .stop-time { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; color: var(--accent); font-size: 14px; padding-top: 2px; }
+    .stop-name { font-weight: 800; font-size: 15px; color: var(--ink); }
+    .stop-desc { font-size: 13.5px; color: var(--muted); margin: 3px 0 0; }
+    .stop-note {
+      margin-top: 7px;
+      font-size: 12.5px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: #faf8f4;
+      border: 1px solid var(--sand);
+      color: #3a3f3c;
+    }
+    .stop-note.booked { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-ink); font-weight: 600; }
 
-  /* ---------- CHECKLIST ---------- */
-  .check-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
-  .progress{flex:1;min-width:180px;height:8px;background:#ece4d6;border-radius:99px;overflow:hidden}
-  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4a7c59,#8bb08a);transition:width .3s}
-  .check-head .count{font-size:12.5px;color:var(--ink-3);font-family:Georgia,serif}
-  .groups{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .group{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 12px;box-shadow:var(--shadow)}
-  .group h4{margin:0 0 10px;font-size:14px;letter-spacing:.08em;color:var(--indigo)}
-  .group h4 .hint{font-weight:400;font-size:11.5px;color:var(--vermilion);letter-spacing:0;margin-left:6px}
-  .ck{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-bottom:1px dotted var(--line);cursor:pointer}
-  .ck:last-child{border-bottom:0}
-  .ck input{
-    appearance:none;-webkit-appearance:none;width:18px;height:18px;flex:0 0 18px;margin:3px 0 0;
-    border:1.5px solid #c9bda6;border-radius:5px;background:#fffdf8;cursor:pointer;position:relative;
-  }
-  .ck input:checked{background:var(--indigo);border-color:var(--indigo)}
-  .ck input:checked:after{
-    content:"";position:absolute;left:5px;top:1.5px;width:5px;height:10px;
-    border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg);
-  }
-  .ck span{font-size:13.2px;color:var(--ink-2);line-height:1.6}
-  .ck input:checked + span{color:var(--ink-3);text-decoration:line-through;text-decoration-color:rgba(123,133,147,.5)}
-  .ck input:checked + span small{text-decoration:none;opacity:.8}
-  .ck small{display:block;color:var(--ink-3);font-size:11.5px}
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .btn-sm {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 700;
+      padding: 5px 10px; border-radius: 8px;
+      border: none; text-decoration: none; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover { background: var(--teal-dark); }
+    .btn-teal-soft { background: var(--teal-soft); color: var(--teal); }
+    .btn-teal-soft:hover { background: var(--teal); color: #fff; }
+    .btn-accent-soft { background: var(--accent-soft); color: var(--accent); }
+    .btn-accent-soft:hover { background: var(--accent); color: #fff; }
+    .btn-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--bg); color: var(--ink); border: 1px solid var(--sand);
+    }
+    .btn-mono:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-  /* ---------- INFO ---------- */
-  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .info{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;
-    box-shadow:var(--shadow);
-  }
-  .info h4{margin:0 0 10px;font-size:14.5px;color:var(--indigo);display:flex;align-items:center;gap:8px}
-  .info h4 .dot{width:7px;height:7px;border-radius:50%;background:var(--vermilion);display:inline-block}
-  .info ul{margin:0;padding-left:18px;font-size:13.2px;color:var(--ink-2)}
-  .info li{margin:6px 0;line-height:1.65}
-  .info b{color:var(--ink)}
-  .warnbox{background:#fdf2ef;border-color:#f0d6cf}
-  .warnbox h4{color:var(--vermilion)}
-  .okbox{background:#f1f7f2;border-color:#d8e8db}
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: #fff;
+      border: 1px solid var(--sand);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--sand); }
+    th { background: #f1ede6; font-weight: 800; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    .mc-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; color: var(--accent); white-space: nowrap; }
 
-  table.risk{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-  table.risk th,table.risk td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-  table.risk th{background:#f3ecdd;font-weight:600;font-size:12px;letter-spacing:.08em;color:var(--ink-2)}
-  table.risk tr:last-child td{border-bottom:0}
-  table.risk td:first-child{font-weight:600;white-space:nowrap;color:var(--indigo)}
+    /* Notices */
+    .notice-card { border-radius: var(--radius); padding: 18px 20px; border: 1px solid var(--sand); background: #fff; box-shadow: var(--shadow); }
+    .notice-card.warn { background: var(--warn-bg); border-color: var(--warn-border); }
+    .notice-title { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; margin: 0 0 10px; }
+    .notice-card ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+    .notice-card li { margin-bottom: 6px; }
+    .tel-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 10px; border-radius: 10px; background: var(--bg); border: 1px solid var(--sand);
+      margin-bottom: 8px; font-size: 13.5px;
+    }
+    .tel-row.urgent { background: #fef2f2; border-color: #fecaca; }
+    .tel-link {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800; color: var(--teal); text-decoration: none;
+    }
+    .tel-pill {
+      display: inline-block; background: #dc2626; color: #fff;
+      padding: 2px 9px; border-radius: 6px; font-family: monospace; font-weight: 800;
+      text-decoration: none; font-size: 12.5px; margin-left: 6px;
+    }
 
-  footer{margin-top:56px;padding:30px 0 46px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12px}
-  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    /* Japanese Point-and-Show Cards */
+    .jp-card {
+      text-align: left;
+      background: #fff;
+      border: 1px solid var(--sand);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s, border-color 0.15s;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .jp-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .jp-cat { font-size: 11px; font-weight: 800; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 999px; }
+    .jp-main { font-size: 18px; font-weight: 900; color: var(--ink); margin: 8px 0 4px; line-height: 1.35; }
+    .jp-sub { font-size: 12.5px; color: var(--muted); }
 
-  .btn{
-    display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:12.5px;
-    padding:8px 15px;border-radius:999px;cursor:pointer;
-    background:var(--indigo);color:#fff;border:1px solid var(--indigo);
-  }
-  .btn.ghost{background:transparent;color:var(--indigo);}
-  .btn:hover{opacity:.9}
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(20, 24, 22, 0.94);
+      display: none; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff; color: var(--ink);
+      width: 100%; max-width: 720px;
+      border-radius: 24px;
+      border: 4px solid var(--accent);
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+    }
+    .modal-jp { font-size: clamp(26px, 5vw, 44px); font-weight: 900; line-height: 1.3; margin: 18px 0 12px; }
+    .modal-zh { font-size: 17px; font-weight: 700; color: var(--muted); margin-bottom: 24px; }
+    .modal-close {
+      border: none; background: var(--ink); color: #fff;
+      font-size: 16px; font-weight: 800;
+      padding: 12px 36px; border-radius: 14px; cursor: pointer;
+    }
+    .modal-close:hover { background: var(--accent); }
 
-  .top-note{
-    display:flex;gap:10px;align-items:flex-start;
-    background:#fff8ee;border:1px solid #ecd9b8;border-radius:12px;padding:13px 16px;
-    font-size:12.8px;color:#6b5528;margin-top:18px;
-  }
-  .top-note b{color:#4a3a18}
+    /* Memo Pad */
+    .memo-form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .memo-form select, .memo-form input {
+      padding: 10px 12px; border-radius: 10px; border: 1px solid var(--sand);
+      background: var(--bg); font-size: 14px; font-family: inherit;
+    }
+    .memo-form input { flex: 1; min-width: 200px; background: #fff; }
+    .memo-add-btn {
+      border: none; background: var(--accent); color: #fff;
+      font-weight: 800; font-size: 14px; padding: 10px 18px;
+      border-radius: 10px; cursor: pointer;
+    }
+    .memo-add-btn:hover { background: var(--accent-dark); }
+    .memo-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .memo-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 12px; border: 1px solid var(--sand); background: #fff;
+    }
+    .memo-item.done { opacity: 0.6; background: var(--bg); }
+    .memo-item.done .memo-text { text-decoration: line-through; }
+    .memo-label { display: flex; align-items: center; gap: 10px; flex: 1; cursor: pointer; font-size: 14px; }
+    .memo-tag { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: var(--bg); border: 1px solid var(--sand); white-space: nowrap; }
+    .memo-del { border: none; background: transparent; cursor: pointer; font-size: 15px; padding: 4px 8px; border-radius: 6px; }
+    .memo-del:hover { background: #fee2e2; }
 
-  @media(max-width:860px){
-    .route{grid-template-columns:1fr}
-    .stop:not(:last-child):after{display:none}
-    .logic,.stay-grid,.groups,.info-grid,.budget,.opt-grid{grid-template-columns:1fr}
-    .airbnb-check ul{grid-template-columns:1fr}
-    .day{grid-template-columns:1fr}
-    .day-side{display:flex;align-items:center;gap:12px;text-align:left;border-right:0;border-bottom:1px solid var(--line);padding:14px 20px}
-    .day-side .date{font-size:24px;margin:0}
-    .day-side .base{margin:0 0 0 auto;border-top:0;padding-top:0;text-align:right}
-    .koyo-axis{margin-left:0;height:22px}
-    .koyo-axis span:nth-child(1){transform:none}
-    .koyo-row{grid-template-columns:1fr}
-    .koyo-rows:before{display:none}
-    .inputs{grid-template-columns:1fr 1fr}
-    .brow{grid-template-columns:80px 1fr 74px}
-  }
-  @media(max-width:520px){
-    section{padding:38px 0 4px}
-    .day-main{padding:18px 18px 16px}
-    .tl li{padding-left:70px}
-    .tl li:before{left:52px}
-    .tl li:after{left:55px}
-    .tl .tm{width:44px;font-size:11.5px}
-    .inputs{grid-template-columns:1fr}
-    .hero{padding:44px 0 36px}
-  }
-  @media print{
-    nav.toc,.filters,.btn,.top-note{display:none!important}
-    body{background:#fff}
-    .hero{background:#24425f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .day,.panel,.stay,.group,.info,.koyo-card{box-shadow:none;break-inside:avoid}
-    section{padding:20px 0 0}
-  }
-</style>
+    /* Toast */
+    #toast {
+      position: fixed; bottom: 24px; left: 50%;
+      transform: translate(-50%, 16px);
+      background: var(--ink); color: #fff;
+      padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 3000;
+      white-space: nowrap;
+    }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    footer {
+      border-top: 1px solid var(--sand);
+      padding: 24px 18px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 720px) {
+      .day-card { grid-template-columns: 1fr; }
+      .day-side { flex-direction: row; align-items: center; padding: 14px 16px; }
+      .d-stay { margin-top: 0; padding-top: 0; border-top: none; text-align: right; }
+      #kyushu-svg { height: 370px; }
+      .sec-sub { margin-left: 0; width: 100%; }
+    }
+
+    @media print {
+      .no-print, nav, .filter-bar, .map-controls, .map-info-card, #jp-cards, #memo-pad, #toast { display: none !important; }
+      body { background: #fff; }
+      .day-card, .card, .notice-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
 </head>
 <body>
 
-<header class="hero">
-  <svg class="pattern" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <g id="leaf">
-        <path d="M50 4 L58 30 L79 21 L71 44 L94 50 L71 60 L79 83 L57 72 L50 96 L43 72 L21 83 L29 60 L6 50 L29 44 L21 21 L42 30 Z"/>
-      </g>
-    </defs>
-    <g fill="#e8d9ba">
-      <use href="#leaf" x="80" y="20" transform="scale(.9)"/>
-      <use href="#leaf" x="420" y="-10" transform="scale(1.15)"/>
-      <use href="#leaf" x="760" y="40" transform="scale(.8)"/>
-      <use href="#leaf" x="1010" y="-6" transform="scale(1.05)"/>
-      <use href="#leaf" x="250" y="250" transform="scale(.7)"/>
-      <use href="#leaf" x="620" y="230" transform="scale(.95)"/>
-      <use href="#leaf" x="900" y="270" transform="scale(.65)"/>
-      <use href="#leaf" x="1120" y="200" transform="scale(.85)"/>
-    </g>
-    <g stroke="#9fb6c9" stroke-width="1" fill="none" opacity=".5">
-      <path d="M0 340 Q150 320 300 340 T600 340 T900 340 T1200 340"/>
-      <path d="M0 370 Q150 350 300 370 T600 370 T900 370 T1200 370"/>
-    </g>
-  </svg>
-  <div class="wrap">
-    <div class="kicker"><i></i>FUKUOKA · KARATSU · ITOJIMA · YUFUIN · KOKURA</div>
-    <h1><small>紅葉・溫泉・關門海峽</small>福岡・九州北部<br>8 日 7 夜</h1>
-    <p class="lead">四個大人、三個住宿地點、一部車。博多 3 晚（秋月 だんごあん、呼子朝市、糸島產直、市內紅葉）→ 由布院 2 晚溫泉（日田豆田町、別府地獄）→ 小倉 2 晚（門司港、下關唐戶市場）→ 福岡機場。一條環線零折返，主要移動約 5 小時 40 分。同行有長者，全程以「少樓梯、多坐低」為原則。</p>
-    <div class="dates">
-      <span class="big">2026.12.05</span><span class="dash"></span><span class="big">12.12</span>
-      <span style="font-size:12px;letter-spacing:.2em;color:#b9c8d6">SAT — SAT</span>
-    </div>
-    <div class="chips">
-      <span class="chip">4 成人 · 有長者</span>
-      <span class="chip">自駕 · 8 人座</span>
-      <span class="chip">3 基地 / 7 晚</span>
-      <span class="chip">秋月 だんごあん</span>
-      <span class="chip">呼子朝市</span>
-      <span class="chip">門司港 · 下關</span>
-      <span class="chip">紅葉 2 點</span>
-      <span class="chip ok">環線 · 零折返</span>
-      <span class="chip warn">少樓梯 · 多休息</span>
-    </div>
-  </div>
-</header>
+  <div id="toast">✅ 已複製</div>
 
-<nav class="toc">
-  <div class="wrap">
-    <a href="#logic" class="on">路線思路</a>
-    <a href="#koyo">紅葉時間軸</a>
-    <a href="#itinerary">逐日行程</a>
-    <a href="#options">行程選項</a>
-    <a href="#stay">住宿</a>
-    <a href="#budget">費用試算</a>
-    <a href="#booking">預訂清單</a>
-    <a href="#info">自駕須知</a>
-    <a href="#risk">應變</a>
-    <a href="#print" class="cta" onclick="window.print();return false;">列印 / 存 PDF</a>
-  </div>
-</nav>
-
-<main class="wrap">
-
-<!-- ============ 思路 ============ -->
-<section id="logic">
-  <div class="sec-head">
-    <span class="num">01</span>
-    <h2>路線思路</h2>
-    <span class="sub">三基地 · 一個方向走完 · 零折返</span>
-  </div>
-  <div class="rule"></div>
-
-  <div class="route">
-    <div class="stop">
-      <div class="k">BASE 01</div>
-      <div class="n">博多</div>
-      <div class="t">12/5 – 12/8 · 3 晚<br>秋月 / 呼子朝市 / 伊都菜彩 / 市內紅葉</div>
-    </div>
-    <div class="stop">
-      <div class="k">BASE 02</div>
-      <div class="n">由布院</div>
-      <div class="t">12/8 – 12/10 · 2 晚<br>日田豆田町 / 溫泉 / 金鱗湖 / 別府地獄</div>
-    </div>
-    <div class="stop">
-      <div class="k">BASE 03</div>
-      <div class="n">小倉</div>
-      <div class="t">12/10 – 12/12 · 2 晚<br>門司港 / 下關 / 皿倉山</div>
-    </div>
-    <div class="stop">
-      <div class="k">EXIT</div>
-      <div class="n">福岡機場</div>
-      <div class="t">12/12 · 72–80 km<br>1 小時 15 分</div>
+  <!-- Full-Screen Japanese Modal -->
+  <div id="jp-modal" class="modal-backdrop no-print" onclick="closeJpModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <span id="modal-cat" class="jp-cat"></span>
+      <div id="modal-jp" class="modal-jp"></div>
+      <div id="modal-zh" class="modal-zh"></div>
+      <button class="modal-close" onclick="closeJpModal()">✕ 關閉</button>
     </div>
   </div>
 
-  <div class="logic">
-    <div class="item">
-      <b>① 三個基地，一路向北唔走回頭路</b>
-      <p>機場 → 秋月 → 博多（3 晚）→ 由布院（2 晚）→ 小倉（2 晚）→ 機場。<b>朝倉 → 福岡市 → 大分 → 北九州 → 機場</b>，地圖上就係一個順時針環，秋月只係機場出嚟嘅一段小彎（來回多 1 小時 40 分）。搬 2 次酒店，行李只搬 2 次，唔使寄存、唔使返住同一間。</p>
-    </div>
-    <div class="item">
-      <b>② 總車程約 7 小時 25 分（舊案 12 小時）</b>
-      <p>最長一段 <b>2 小時 25 分</b>（Day 4 博多 → 太宰府 → 日田豆田町 → 由布院，含 1 小時 15 分老街停留）；純揸車最快一段係 由布院 → 小倉 1 小時 45 分（東九州道）。舊案 由布院 → 長崎 要 3 個半至 4 個鐘山路，4 位長者坐咁耐本身已經係風險。新案剷走呢段，全程冇一段超過 2 小時 30 分。</p>
-    </div>
-    <div class="item">
-      <b>③ 紅葉兩個點，全部平坦</b>
-      <p>舞鶴公園・大濠公園（12/7，市內，行完返酒店）同 太宰府天満宮（12/8，<b>去由布院順路</b>，境內免費借輪椅、有無障礙參拜路線）。千如寺、大興善寺呢類山寺樓梯多，直接剔走。</p>
-    </div>
-  </div>
-
-  <div class="top-note" style="background:#f1f7f2;border-color:#d8e8db">
-    <span>✈️</span>
-    <div><b>航班已定：</b>去程 12/5 <b>HB2386 08:40 HKG → 13:00 FUK</b>；回程 12/12 <b>HB309 13:45 FUK → 16:50 HKG</b>。所以 Day 1 下午落機（15:30 前到酒店）、Day 8 <b>09:45 由小倉出車</b>、10:50 入油、11:00 還車、11:30 counter，離起飛 2 小時 15 分 —— 唔使天未光起身，但都唔好加插行程。</div>
-  </div>
-
-  <div class="top-note" style="background:#eef4fb;border-color:#d3e2f2">
-    <span>✅</span>
-    <div><b>已訂確認：</b>租車 <b>Budget 福岡機場出發航站樓店</b>（預約號 140821738）Serena 同等級 8 人車，<b>12/5 14:00 取 → 12/12 11:00 還</b>，連免責補償＋ETC 卡合共 <b>¥100,730</b>（雪胎待確認）。博多 3 晚 <b>Rakuten STAY 福岡薬院</b>（無停車場，泊隔壁 タイムズ白金2丁目 ¥900／24 小時）；由布院 2 晚 <b>金鱗湖温泉宿 響</b>（一棟貸、免費 1 車位、私人源泉風呂、素泊）。</div>
-  </div>
-
-  <div class="top-note" style="background:#fdf2ef;border-color:#f0d6cf">
-    <span>⚠️</span>
-    <div><b>だんごあん（秋月）三個限制，訂之前要知：</b><br>
-    ① <b>冬季（12 月）只開週六日，而且要預約</b>；定休星期三。所以你 12/8（二）＝一定閉店，12/9（三）定休 —— 全個行程只有 <b>12/5（六）</b>同 <b>12/6（日）</b>可行，已安排 12/5 落機順路去。<br>
-    ② 官方寫<b>例年 3 月中～12 月上旬</b>營業，12/5 係尾段，<b>出發前一星期要打電話 0946-25-0506 確認</b>。<br>
-    ③ 電視／IG 見到嘅<b>溪流川床係 7 月中–9 月初限定</b>，12 月冇川床，坐室內／テラス，景觀會打折扣。週末排隊 1–2 小時係常態，15:45 到通常已散。</div>
-  </div>
-
-  <div class="top-note">
-    <span>🕘</span>
-    <div><b>每日 09:00 出門口：</b>全部日程已按「09:00 出發」排。唯一例外係 Day 5 金鱗湖晨霧（07:30，行 <b>1 分鐘</b>就返屋企食早餐，因為住正湖邊），同 Day 8 回程日 09:45 出車（趕 13:45 航班）。</div>
-  </div>
-</section>
-
-<!-- ============ 紅葉 ============ -->
-<section id="koyo">
-  <div class="sec-head">
-    <span class="num">02</span>
-    <h2>紅葉時間軸</h2>
-    <span class="sub">11 月 – 12 月 · 見頃預測</span>
-  </div>
-  <div class="rule"></div>
-
-  <div class="koyo-card">
-    <div class="koyo-legend"><i></i>旅行期間 12/05 – 12/12</div>
-    <div class="koyo-axis">
-      <span style="left:0%">11/01</span>
-      <span style="left:30%">11/15</span>
-      <span style="left:60%">11/30</span>
-      <span style="left:80%">12/10</span>
-      <span style="left:100%">12/20</span>
-    </div>
-
-    <div class="koyo-rows">
-    <div class="koyo-row">
-      <div class="name"><b>舞鶴公園・大濠公園</b>福岡市 · 12/7 去 · 平坦</div>
-      <div class="track">
-        <div class="bar" style="left:48%;width:30%;background:#d9a05b"></div>
-        <div class="bar peak" style="left:56%;width:20%;background:#b23b2e"></div>
+  <!-- Header -->
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">FUKUOKA · KARATSU · ITOSHIMA · YUFUIN · KOKURA · SHIMONOSEKI</div>
+      <h1>福岡・九州北部 8 日 7 夜自駕行程</h1>
+      <p class="lead">
+        四位成人（同行有長者）、三個住宿基地、一部 8 人座自駕車。博多 3 晚 → 由布院 2 晚溫泉 → 小倉 2 晚 → 福岡機場。順時針環線零折返，全程貫徹「少樓梯、多坐低、唔趕路」原則。
+      </p>
+      <div class="badges">
+        <span class="badge">📅 2026.12.05 (六) – 12.12 (六)</span>
+        <span class="badge">✈️ 去 HB2386 08:40→13:00 / 回 HB309 13:45→16:50</span>
+        <span class="badge">🚗 Budget Serena 8人車（#140821738｜¥100,730｜含免責+ETC｜無雪胎）</span>
+        <span class="badge ok">🔥 已訂：12/9 啓修庵（#SE8880144）</span>
       </div>
     </div>
+  </header>
 
-    <div class="koyo-row">
-      <div class="name"><b>太宰府天満宮</b>太宰府 · 12/8 去 · 平坦＋輪椅</div>
-      <div class="track">
-        <div class="bar" style="left:28%;width:44%;background:#d9a05b"></div>
-        <div class="bar peak" style="left:40%;width:26%;background:#b23b2e"></div>
-      </div>
+  <!-- Sticky Navigation -->
+  <nav class="no-print">
+    <div class="wrap nav-inner">
+      <a href="#map-section">🗺️ 互動地圖</a>
+      <a href="#bases">🏨 基地與預訂</a>
+      <a href="#itinerary">📋 逐日行程</a>
+      <a href="#mapcode-sheet">🚗 MapCode速查</a>
+      <a href="#notices">⚠️ 注意事項</a>
+      <a href="#jp-cards">🗣️ 指指點點日文卡</a>
+      <a href="#memo-pad">📝 備忘錄/手信</a>
+      <button class="print-btn" onclick="window.print()">🖨️ 列印 / 存 PDF</button>
     </div>
+  </nav>
 
-    <div class="koyo-row">
-      <div class="name"><b>秋月城跡・黑門</b>朝倉 · 12/5 去 · 平坦</div>
-      <div class="track">
-        <div class="bar" style="left:34%;width:34%;background:#d9a05b"></div>
-        <div class="bar peak" style="left:44%;width:20%;background:#b23b2e"></div>
-      </div>
-    </div>
+  <main class="wrap">
 
-    <div class="koyo-row">
-      <div class="name"><b>友泉亭公園</b>Plan B · 平坦日式庭園</div>
-      <div class="track">
-        <div class="bar" style="left:38%;width:32%;background:#8a9a6b"></div>
-        <div class="bar peak" style="left:48%;width:20%;background:#5f7a4a"></div>
-      </div>
-    </div>
-
-    </div>
-
-    <div class="koyo-note">
-      ⚠️ 主要兩個紅葉點（再加順路嘅秋月），全部平坦：<b>舞鶴公園・大濠公園</b>（12/7，銀杏＋紅葉，長椅多、有洗手間）同 <b>太宰府天満宮</b>（12/8，紅葉＋銀杏，境內免費借輪椅、有無障礙參拜路線）。太宰府本身就在 博多 → 由布院 的路上，唔使專登兜。12 月屬尾段，樹上未必最紅；出發前 3 日查 <b>tenki.jp/koyo</b>。如果舞鶴落葉，改 <b>友泉亭公園</b>（平坦日式庭園）。<br>
-      🍁 另外加咗 <b>秋月城跡・黑門</b>（12/5 落機順路去）—— 2026 見頃預測 <b>11/28</b>，你 12/5 到係尾聲，當「城下町散步＋紅葉殘景」睇，唔好當滿開。
-    </div>
-  </div>
-</section>
-
-<!-- ============ 行程 ============ -->
-<section id="itinerary">
-  <div class="sec-head">
-    <span class="num">03</span>
-    <h2>逐日行程</h2>
-    <span class="sub">點標籤可以篩選</span>
-  </div>
-  <div class="rule"></div>
-
-  <div class="filters" id="filters">
-    <button class="on" data-f="all">全部</button>
-    <button data-f="koyo">紅葉</button>
-    <button data-f="reki">歷史</button>
-    <button data-f="food">美食</button>
-    <button data-f="nature">自然</button>
-    <button data-f="night">夜景</button>
-    <button data-f="shop">購物</button>
-  </div>
-
-  <!-- DAY 1 -->
-  <article class="day" id="day1" data-tags="night food move">
-    <div class="day-side">
-      <div class="dow">SAT</div>
-      <div class="date">12/05</div>
-      <div class="mon">DAY 1</div>
-      <div class="base">住 博多<br>3 晚</div>
-    </div>
-    <div class="day-main">
-      <div class="day-top"><h3>抵達福岡 → 秋月 → 博多</h3><span class="theme">13:00 落機 · 繞去朝倉食嘢</span></div>
-      <div class="tags"><span class="tag t-move">抵達</span><span class="tag t-food">秘境茶屋</span><span class="tag t-koyo">紅葉</span></div>
-      <ul class="tl">
-        <li><span class="tm">13:00</span><b>福岡機場 FUK 抵達（HB2386）</b><span class="sub">國際線 T1；機場細，通關快，預留 45 分鐘入境＋取行李。</span></li>
-        <li><span class="tm">14:00</span><b>取車：Budget 福岡機場出發航站樓店（預約號 140821738）</b><span class="sub">國際線 1F 租車 counter 報到 → 接駁車約 5 分鐘到店（榎田 2-7-3）→ 驗車；車型 Serena 同等級 8 人車</span><span class="note">已包免責補償 + 標準附加安全方案 + ETC 卡（¥330），總額 <b>¥100,730</b>；<b>雪胎（スタッドレス）未確認，要打 092-710-5922 問</b>。交車前繞車拍片記錄花痕；ETC 卡還車要交回。</span></li>
-        <li><span class="tm">14:45</span><b>出發 秋月（朝倉市）</b><span class="sub">福岡都市高速 → 太宰府IC → 九州道 → 鳥栖JCT → 大分道 → 甘木IC → 県道66号</span><span class="drive">🚗 1 小時 · 約 48 km</span><span class="note">機場本身在福岡市東邊，所以去秋月比入博多市區只多 40 分鐘 —— 呢段係全程唯一順路嘅位。</span></li>
-        <li><span class="tm">15:45</span><b>だんごあん（秋月野鳥）</b><span class="sub">山女魚（ヤマメ）塩焼き ¥800、だんご汁 ¥700（10 月–5 月限定）、二色串だんご ¥320；古処鶏串焼 ¥600</span><span class="note">⚠️ <b>週六最後點餐 16:00、17:00 收</b> — 一坐低即刻落單。泊車 50 位，泊完行 3 分鐘，<b>有斜坡同爛路，長者要著好行嘅鞋、慢慢行</b>。座位先到先得、唔接受預約（冬天要電話確認）。</span></li>
-        <li><span class="tm">16:30</span><b>秋月城下町 · 秋月城跡黑門</b><span class="sub">「筑前小京都」城下町，黑門紅葉係福岡代表畫面；街道平坦，行 30–40 分鐘</span><span class="note">2026 見頃預測 11/28，你到嘅時候係<b>尾聲</b>，樹上未必最紅，但城下町本身好行好影。</span></li>
-        <li><span class="tm">17:00</span><b>廣久葛本舗（秋月老舖葛餅）</b><span class="sub">同一條街，200 幾年歷史嘅本葛餅老舖；本葛餅＋抹茶，坐低食順便歇腳</span><span class="note">同 だんごあん 完全同一個鎮，行過去幾分鐘 —— 呢個係「零成本加遊」，唔使遷就任何行程。</span></li>
-        <li><span class="tm">17:15</span><b>出發博多</b><span class="sub">甘木IC → 大分道 → 九州道 → 福岡都市高速</span><span class="drive">🚗 1 小時</span></li>
-        <li><span class="tm">18:20</span><b>到薬院 · 泊車</b><span class="sub">泊「タイムズ白金2丁目」（白金 2-7，酒店隔壁；24 小時上限 ¥900，車高限制 2.1m）</span><span class="note">Rakuten STAY 福岡薬院 <b>冇停車場</b>，一定要泊呢個場；38 位、唔可以預約。</span></li>
-        <li><span class="tm">18:40</span><b>Rakuten STAY 福岡薬院 自助 check-in</b><span class="sub">入口平板＋視像客服，要預約號、全體住客資料、簽名；最後 check-in 22:00</span><span class="note">PIN／房號電郵未到就打 +81 50-1725-2914。</span></li>
-        <li><span class="tm">19:30</span><b>晚餐：中洲屋台 / 博多もつ鍋</b><span class="sub">屋台 12 月好凍，坐戶外要著夠；想舒服就食もつ鍋。</span><span class="note">如果秋月食得太飽，可以只食軽食；博多駅「光之街」燈飾改 12/7 晚睇（配合天神購物）。</span></li>
-      </ul>
-      <div class="day-foot"><span class="lbl">移動</span>機場 → 秋月 <span class="drive">🚗 48 km · 1 小時</span>　秋月 → 博多 <span class="drive">🚗 45 km · 1 小時</span></div>
-      <div class="day-foot"><span class="lbl">Plan B</span>如果航班 delay 超過 30 分鐘（14:45 仍未上到高速）→ <b>直接放棄秋月，返博多 check-in</b>，改 12/6 早上 09:00 去（10:00 開門第一批，唔使排）；代價係要放棄糸島。</div>
-    </div>
-  </article>
-
-  <!-- DAY 2 -->
-  <article class="day" id="day2" data-tags="food nature shop">
-    <div class="day-side">
-      <div class="dow">SUN</div>
-      <div class="date">12/06</div>
-      <div class="mon">DAY 2</div>
-      <div class="base">住 博多<br>即日來回</div>
-    </div>
-    <div class="day-main">
-      <div class="day-top"><h3>呼子朝市 · 伊都菜彩 · 二見ヶ浦 · UOVO</h3><span class="theme">全日自駕 · 約 118 km</span></div>
-      <div class="tags"><span class="tag t-food">朝市</span><span class="tag t-nature">自然</span><span class="tag t-food">美食</span><span class="tag t-shop">購物</span></div>
-      <ul class="tl">
-        <li><span class="tm">09:00</span><b>薬院出發</b><span class="sub">福岡都市高速（天神北）→ 西九州道 → 唐津，一路高速。</span><span class="drive">🚗 1 小時 15 分</span></li>
-        <li><span class="tm">10:15</span><b>呼子朝市（日本三大朝市）</b><span class="sub">7:30–12:00，星期日約 70 檔（平日約 50 檔）；即場食 いか天、炭燒サザエ，買魷魚一夜干</span><span class="note">泊「呼子朝市駐車場」免費 29 位（早去先有位），滿咗泊「呼子臨港駐車場」128 位 ¥100／小時。朝市通り全程平路，輪椅／拐杖行得。12 月係松葉蟹季，朝市 7:30 開；10:15 到仲有蟹，但想揀靚貨就要快，落車先去蟹檔。</span></li>
-        <li><span class="tm">11:35</span><b>午餐：呼子 いか活き造り</b><span class="sub">河太郎、萬坊；透明魷魚刺身＋魷魚燒賣，¥2,500–4,000／人</span><span class="note">要行樓梯嘅店就跳過；訂位時講明有長者，要求一樓檯。</span></li>
-        <li><span class="tm">12:50</span><b>出發糸島</b><span class="sub">沿 202 号線海岸線南下，風景好，中途可以落車影相。</span><span class="drive">🚗 1 小時 5 分</span></li>
-        <li><span class="tm">13:55</span><b>JA糸島產直市場 伊都菜彩（買當地特產）</b><span class="sub">JA糸島直營，九州最大級產直所（9:00–18:00）：糸島溫室草莓／蔬菜、鮮魚、明太子、蜂蜜、地酒、加工食品，有現成禮盒</span><span class="note">大型免費停車場，唔使行遠；可要求保冷劑。停留約 45 分鐘。</span></li>
-        <li><span class="tm">15:00</span><b>桜井二見ヶ浦</b><span class="sub">海中白色鳥居＋夫婦岩，停車場行 2 分鐘就到，全程平坦</span><span class="drive">🚗 20 分</span><span class="note">風大，長者喺鳥居前影相就夠，唔需要行落沙灘。</span></li>
-        <li><span class="tm">15:40</span><b>櫻井神社</b><span class="sub">境內平坦、有樹蔭同長椅；同二見ヶ浦係同一個信仰系統</span><span class="drive">🚗 10 分</span></li>
-        <li><span class="tm">16:15</span><b>UOVO 糸島ファームハウス（サンセットロード）</b><span class="sub">天上卵布甸／軟雪糕／蛋三文治＋咖啡，坐 terrace 睇海；唔食正餐，停留約 45 分鐘</span><span class="drive">🚗 6 分</span><span class="note">星期日 9:00–18:00、L.O. 17:30，不接受訂位；16:00 後人流開始散，泊車免費（有第二停車場）。由二見ヶ浦只 0.9 km，日落約 17:10，terrace 向西啱啱好。排隊超過 20 分鐘就只買布甸／軟雪糕外帶，或者留返 12/7 去運河城 B1F 分店。</span></li>
-        <li><span class="tm">17:25</span><b>回博多</b><span class="sub">睇完日落先走，18:05 左右到酒店。</span><span class="drive">🚗 40 分</span></li>
-        <li><span class="tm">18:40</span><b>晚餐：博多 水炊き / 燒鳥</b><span class="sub">行去食，唔使再揸車。</span></li>
-      </ul>
-      <div class="day-foot"><span class="lbl">Plan B</span>唔食呼子いか（想食蠔）→ 朝市輕食後 12:30 直接去岐志漁港牡蠣小屋（中宮丸／日進丸，12 月星期日必須預約），之後只去二見ヶ浦。今日冇樓梯行程。</div>
-    </div>
-  </article>
-
-  <!-- DAY 3 -->
-  <article class="day" id="day3" data-tags="koyo nature food shop">
-    <div class="day-side">
-      <div class="dow">MON</div>
-      <div class="date">12/07</div>
-      <div class="mon">DAY 3</div>
-      <div class="base">住 博多<br>輕鬆日</div>
-    </div>
-    <div class="day-main">
-      <div class="day-top"><h3>福岡市內紅葉 · 天神購物</h3><span class="theme">紅葉 #1 · 儲力日 · 約 15 km</span></div>
-      <div class="tags"><span class="tag t-koyo">紅葉</span><span class="tag t-nature">公園</span><span class="tag t-shop">購物</span></div>
-      <ul class="tl">
-        <li><span class="tm">09:30</span><b>舞鶴公園・福岡城跡（紅葉）</b><span class="sub">銀杏＋紅葉，外圍全平坦、長椅多、有洗手間；泊車 ¥300 左右</span><span class="note">行 40 分鐘就夠，唔使上城跡石階。落葉就改<b>友泉亭公園</b>（車 10 分鐘，平坦日式庭園）。</span></li>
-        <li><span class="tm">10:40</span><b>大濠公園（銀杏並木）</b><span class="sub">環湖步道平路，行 30 分鐘；湖邊有茶室同長椅</span><span class="drive">🚗 5 分</span></li>
-        <li><span class="tm">11:50</span><b>午餐：天神 大名 一帶</b><span class="sub">博多一幸舎拉麵、天婦羅、或百貨公司餐廳（坐得舒服）</span><span class="drive">🚗 10 分</span></li>
-        <li><span class="tm">13:10</span><b>天神地下街 ＋ 博多運河城</b><span class="sub">全程室內，落雨都唔怕；藥妝、手信一次買齊</span></li>
-        <li><span class="tm">14:45</span><b>柳橋連合市場（博多の台所）</b><span class="sub">酒店行過去 5–8 分鐘；8:00–17:00、星期日休（12/7 星期一有開）；買明太子、乾貨</span><span class="note">住薬院嘅好處：比由博多駅行過去近好多。</span></li>
-        <li><span class="tm">16:00</span><b>回酒店休息</b><span class="sub">今晚要收拾行李，明日搬基地。</span></li>
-        <li><span class="tm">16:45</span><b>博多駅「光之街」＋天神燈飾</b><span class="sub">12 月全城點燈，博多駅前廣場同天神中央公園最集中；行完直接去食飯</span><span class="note">Day 1 去咗秋月冇睇燈飾，改今晚睇。想加 teamLab Forest（室內）就 14:00 去，17:30 出返嚟。</span></li>
-        <li><span class="tm">19:00</span><b>晚餐：水炊き（博多華味鳥等）</b><span class="sub">要訂位；食完早啲休息。</span></li>
-      </ul>
-      <div class="day-foot"><span class="lbl">體力</span>全程最輕鬆一日，只行 3 個點、市內短途。目的係為 12/8 搬基地同 12/9 別府全日儲力。</div>
-    </div>
-  </article>
-
-  <!-- DAY 4 -->
-  <article class="day" id="day4" data-tags="koyo reki food nature move">
-    <div class="day-side">
-      <div class="dow">TUE</div>
-      <div class="date">12/08</div>
-      <div class="mon">DAY 4</div>
-      <div class="base">住 由布院<br>2 晚溫泉</div>
-    </div>
-    <div class="day-main">
-      <div class="day-top"><h3>太宰府紅葉 → 日田豆田町 → 由布院</h3><span class="theme">紅葉 #2 · 搬基地 · 日田買嘢</span></div>
-      <div class="tags"><span class="tag t-koyo">紅葉</span><span class="tag t-reki">神社</span><span class="tag t-food">美食</span><span class="tag t-shop">購物</span><span class="tag t-nature">溫泉</span><span class="tag t-move">移動</span></div>
-      <ul class="tl">
-        <li><span class="tm">09:00</span><b>薬院 check-out（行李上車）</b><span class="sub">平板按 check-out（正式退房 10:00）；車泊太宰府駐車場，行李留車尾箱。</span><span class="drive">🚗 30 分</span></li>
-        <li><span class="tm">09:40</span><b>太宰府天満宮（紅葉＋銀杏）</b><span class="sub">參道、飛梅、太鼓橋；境內免費借輪椅，有無障礙參拜路線</span><span class="note">用無障礙路線繞過太鼓橋石階；本殿前有少量梯級，喺下面參拜都可以。參道食 梅ヶ枝餅（現烤）。</span></li>
-        <li><span class="tm">11:10</span><b>可選：九州国立博物館</b><span class="sub">太宰府站旁，室內全程電扶梯＋電梯；約 ¥700</span><span class="note">落雨或長者想坐低就好用；唔去就早啲出發。</span></li>
-        <li><span class="tm">12:00</span><b>午餐：太宰府參道</b><span class="sub">だざいふ うどん、梅ヶ枝餅、或 暖暮拉麵</span></li>
-        <li><span class="tm">12:50</span><b>出發日田（豆田町）</b><span class="sub">太宰府IC → 九州道 → 日田IC → 豆田町；全程高速＋5 分鐘市區</span><span class="drive">🚗 55 分</span></li>
-        <li><span class="tm">13:45</span><b>日田 豆田町（九州小京都）· 買當地特產</b><span class="sub">江戶天領商家街，重要傳統建造物群保存地區：<b>天領日田醬油、日田羊羹、日田下駄、小鹿田燒、柚子胡椒</b>；街上有 日田やきそば、千屋 鰻魚（LO 16:00）</span><span class="note">泊「豆田町上町通り駐車場」33 位 ¥200／60 分（或町營免費位）；老街全程平路、有長椅。停留約 1 小時 15 分。</span></li>
-        <li><span class="tm">15:00</span><b>出發由布院</b><span class="sub">日田 → 玖珠（国道 210）→ 由布院；山路風景好</span><span class="drive">🚗 1 小時</span><span class="note">⚠️ 12 月玖珠一帶可能結冰，慢行、預留多 15 分鐘。如 NEXCO 顯示「冬タイヤ規制」，改行 大分道（日田IC → 湯布院IC）多 20 分鐘但全高速。</span></li>
-        <li><span class="tm">16:15</span><b>金鱗湖温泉宿 響 check-in（一棟貸）</b><span class="sub">川上 1628，金鱗湖行 1 分鐘；免費車位 1 台、源泉かけ流し私人風呂 24 小時</span><span class="note">3LDK：1F 客廳／廚房，<b>3 間睡房全部在 2 樓</b>（長者要上落樓梯）。全館禁煙，有洗衣機。</span></li>
-        <li><span class="tm">16:45</span><b>イオン 湯布院店 補給</b><span class="sub">9:00–22:00，由布院駅旁 300m，有停車場；買兩日早餐＋晚餐食材</span><span class="drive">🚗 8 分</span><span class="note">呢間係<b>素泊</b>，冇一泊二食 —— 兩晚晚餐同兩朝早餐要自己搞。</span></li>
-        <li><span class="tm">17:40</span><b>湯の坪街道（可選）</b><span class="sub">行 10 分鐘，天黑前買手信；攰就直接返屋企浸溫泉。</span></li>
-        <li><span class="tm">18:30</span><b>晚餐：屋內煮食 / 湯の坪街道</b><span class="sub">廚房有 IH、微波爐、電飯煲、雪櫃（無調味料，要自己買）</span><span class="note">⚠️ <b>禁止燒肉、牛扒、火鍋、燒魚</b>等濃煙煮法，違反收 ¥50,000 特別清掃費；煮、蒸、微波、電子鍋都無問題。</span></li>
-      </ul>
-      <div class="day-foot"><span class="lbl">體力</span>搬基地日揸約 2 小時 25 分（含太宰府＋日田），係全程最長一段。太宰府同豆田町都係平路，唔使上石階。</div>
-    </div>
-  </article>
-
-  <!-- DAY 5 -->
-  <article class="day" id="day5" data-tags="nature food night">
-    <div class="day-side">
-      <div class="dow">WED</div>
-      <div class="date">12/09</div>
-      <div class="mon">DAY 5</div>
-      <div class="base">住 由布院<br>全日重點</div>
-    </div>
-    <div class="day-main">
-      <div class="day-top"><h3>金鱗湖晨霧 · 別府地獄</h3><span class="theme">溫泉日 · 來回約 50 km</span></div>
-      <div class="tags"><span class="tag t-nature">溫泉</span><span class="tag t-nature">地獄</span><span class="tag t-food">美食</span></div>
-      <ul class="tl">
-        <li><span class="tm">07:30</span><b>金鱗湖晨霧</b><span class="sub">12 月清晨湖面起霧，係由布院最出名嘅畫面；環湖 20 分鐘全程平路</span><span class="note">唔想起身都可以食完早餐先出去，09:30 前都仲有霧。<b>屋企行去 1 分鐘</b>（金鱗湖就在隔壁），唔使開車。</span></li>
-        <li><span class="tm">08:45</span><b>屋企早餐（自理）</b><span class="sub">前一晚喺イオン買定；廚房爐具餐具齊。</span></li>
-        <li><span class="tm">09:45</span><b>出發別府</b><span class="sub">由布院 → 別府，經由布岳山腳；山路平順</span><span class="drive">🚗 35 分</span></li>
-        <li><span class="tm">10:30</span><b>海地獄（別府地獄めぐり）</b><span class="sub">8:00–17:00 年中無休；鈷藍色熱泥池、大鬼蓮、足湯，環路平坦約 40 分鐘</span><span class="note">蒸氣位好熱，長者行外圈、影相就夠；入口有免費足湯，坐低浸腳休息。</span></li>
-        <li><span class="tm">11:30</span><b>血の池地獄（可選）</b><span class="sub">血紅色熱泥池，日本最古老地獄；離海地獄 5 分鐘車程</span><span class="note">7 個地獄有共通券 ¥2,200；行兩個就夠，唔好貪。</span></li>
-        <li><span class="tm">12:15</span><b>午餐：地獄蒸し工房 鉄輪</b><span class="sub">用 98°C 地獄蒸氣自己蒸海鮮、溫泉蛋、蔬菜；約 ¥1,500–2,500／人</span><span class="note">午市最旺，可能要排 20–30 分鐘；唔想排就食別府「とり天」。</span></li>
-        <li><span class="tm">13:45</span><b>湯けむり展望台 / 別府灣（可選）</b><span class="sub">揸車上去睇別府全景，唔使行；攰就跳過直接返由布院。</span></li>
-        <li><span class="tm">15:30</span><b>回由布院（順路イオン補給）</b><span class="drive">🚗 35 分</span><span class="note">今晚食材可以喺別府或途中超市買；返到由布院先去イオン（22:00 收）都得。</span></li>
-        <li><span class="tm">16:30</span><b>湯の坪街道 · 私人風呂</b><span class="sub">買手信（ロールケーキ、醬油屋），返屋企浸源泉風呂 —— 貸切，唔使同人迫。</span></li>
-        <li><span class="tm">18:30</span><b>晚餐：屋內煮食 / 外食</b><span class="sub">第二晚可以煮簡單啲；想出街食就早啲，湯の坪街道多數 18:00 前收。</span><span class="note">⚠️ 屋內禁燒肉／火鍋／燒魚（濃煙），詳見 Day 4 注意。</span></li>
-      </ul>
-      <div class="day-foot"><span class="lbl">Plan B</span>唔想揸車／落雨 → 全日留由布院：金鱗湖、湯の坪街道、由布院駅前足湯、山上咖啡店。或者改去<b>黒川溫泉</b>（車 1 小時 10 分，入湯手形 ¥1,500 任揀 3 個湯）。</div>
-    </div>
-  </article>
-
-  <!-- DAY 6 -->
-  <article class="day" id="day6" data-tags="reki food shop move">
-    <div class="day-side">
-      <div class="dow">THU</div>
-      <div class="date">12/10</div>
-      <div class="mon">DAY 6</div>
-      <div class="base">住 小倉<br>2 晚</div>
-    </div>
-    <div class="day-main">
-      <div class="day-top"><h3>由布院 → 小倉 · 小倉城</h3><span class="theme">搬基地 · 約 105 km · 1 小時 45 分</span></div>
-      <div class="tags"><span class="tag t-reki">歷史</span><span class="tag t-food">市場</span><span class="tag t-shop">購物</span><span class="tag t-move">移動</span></div>
-      <ul class="tl">
-        <li><span class="tm">08:15</span><b>金鱗湖再散步（可選）· 屋企早餐</b><span class="sub">行 1 分鐘就到湖邊，第二朝仲有霧；返屋企食早餐、執行李。</span></li>
-        <li><span class="tm">09:45</span><b>check-out（10:00 前）· 行李上車</b><span class="sub">平板按 check-out；車就泊喺屋前免費車位。</span></li>
-        <li><span class="tm">09:50</span><b>湯の坪街道買手信</b><span class="sub">最後衝刺：ロールケーキ、ぷりんどら、醬油。</span></li>
-        <li><span class="tm">10:45</span><b>出發小倉</b><span class="sub">湯布院IC → 日出JCT（大分道）→ 東九州道 → 小倉東IC；中途 別府湾SA 或 中津 休息 15 分鐘</span><span class="drive">🚗 1 小時 45 分</span><span class="note">⚠️ 呢段山路 12 月可能結冰；如果 NEXCO 顯示「冬タイヤ規制」，改行九州道（湯布院IC → 鳥栖JCT → 小倉東IC），多 20 分鐘但全高速主線。</span></li>
-        <li><span class="tm">12:45</span><b>旦過市場（午餐）</b><span class="sub">「北九州嘅廚房」，400 米室內外市場；大学堂（白飯自選配菜）、市場食堂 天ぷら</span><span class="note">市場地面平，但通道窄、人多；行外圍已經夠。附近有停車場 ¥200／30 分。</span></li>
-        <li><span class="tm">14:00</span><b>小倉酒店 check-in</b><span class="sub">住小倉駅南口／魚町一帶，行去旦過市場同魚町銀天街都係 5–10 分鐘。</span><span class="note">⚠️ 訂房一定要確認停車場：小倉駅周邊商務酒店多數 ¥1,000–1,500／晚、先到先得，部分有車高限制（1.55–2.1m）。</span></li>
-        <li><span class="tm">15:00</span><b>小倉城</b><span class="sub">天守閣有電梯直上頂層，唔使行樓梯；庭園平坦，¥350</span><span class="note">天守閣 5 樓展望台睇整個小倉市；城內有免費休憩區。</span></li>
-        <li><span class="tm">16:30</span><b>リバーウォーク北九州</b><span class="sub">室內商場＋美術館＋餐廳，全程室內有電梯</span></li>
-        <li><span class="tm">18:00</span><b>魚町銀天街（日本最古老拱廊商店街）</b><span class="sub">有蓋行人道，落雨都行得；藥妝、手信。</span></li>
-        <li><span class="tm">19:00</span><b>晚餐：小倉 焼きうどん / 関門海鮮</b><span class="sub">小倉名物 焼きうどん（一丁、さらえ等）；或 魚町 居酒屋。</span></li>
-      </ul>
-      <div class="day-foot"><span class="lbl">體力</span>搬基地日 1 小時 45 分，中途休息一次。小倉三個點全部有電梯或平路，冇樓梯。</div>
-    </div>
-  </article>
-
-  <!-- DAY 7 -->
-  <article class="day" id="day7" data-tags="reki food nature night shop">
-    <div class="day-side">
-      <div class="dow">FRI</div>
-      <div class="date">12/11</div>
-      <div class="mon">DAY 7</div>
-      <div class="base">住 小倉<br>重點日</div>
-    </div>
-    <div class="day-main">
-      <div class="day-top"><h3>門司港レトロ · 下關唐戶市場</h3><span class="theme">關門海峽 · 約 60 km</span></div>
-      <div class="tags"><span class="tag t-reki">歷史</span><span class="tag t-heritage">海峽</span><span class="tag t-food">海鮮</span><span class="tag t-night">夜景</span><span class="tag t-shop">購物</span></div>
-      <ul class="tl">
-        <li><span class="tm">09:00</span><b>出發門司港</b><span class="sub">小倉 → 門司港，行国道 3 号或都市高速</span><span class="drive">🚗 15 分</span></li>
-        <li><span class="tm">09:20</span><b>門司港レトロ</b><span class="sub">明治大正時代歐陸建築群，海邊全程平路；旧門司税関、旧門司三井倶楽部（免費）</span><span class="note">九州鉄道記念館 ¥300（有戶外實物車頭，行得攰可以坐園內長椅）。藍翼門司（Blue Wing）人行橋每小時開合，值得睇一次。</span></li>
-        <li><span class="tm">10:45</span><b>關門海峽 → 下關（唐戶）</b><span class="sub">関門トンネル（車隧道）過海，5 分鐘就到本州</span><span class="drive">🚗 10 分</span><span class="note">隧道內有「県境」標示，可以泊車影相（收費 ¥150 左右，有行人隧道入口）。</span></li>
-        <li><span class="tm">11:15</span><b>唐戶市場（午餐）</b><span class="sub">ふく（河豚）刺身、海鮮丼、握り寿司；週五至日有「いきいき活き活き馬関街」即場握寿司檔</span><span class="note">市場 1 樓平地、有座位區；長者唔使企。停車場 ¥200／小時。想食河豚套餐就 2 樓食堂（要訂）。</span></li>
-        <li><span class="tm">13:00</span><b>赤間神宮 · 日清講和記念館</b><span class="sub">平家一門之墓、紅色水天門；全部平地，免費</span><span class="drive">🚗 5 分</span></li>
-        <li><span class="tm">14:15</span><b>回小倉 / 或 THE OUTLETS KITAKYUSHU</b><span class="sub">八幡東區，約 170 間店；室內外混合，有免費泊車</span><span class="drive">🚗 25 分</span></li>
-        <li><span class="tm">16:30</span><b>皿倉山纜車 · 夜景（可選）</b><span class="sub">ケーブルカー＋スロープカー直上 622m，山頂展望台室內；「新日本三大夜景」</span><span class="note">來回約 ¥1,230／人。山頂比市區低 4–5°C，風大要著夠。日落 17:10，17:00 上山最靚。</span><span class="drive">🚗 20 分</span></li>
-        <li><span class="tm">19:30</span><b>晚餐：小倉 居酒屋 / 焼きうどん</b><span class="sub">今晚早啲食、早啲休息，明日回程。</span></li>
-      </ul>
-      <div class="day-foot"><span class="lbl">Plan B</span>落雨或長者攰 → 刪皿倉山，改全日室內：門司港レトロ（室內館）＋リバーウォーク＋魚町銀天街。唔想過海就留門司港，焼きカレー（門司港名物）做午餐。</div>
-    </div>
-  </article>
-
-  <!-- DAY 8 -->
-  <article class="day" id="day8" data-tags="shop move">
-    <div class="day-side">
-      <div class="dow">SAT</div>
-      <div class="date">12/12</div>
-      <div class="mon">DAY 8</div>
-      <div class="base">回程<br>13:45 起飛</div>
-    </div>
-    <div class="day-main">
-      <div class="day-top"><h3>小倉 → 福岡機場</h3><span class="theme">1 小時 15 分 · 預留 1 小時 30 分</span></div>
-      <div class="tags"><span class="tag t-shop">手信</span><span class="tag t-move">離開</span></div>
-      <ul class="tl">
-        <li><span class="tm">08:00</span><b>酒店早餐 · 執行李</b><span class="sub">今日唔趕，慢慢食。手信昨晚（Day 7）或機場買，今日唔好加插行程。</span></li>
-        <li><span class="tm">09:45</span><b>小倉 check-out → 出發機場</b><span class="sub">小倉東IC → 九州道 → 太宰府IC → 福岡都市高速 → 機場</span><span class="drive">🚗 1 小時 15 分 · 約 75 km</span><span class="note">實際車程 1 小時 15 分，但我照 <b>1 小時 30 分</b>排 —— 週六早上九州道南行往福岡通常順，但油站、找路、上錯 IC 都要時間。中途唔需要停。</span></li>
-        <li><span class="tm">10:50</span><b>機場附近入油</b><span class="sub">セルフ 油站入滿、保留單據（合約要求滿油還車）</span></li>
-        <li><span class="tm">11:00</span><b>還車：Budget 福岡機場出發航站樓店</b><span class="sub">榎田 2-7-3；驗車、交 ETC 卡 → 接駁車返國際線約 5 分鐘</span><span class="note"><b>合約還車時間 11:00</b>；遲到要打 092-710-5922。交車前繞車拍片。</span></li>
-        <li><span class="tm">11:30</span><b>國際線 check-in（HB309 13:45）</b><span class="sub">離起飛 2 小時 15 分；12 月人多，行李寄艙要排。</span></li>
-        <li><span class="tm">13:45</span><b>起飛 → 16:50 香港</b><span class="sub">禁區免稅店買 明太子、博多通りもん、小倉 菓子。</span></li>
-      </ul>
-      <div class="day-foot"><span class="lbl">提醒</span>09:45 出車、10:50 入油、11:00 還車、11:30 counter，離起飛 2 小時 15 分 —— 有 buffer 但唔算鬆，<b>千萬唔好加插 outlet 或博多購物</b>。如果 10:45 仍未上到九州道，即刻打電話通知租車公司遲到。</div>
-    </div>
-  </article>
-
-  <!-- ===== 行程選項 ===== -->
-  <div id="options" style="padding-top:38px">
-    <div class="sec-head">
-      <span class="num">03+</span>
-      <h2>行程選項 · 你揀</h2>
-      <span class="sub">撳「加入」會記住 · 全部零樓梯或極少</span>
-    </div>
-    <div class="rule"></div>
-
-    <div class="opt-bar">
-      <div>已選 <b id="opt-count">0</b> 項 <span id="opt-list" style="color:var(--ink-3)"></span></div>
-      <button class="btn ghost" onclick="resetOpts()">清除</button>
-    </div>
-
-    <div class="callout" style="margin-top:0;margin-bottom:16px">
-      <b>已按你要求加入主行程（唔使再撳）：</b><br>
-      ① <b>JA糸島產直市場 伊都菜彩</b> → 已加入 <b>Day 2 13:55</b>，呼子返程順路，買當地特產／手信。<br>
-      ② <b>日田 豆田町</b> → 已加入 <b>Day 4 13:45</b>，太宰府去由布院順路，老街買醬油／羊羹／下駄。<br>
-      ③ <b>UOVO 糸島ファームハウス</b> → 已加入 <b>Day 2 16:15</b>，二見ヶ浦／櫻井神社同一條 Sunset Road，只食甜品輕食，唔食正餐。<br>
-      以下仍然可以自由加：耶馬溪（Day 6）、原鶴溫泉（Day 4 同日田二選一）、七ツ釜（Day 2）。<br>
-      ⚠️ <b>七ツ釜</b> 12 月只開週末／假日，只做 Day 2 加遊選項。
-    </div>
-
-    <div class="opt-grid">
-      <div class="opt" data-k="teamlab">
-        <div class="opt-top"><span>Day 1 / Day 3 下午 · 落雨日</span><span class="opt-fit">室內 · 零樓梯</span></div>
-        <h4>teamLab Forest 福岡</h4>
-        <p>沉浸式數碼藝術森林，室內行、有座位；落雨或長者攰嘅後備節目。博多出發 25 分鐘。</p>
-        <div class="opt-meta">2–3 小時 · 約 ¥2,000–3,000 · 博多 25 分</div>
-        <button class="btn opt-btn" data-k="teamlab">加入行程</button>
+    <!-- 01 INTERACTIVE SVG MAP -->
+    <section id="map-section">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2>🗺️ 北九州離線互動地圖</h2>
+        <span class="sec-sub">100% 內置向量地圖 · 支援拖曳、縮放、按日篩選及點擊景點導航</span>
       </div>
 
-      <div class="opt" data-k="kyuhaku">
-        <div class="opt-top"><span>Day 4 加遊（太宰府）</span><span class="opt-fit">室內 · 電扶梯</span></div>
-        <h4>九州国立博物館</h4>
-        <p>太宰府站旁，室內全程電扶梯＋電梯；亞洲文化交流館藏，落雨最啱。長者可以坐低睇重點展品。</p>
-        <div class="opt-meta">1.5 小時 · 約 ¥700 · 太宰府站 5 分</div>
-        <button class="btn opt-btn" data-k="kyuhaku">加入行程</button>
-      </div>
+      <div id="filter-bar" class="filter-bar no-print"></div>
 
-      <div class="opt" data-k="chinoike">
-        <div class="opt-top"><span>Day 5 加遊（別府）</span><span class="opt-fit">平地 · 30 分鐘</span></div>
-        <h4>血の池地獄 ＋ 龍巻地獄</h4>
-        <p>日本最古老嘅天然地獄，血紅色熱泥池；離海地獄 5 分鐘。龍巻地獄有間歇噴泉（每 30–40 分鐘一次）。</p>
-        <div class="opt-meta">1 小時 · 共通券約 ¥2,200 · 海地獄 5 分</div>
-        <button class="btn opt-btn" data-k="chinoike">加入行程</button>
-      </div>
-
-      <div class="opt" data-k="kurokawa">
-        <div class="opt-top"><span>Day 5 取代別府</span><span class="opt-fit">溫泉老街 · 少量梯級</span></div>
-        <h4>黒川溫泉 入湯手形</h4>
-        <p>¥1,500 任揀 3 個露天風呂，山林溫泉老街；比別府靜，適合想真正休息嘅一日。由布院車程 1 小時 10 分。</p>
-        <div class="opt-meta">半日 · ¥1,500／人 · 由布院 1 小時 10 分</div>
-        <button class="btn opt-btn" data-k="kurokawa">加入行程</button>
-      </div>
-
-      <div class="opt" data-k="sarakurayama">
-        <div class="opt-top"><span>Day 7 黃昏</span><span class="opt-fit">纜車 · 室內展望台</span></div>
-        <h4>皿倉山 夜景</h4>
-        <p>ケーブルカー＋スロープカー直上 622m，山頂展望台室內有暖氣；「新日本三大夜景」。唔使行山。</p>
-        <div class="opt-meta">1.5 小時 · 約 ¥1,230／人 · 小倉 20 分</div>
-        <button class="btn opt-btn" data-k="sarakurayama">加入行程</button>
-      </div>
-
-      <div class="opt" data-k="outlets">
-        <div class="opt-top"><span>Day 7 下午</span><span class="opt-fit">室內外 · 免費泊車</span></div>
-        <h4>THE OUTLETS KITAKYUSHU</h4>
-        <p>約 170 間店，八幡東區；有免費泊車同 food court。取代皿倉山或者兩樣都做（先去 outlet 再上山）。</p>
-        <div class="opt-meta">2 小時 · 免費入場 · 小倉 20 分</div>
-        <button class="btn opt-btn" data-k="outlets">加入行程</button>
-      </div>
-
-      <div class="opt" data-k="hita">
-        <div class="opt-top"><span>Day 4 主行程</span><span class="opt-fit">✅ 已加入</span></div>
-        <h4>日田 豆田町 ＋ 鰻魚</h4>
-        <p>「九州小京都」江戶天領老街，重要傳統建造物群保存地區；鰻魚せいろ蒸し、日田やきそば、天領醬油、日田羊羹、下駄。<b>已經寫入 Day 4 13:45–15:00</b>，唔使再撳。</p>
-        <div class="opt-meta">1 小時 15 分 · 太宰府 55 分 · 由布院 1 小時</div>
-      </div>
-
-      <div class="opt" data-k="itosaisai">
-        <div class="opt-top"><span>Day 2 主行程</span><span class="opt-fit">✅ 已加入</span></div>
-        <h4>JA糸島產直市場 伊都菜彩</h4>
-        <p>JA糸島直營、九州最大級產直所：糸島草莓／蔬菜、鮮魚、明太子、蜂蜜、地酒、禮盒。<b>已經寫入 Day 2 13:55–14:40</b>，呼子返程順路，免費大停車場。</p>
-        <div class="opt-meta">45 分鐘 · 9:00–18:00 · 二見ヶ浦 20 分</div>
-      </div>
-
-      <div class="opt" data-k="harazuru">
-        <div class="opt-top"><span>Day 4 改路 · 筑後川邊</span><span class="opt-fit">溫泉鄉 · 川魚</span></div>
-        <h4>原鶴溫泉 うなぎ</h4>
-        <p>筑後川邊溫泉鄉，同 だんごあん 同一條水系；鰻魚同川魚料理係名物。杷木IC 落 5 分鐘，去日田路上順便停。機場過嚟只需 50 分鐘 —— 如果 Day 1 唔去秋月，呢度可以做後備。</p>
-        <div class="opt-meta">1.5 小時 · 鰻魚 ¥2,500–4,000 · 秋月 34 分</div>
-        <button class="btn opt-btn" data-k="harazuru">加入行程</button>
-      </div>
-
-      <div class="opt" data-k="yabakei">
-        <div class="opt-top"><span>Day 6 順路加遊 · 同類感最強</span><span class="opt-fit">溪谷 · 甘味処</span></div>
-        <h4>耶馬溪 青の洞門 ＋ 禅海茶屋</h4>
-        <p>山國川溪谷、競秀峰岩壁、禪海和尚手鑿隧道；洞門邊有<b>甘味処 禅海茶屋</b> —— 溪邊食糰子，同 だんごあん 最似。中津IC 落 20 分鐘，正正在 由布院 → 小倉 路上。紅葉 11 月中–12 月上旬，12/10 可能仲有尾聲。</p>
-        <div class="opt-meta">加 1 小時（含來回）· 免費 · 中津IC 20 分</div>
-        <button class="btn opt-btn" data-k="yabakei">加入行程</button>
-      </div>
-
-      <div class="opt" data-k="nanatsugama">
-        <div class="opt-top"><span>Day 2 加遊（呼子）</span><span class="opt-fit">遊覧船 40 分鐘</span></div>
-        <h4>七ツ釜 遊覧船「イカ丸」</h4>
-        <p>玄武岩六角柱海蝕洞，船埋去洞窟入面；呼子港出發 40 分鐘，大人 ¥1,000。<b>12 月–3 月只開週末／假日</b>，你 12/6 星期日刚好得。但要夾朝市＋いか午餐，時間會好緊。</p>
-        <div class="opt-meta">40 分鐘 · ¥1,000 · 呼子港</div>
-        <button class="btn opt-btn" data-k="nanatsugama">加入行程</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="stay">
-  <div class="sec-head">
-    <span class="num">04</span>
-    <h2>三個住宿地點</h2>
-    <span class="sub">博多 3 晚 → 由布院 2 晚 → 小倉 2 晚</span>
-  </div>
-  <div class="rule"></div>
-
-  <div class="stay-grid">
-    <div class="stay">
-      <div class="city">BASE 01</div>
-      <h4>博多</h4>
-      <div class="nights">12/5 – 12/8 · 3 晚</div>
-      <ul>
-        <li><b>已訂</b><br><b>Rakuten STAY 福岡薬院</b>（中央区白金 2-6-4，TEL +81 50-1725-2914）· 3 晚</li>
-        <li><b>時間</b><br>Check-in 15:00／Check-out 10:00／最後 check-in 22:00；全館禁煙、22 室、房內有洗衣機。</li>
-        <li><b>入住方式</b><br><b>無人 check-in</b>：入口平板＋視像客服，要預約號、全體住客資料、簽名；PIN 電郵未到就打電話。</li>
-        <li><b>泊車（關鍵）</b><br>酒店<b>冇停車場</b> → 泊隔壁「タイムズ白金2丁目」（白金 2-7，38 位，24 小時上限 ¥900，車高 2.1m／全長 5m，Serena 入得；唔可以預約）。</li>
-        <li><b>位置</b><br>柳橋連合市場行 5–8 分鐘、天神行 12 分鐘；博多駅 8 分鐘車／25 分鐘行。12/7 天神日可以唔郁車。</li>
-        <li><b>注意</b><br>家庭房係<b>雙層床</b>，4 人可能 2 位瞓上格 —— 同行有長者要問可否安排下格。</li>
-        <li class="price">泊車 3 晚約 ¥2,700–3,000（另計）</li>
-      </ul>
-    </div>
-
-    <div class="stay">
-      <div class="city">BASE 02</div>
-      <h4>由布院</h4>
-      <div class="nights">12/8 – 12/10 · 2 晚</div>
-      <ul>
-        <li><b>已訂</b><br><b>湯布院 金鱗湖温泉宿 響 -HIBIKI-</b>（川上 1628）· 2 晚 · 一日一組、一棟貸</li>
-        <li><b>房型</b><br>3LDK：1F 客廳／飯廳／廚房，<b>2F 三間睡房</b>（セミダブル×3、ダブル×2，定員 7）。長者要上落樓梯。</li>
-        <li><b>溫泉</b><br>源泉かけ流し<b>貸切私人風呂</b>，24 小時開放；唔使去大浴場，適合長者。</li>
-        <li><b>泊車</b><br><b>免費 1 台</b>（屋前車位）；8 人車要同 host 確認尺寸。</li>
-        <li><b>膳食</b><br><b>素泊</b>（冇一泊二食）：廚房有 IH、微波爐、雪櫃、電飯煲、餐具，<b>無調味料</b>；補給去イオン 湯布院店（9:00–22:00）。</li>
-        <li><b>禁止</b><br>燒肉、牛扒、火鍋、燒魚等濃煙煮法 → 特別清掃費 ¥50,000；室內禁煙。</li>
-        <li><b>取消</b><br>5 日前免費；<b>4 日前至當日 100%</b>（比租車更嚴）。</li>
-        <li class="price">官網目安：平日 ¥45,000／週末 ¥50,000（一棟）</li>
-      </ul>
-    </div>
-
-    <div class="stay">
-      <div class="city">BASE 03</div>
-      <h4>小倉</h4>
-      <div class="nights">12/10 – 12/12 · 2 晚</div>
-      <ul>
-        <li><b>住邊好</b><br>小倉駅南口／魚町／紺屋町。行去旦過市場 5 分鐘、魚町銀天街 3 分鐘；上九州道 10 分鐘。</li>
-        <li><b>搵咩類型</b><br>商務酒店 2 間 twin（JR九州ホテルブラッサム小倉、ホテルクラウンパレス小倉、ダイワロイネット），或 2LDK 公寓。</li>
-        <li><b>一定要有</b><br><b>停車場係關鍵</b>：小倉駅周邊多數 ¥1,000–1,500／晚、先到先得，部分有車高限制（1.55–2.1m）。訂房時要問清楚「駐車場の高さ制限」同「予約可否」。</li>
-        <li><b>注意</b><br>週末（12/11–12）小倉有活動時房價會跳；越早訂越好。</li>
-        <li class="price">參考：¥9,000–14,000／房／晚（twin）</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="callout airbnb-check">
-    <b>訂房前，逐項確認（自駕＋長者版）</b>
-    <ul>
-      <li>① <b>合法牌照</b>：listing 要顯示「住宅宿泊事業」許可番号</li>
-      <li>② <b>泊車尺寸</b>：8 人座 4.7m × 1.85m，機械式一定入唔到</li>
-      <li>③ <b>泊車預約</b>：小倉／博多商務酒店多數先到先得，問清楚</li>
-      <li>④ <b>床型</b>：2 張雙人床 vs 4 張單人，講清楚</li>
-      <li>⑤ <b>暖氣＋熱水</b>：12 月一定要問，舊樓熱水爐可能唔夠 4 人連續沖</li>
-      <li>⑥ <b>清潔費</b>：3 次訂房要計總價，唔好只睇每晚價</li>
-      <li>⑦ <b>取消政策</b>：揀彈性，山區天氣有變都改得</li>
-      <li>⑧ <b>樓梯／電梯</b>：4 件大行李上 3 樓會想死</li>
-      <li>⑨ <b>由布院連泊</b>：問清楚第 2 晚可唔可以改素泊、有冇連泊折扣</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ============ 預算 ============ -->
-<section id="budget">
-  <div class="sec-head">
-    <span class="num">05</span>
-    <h2>費用試算</h2>
-    <span class="sub">改數字即時重算 · 未含機票</span>
-  </div>
-  <div class="rule"></div>
-
-  <div class="budget">
-    <div class="panel">
-      <h4>輸入條件</h4>
-      <div class="inputs">
-        <div class="field"><label>人數</label><input id="b-people" type="number" value="4" min="1"></div>
-        <div class="field"><label>總晚數</label><input id="b-nights" type="number" value="7" min="0"></div>
-        <div class="field"><label>博多／小倉 每晚（¥ · 整組）</label><input id="b-room" type="number" value="20000" step="1000"></div>
-        <div class="field"><label>由布院 2 晚合計（¥ · 全組）</label><input id="b-yufuin" type="number" value="90000" step="10000"></div>
-        <div class="field"><label>清潔費合計（¥ · 3 次訂房）</label><input id="b-clean" type="number" value="21000" step="1000"></div>
-        <div class="field"><label>租車日數</label><input id="b-cardays" type="number" value="7" min="0"></div>
-        <div class="field"><label>租車每日（¥）</label><input id="b-carrate" type="number" value="14390" step="10"></div>
-        <div class="field"><label>油費＋過路＋泊車（¥）</label><input id="b-carextra" type="number" value="31000" step="1000"></div>
-        <div class="field"><label>每人每日餐費（¥）</label><input id="b-meal" type="number" value="8000" step="500"></div>
-        <div class="field"><label>每人門票活動（¥）</label><input id="b-ticket" type="number" value="12000" step="500"></div>
-        <div class="field"><label>每人購物雜費（¥）</label><input id="b-misc" type="number" value="20000" step="1000"></div>
-        <div class="field"><label>匯率（1 ¥ = ? MOP）</label><input id="b-fx" type="number" value="0.053" step="0.001"></div>
-        <div class="field"><label>&nbsp;</label><button class="btn ghost" onclick="resetBudget()">回復預設</button></div>
-      </div>
-      <div class="total">
-        <div>
-          <div class="lbl">總支出（日圓）</div>
-          <div class="val" id="b-total">¥0</div>
+      <div class="map-container">
+        <div class="map-controls no-print">
+          <button class="map-ctrl-btn" onclick="zoomMap(0.75)" title="放大">+</button>
+          <button class="map-ctrl-btn" onclick="zoomMap(1.33)" title="縮小">−</button>
+          <button class="map-ctrl-btn" onclick="resetMapView()" title="重設視角">↺</button>
         </div>
-        <div class="per" id="b-per">每人 ¥0 · 約 MOP 0</div>
+
+        <svg id="kyushu-svg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <filter id="pinShadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1f2421" flood-opacity="0.32" />
+            </filter>
+          </defs>
+
+          <!-- Ocean Background -->
+          <rect x="-400" y="-400" width="1800" height="1400" fill="#dcecf5" />
+
+          <!-- Subtle Sea Grid / Labels -->
+          <g fill="#7fa7bf" font-size="13" font-weight="700" letter-spacing="4" opacity="0.75">
+            <text x="150" y="95">玄 界 灘</text>
+            <text x="415" y="68">響 灘</text>
+            <text x="770" y="135">周 防 灘</text>
+            <text x="938" y="420" font-size="11" letter-spacing="2">別府灣</text>
+          </g>
+
+          <!-- Iki Island -->
+          <path d="M 95,125 C 102,115 118,116 122,127 C 125,137 112,145 102,142 C 94,139 91,132 95,125 Z" fill="#efeae0" stroke="#c2b9a7" stroke-width="1.5" />
+          <text x="108" y="156" text-anchor="middle" fill="#7fa7bf" font-size="10" font-weight="700">壹岐島</text>
+
+          <!-- Yamaguchi / Shimonoseki Peninsula (Across Kanmon Strait) -->
+          <path d="M 605,-20 L 615,28 C 618,45 628,53 644,50 C 668,46 705,30 745,35 C 795,42 840,20 885,-20 Z" fill="#ebe5d9" stroke="#bfb6a4" stroke-width="1.8" />
+          <text x="712" y="24" fill="#6d685f" font-size="12" font-weight="800">山口・下關</text>
+
+          <!-- Northern Kyushu Main Landmass -->
+          <path d="
+            M -40,590
+            L -40,360
+            L 20,350
+            C 42,332 58,308 74,306
+            C 92,304 102,334 128,338
+            C 158,342 185,295 208,266
+            C 224,245 245,244 260,264
+            C 278,286 310,290 338,274
+            C 365,258 378,220 408,192
+            C 448,155 510,126 565,104
+            C 598,90 622,60 644,58
+            C 662,56 668,88 674,122
+            C 684,175 724,225 776,262
+            C 824,296 895,275 936,304
+            C 966,326 968,378 935,408
+            C 902,438 905,465 935,482
+            C 965,498 1015,500 1060,515
+            L 1060,590 Z"
+            fill="#f4efe6" stroke="#bfb6a4" stroke-width="2" />
+
+          <!-- Subtle Mountain Accents (Yufuin / Aso / Hita) -->
+          <g fill="none" stroke="#dcd4c6" stroke-width="1.5" stroke-linecap="round">
+            <path d="M 790,468 L 806,448 L 822,468" />
+            <path d="M 822,475 L 840,452 L 858,475" />
+            <path d="M 655,432 L 670,415 L 685,432" />
+          </g>
+
+          <!-- Major Highways (Subtle Reference) -->
+          <g fill="none" stroke="#d5cab8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+            <!-- 西九州道 -->
+            <path d="M 353,286 Q 240,305 110,342" />
+            <!-- 九州道 -->
+            <path d="M 636,64 Q 589,106 465,215 T 411,330 T 435,555" />
+            <!-- 大分道 -->
+            <path d="M 422,405 Q 525,435 626,448 T 853,485 T 905,454" />
+            <!-- 東九州道 -->
+            <path d="M 589,106 Q 665,195 755,278 T 895,380 T 905,454" />
+          </g>
+
+          <!-- Highway Labels -->
+          <g fill="#9b9182" font-size="10" font-weight="700">
+            <text x="190" y="330">西九州道</text>
+            <text x="456" y="236">九州道</text>
+            <text x="712" y="476">大分道</text>
+            <text x="735" y="255">東九州道</text>
+          </g>
+
+          <!-- Regional Labels -->
+          <g fill="#5b5852" font-size="12.5" font-weight="800">
+            <text x="355" y="316" text-anchor="middle">福岡・博多</text>
+            <text x="90" y="362" text-anchor="middle">唐津・呼子</text>
+            <text x="228" y="238" text-anchor="middle">糸島</text>
+            <text x="626" y="474" text-anchor="middle">日田</text>
+            <text x="876" y="514" text-anchor="middle">由布院・別府</text>
+            <text x="562" y="92" text-anchor="middle">小倉・門司港</text>
+          </g>
+
+          <!-- Dynamic Routes & Pins Layers -->
+          <g id="svg-routes"></g>
+          <g id="svg-pins"></g>
+        </svg>
+
+        <div class="map-legend no-print">拖曳平移 · 點擊地標查看詳情與導航</div>
+
+        <!-- Floating Info Card -->
+        <div id="map-info-card" class="map-info-card no-print">
+          <div class="mic-head">
+            <div>
+              <span id="mic-badge" class="mic-badge"></span>
+              <div id="mic-title" class="mic-title"></div>
+            </div>
+            <button class="mic-close" onclick="closeMapInfo()" title="關閉">✕</button>
+          </div>
+          <p id="mic-desc" class="mic-desc"></p>
+          <div id="mic-actions" class="mic-actions"></div>
+        </div>
       </div>
-      <div class="disclaimer">粗算用，未含機票、簽證、購物退稅。住宿＝博多 3 晚＋小倉 2 晚（每晚價 × 5）＋ 由布院 2 晚（<b>已訂 ¥90,000</b>＝一棟貸 ¥45,000 × 2 晚，素泊）＋ 清潔費；租車＝<b>Budget 實價 ¥100,730 ÷ 7 日 ≈ ¥14,390／日</b>（已含免責補償、標準附加安全方案、ETC 卡）。博多泊車 3 晚約 ¥2,700 已計入「油費＋過路＋泊車」。</div>
-    </div>
+    </section>
 
-    <div class="panel">
-      <h4>支出結構</h4>
-      <div class="bars" id="b-bars"></div>
-      <div class="total" style="border-top:1px solid var(--line);margin-top:16px">
-        <div class="lbl">每人每日平均</div>
-        <div class="val" id="b-daily" style="font-size:20px">¥0</div>
+    <!-- 02 CORE BASES & CONFIRMED BOOKINGS -->
+    <section id="bases">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2>🏨 三大住宿基地與已確認預訂</h2>
+        <span class="sec-sub">順時針環線 · 零折返</span>
       </div>
-    </div>
-  </div>
-</section>
 
-<!-- ============ 預訂 ============ -->
-<section id="booking">
-  <div class="sec-head">
-    <span class="num">06</span>
-    <h2>預訂清單</h2>
-    <span class="sub">勾選會記住 · 換電話都仲喺度</span>
-  </div>
-  <div class="rule"></div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="base-label">BASE 01 · 博多（3 晚｜12/05–12/08）</div>
+          <div class="base-title">Rakuten STAY 福岡薬院</div>
+          <p class="base-desc">無專用停車場，泊隔壁 <strong>タイムズ白金2丁目</strong>（¥900/24h，限高 2.1m，38 位）。15:00 後自助 Check-in。</p>
+        </div>
+        <div class="card">
+          <div class="base-label">BASE 02 · 由布院（2 晚｜12/08–12/10）</div>
+          <div class="base-title">金鱗湖温泉宿 響（素泊）</div>
+          <p class="base-desc">一棟貸、私人源泉風呂、免費 1 車位。步行 1 分鐘到金鱗湖睇晨霧，行幾分鐘即達「啓修庵」。</p>
+        </div>
+        <div class="card">
+          <div class="base-label">BASE 03 · 小倉（2 晚｜12/10–12/12）</div>
+          <div class="base-title">小倉市區酒店</div>
+          <p class="base-desc">串連皿倉山夜景、週五下關唐戶市場、門司港懷舊區。Day 8 朝早 09:00 出車直奔福岡機場還車。</p>
+        </div>
+      </div>
 
-  <div class="check-head">
-    <div class="progress"><i id="ck-bar"></i></div>
-    <div class="count" id="ck-count">0 / 0</div>
-    <button class="btn ghost" onclick="resetChecks()">重設</button>
-  </div>
+      <div class="callout">
+        <strong>✅ 已確認預訂備忘：</strong><br>
+        ① <strong>租車：</strong>Budget 福岡機場出發航站樓店（預約號 <strong>#140821738</strong>），Serena 同級 8 人車，12/5 14:00 取 → 12/12 11:00 還，連免責補償＋ETC 卡共 <strong>¥100,730</strong>（已確認無雪胎）。<br>
+        ② <strong>由布院 Day 5 晚餐：</strong><strong>七輪炭火焼 啓修庵</strong>，2026/12/09（三）<strong>19:00</strong>，4 名禁煙桌椅席，預約編號 <strong>SE8880144</strong>（電話 0977-76-8533｜大分県由布市湯布院町川上1542-1）。
+      </div>
+    </section>
 
-  <div class="groups">
-    <div class="group">
-      <h4>最急 · 一定要訂 <span class="hint">由布院最優先</span></h4>
-      <label class="ck"><input type="checkbox" data-k="hotel-y"><span>由布院 2 晚 ✅ 已訂 金鱗湖温泉宿 響<small>素泊一棟貸。跟進：① 問車位尺寸（8 人車）② 問樓梯扶手／可否 1F 加床褥 ③ 問 check-in 時間同鎖匙領取方式。</small></span></label>
-      <label class="ck"><input type="checkbox" data-k="car"><span>租車 ✅ 已訂 Budget（預約號 140821738）<small>Serena 8 人車，12/5 14:00 取 → 12/12 11:00 還，¥100,730 含免責＋ETC。<b>跟進：① 雪胎（スタッドレス）＋4WD ② 改電話 09000000000 → +853 6291 3956 ③ 問安全方案包唔包 NOC／輪胎底盤。</b></small></span></label>
-      <label class="ck"><input type="checkbox" data-k="hotel-f"><span>博多 3 晚 ✅ 已訂 Rakuten STAY 福岡薬院<small>酒店冇停車場 → 泊 タイムズ白金2丁目（¥900／24h，車高 2.1m）。跟進：問床型（雙層床）可否安排長者下格。</small></span></label>
-      <label class="ck"><input type="checkbox" data-k="hotel-k"><span>小倉住宿 2 晚（12/10–12/12）<small>小倉駅南口／魚町一帶；<b>訂房時問清楚駐車場高度限制同可否預約</b>（¥1,000–1,500／晚，先到先得）。</small></span></label>
-      <label class="ck"><input type="checkbox" data-k="idp"><span>國際駕駛執照<small>澳門交通事務局／一戶通申請；澳門車牌有效期要剩 30 日以上。日本承認澳門發出的 1949 日內瓦公約樣式 IDP。</small></span></label>
-      <label class="ck"><input type="checkbox" data-k="insurance"><span>旅遊保險（自駕、醫療、行程取消）<small>租車公司保險唔包人身，另外買。</small></span></label>
-    </div>
+    <!-- 03 8-DAY ITINERARY -->
+    <section id="itinerary">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2>📋 逐日行程（Day 1 – Day 8）</h2>
+        <span class="sec-sub">點擊「📍 地圖定位」自動縮放地圖 · 附 Google Maps 及 MapCode</span>
+      </div>
+      <div id="itinerary-list"></div>
+    </section>
 
-    <div class="group">
-      <h4>建議預訂</h4>
-      <label class="ck"><input type="checkbox" data-k="dangoan"><span>だんごあん 電話確認（12/5 · 0946-25-0506）<small>⚠️ <b>冬季只開週六日、而且「予約のみ営業」</b> — 出發前一星期打電話確認 12/5（六）有開、同問可否留位。同時確認舖頭 12 月上旬有冇已經收季（例年 3 月中–12 月上旬）。</small></span></label>
-      <label class="ck"><input type="checkbox" data-k="oyster"><span>呼子 いか活き造り午餐（12/6 · 河太郎／萬坊）<small>訂位講明有長者，要求一樓檯。想改食蠔：岐志漁港牡蠣小屋（中宮丸／日進丸）一定要預約。</small></span></label>
-      <label class="ck"><input type="checkbox" data-k="fugu"><span>唐戶市場 ふく套餐（12/11 午餐 · 2 樓食堂）<small>想食正式河豚套餐要訂；只想食刺身／寿司就唔使訂，1 樓即買。</small></span></label>
-      <label class="ck"><input type="checkbox" data-k="motsu"><span>博多 もつ鍋／水炊き 一餐（12/7）<small>4 人建議訂位。</small></span></label>
-      <label class="ck"><input type="checkbox" data-k="ropeway"><span>皿倉山 纜車（12/11 黃昏，可選）<small>現場買票，但日落前 30 分鐘排隊。</small></span></label>
+    <!-- 04 MAPCODE QUICK REFERENCE -->
+    <section id="mapcode-sheet">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2>🚗 車機 MapCode 速查表</h2>
+        <span class="sec-sub">副駕專用 · 一鍵複製輸入日本車載導航</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>日數</th>
+              <th>景點 / 停車場名稱</th>
+              <th>車機 MapCode</th>
+              <th class="no-print" style="text-align:right;">操作</th>
+            </tr>
+          </thead>
+          <tbody id="mapcode-tbody"></tbody>
+        </table>
+      </div>
+    </section>
 
-      <h4 style="margin-top:18px">出發前 3 日</h4>
-      <label class="ck"><input type="checkbox" data-k="koyo"><span>查紅葉情報<small>tenki.jp/koyo；如果舞鶴公園已落葉，改友泉亭公園，太宰府照去。</small></span></label>
-      <label class="ck"><input type="checkbox" data-k="snow"><span>查山路雪況／冬タイヤ規制<small>NEXCO 西日本「通行止め・規制情報」；重點睇 大分自動車道（湯布院IC～由布岳）同 東九州自動車道（日出JCT～小倉東）。有規制就改行九州道。</small></span></label>
-      <label class="ck"><input type="checkbox" data-k="vjw"><span>Visit Japan Web 入境 QR</span></label>
-      <label class="ck"><input type="checkbox" data-k="flight"><span>網上預辦登機（HB2386 / HB309）<small>大灣區航空無餐膳，可以自備；起飛前 48 小時開。</small></span></label>
-      <label class="ck"><input type="checkbox" data-k="esim"><span>eSIM / 數據卡（車上用 Google Maps 要數據）</span></label>
-      <label class="ck"><input type="checkbox" data-k="cash"><span>換日圓現金（呼子朝市、牡蠣小屋、神社、小店）</span></label>
-      <label class="ck"><input type="checkbox" data-k="elder"><span>長者裝備：摺凳、暖水、常用藥、拐杖<small>太宰府天滿宮可免費借輪椅（社務所／案內所），唔使預約。</small></span></label>
-      <label class="ck"><input type="checkbox" data-k="docs"><span>文件包：護照、澳門車牌正本、國際車牌、租車／酒店確認信<small>全部截圖離線保存。</small></span></label>
-      <label class="ck"><input type="checkbox" data-k="carstuff"><span>車用品：電話支架、車充、AUX 線、擋風玻璃除霧布</span></label>
-    </div>
-  </div>
-</section>
+    <!-- 05 IMPORTANT NOTICES -->
+    <section id="notices">
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <h2>⚠️ 注意事項</h2>
+        <span class="sec-sub">冇雪胎應變 · 泊車限高 · 長者保暖 · 緊急電話</span>
+      </div>
+      <div class="grid-2">
+        <div class="notice-card warn">
+          <h3 class="notice-title">❄️ 冇雪胎三級應變方案（12/8–10 由布院段）</h3>
+          <ul>
+            <li><strong>Level 1（正常冇雪）：</strong>照常行大分自動車道，避開清晨 07:00 前及入夜後行山路。</li>
+            <li><strong>Level 2（大分道起霧／冬胎規制）：</strong>博多→由布院於<strong>日田 IC</strong> 落高速改行低海拔<strong>國道 210 號</strong>；由布院→小倉<strong>切忌行縣道 11 號（狹霧台）</strong>，改行國道 210 號落大分市平地再北上。</li>
+            <li><strong>Level 3（結冰／積雪）：</strong>切勿用普通胎硬闖！泊低架車喺博多駅或日田市 24 小時停車場，4 人轉搭 <strong>JR 久大本線</strong>往返由布院駅。</li>
+          </ul>
+        </div>
 
-<!-- ============ 須知 ============ -->
-<section id="info">
-  <div class="sec-head">
-    <span class="num">07</span>
-    <h2>自駕・天氣・實用</h2>
-    <span class="sub">出發前一定要睇</span>
-  </div>
-  <div class="rule"></div>
+        <div class="notice-card">
+          <h3 class="notice-title">🚗 自駕與泊車限高</h3>
+          <ul>
+            <li><strong>Serena 車高約 1.88m</strong>，切忌誤入限高 1.55m 嘅機械立體停車場，優先揀平面露天場。</li>
+            <li>博多泊隔壁 <strong>タイムズ白金2丁目</strong>（限高 2.1m，38 位，¥900/24h）。</li>
+            <li>還車前須加滿 <strong>Regular（紅色油槍）</strong>並保留收據；高速公路行 <strong>ETC 專用道</strong>，還車記得交回 ETC 卡。</li>
+          </ul>
+        </div>
 
-  <div class="info-grid">
-    <div class="info">
-      <h4><span class="dot"></span>自駕：澳門車牌點樣用</h4>
-      <ul>
-        <li>日本只承認 <b>1949 日內瓦公約樣式</b>的國際駕駛執照。澳門交通事務局發出的正是這個樣式，日本警方文件列明有效。</li>
-        <li>要帶齊三樣：<b>護照 + 澳門車牌正本 + 國際車牌</b>。少一樣租車公司都唔會交車。</li>
-        <li>申請：澳門「一戶通」網上申請，或交通事務局窗口；澳門車牌有效期要剩 <b>30 日以上</b>。</li>
-        <li>國際車牌有效期 1 年，由發照日起計；日本駕駛期由入境日起 1 年。</li>
-        <li>日本同澳門一樣<b>靠左行車</b>，但路口「止まれ」一定要停定。</li>
-        <li>高速公路用 <b>ETC 卡</b>；租車時加購，還車時連卡交回。</li>
-      </ul>
-    </div>
+        <div class="notice-card">
+          <h3 class="notice-title">👴 長者與冬日保暖</h3>
+          <ul>
+            <li>12 月福岡日落時間約 <strong>17:10</strong>，戶外景點已全數安排於日照時段，減少天黑行路。</li>
+            <li><strong>Day 3 福岡市內唔揸車</strong>，4 人搭的士代步最慳腳力；太宰府天満宮可免費借輪椅。</li>
+            <li>海邊（二見ヶ浦、門司港）及由布院清晨氣溫低兼大風，記得備妥頸巾、冷帽及暖包。</li>
+          </ul>
+        </div>
 
-    <div class="info">
-      <h4><span class="dot"></span>天氣與衣著（12 月上旬）</h4>
-      <ul>
-        <li>福岡／博多 8–14°C、小倉／門司 8–13°C、由布院 0–8°C；早晚溫差大，山區再低 3–4°C。</li>
-        <li>由布院海拔約 500m，<b>12 月可能落雪或結霜</b>：保暖內衣、羽絨、防水鞋。</li>
-        <li>皿倉山（622m）同門司港海邊風大體感更凍：防風外套、帽、頸巾、手套。</li>
-        <li>12 月日落約 <b>17:10</b>，行程盡量早出發，四點半後天黑得快。</li>
-        <li>室內暖氣強，用洋蔥式穿法。</li>
-      </ul>
-    </div>
+        <div class="notice-card">
+          <h3 class="notice-title">📞 緊急聯絡電話（點擊直撥）</h3>
+          <div class="tel-row urgent">
+            <strong>日本報警 / 救護・火警</strong>
+            <div>
+              <a class="tel-pill" href="tel:110">110</a>
+              <a class="tel-pill" href="tel:119">119</a>
+            </div>
+          </div>
+          <div class="tel-row">
+            <span>Budget 福岡機場出發航站樓店</span>
+            <a class="tel-link" href="tel:0927105922">092-710-5922</a>
+          </div>
+          <div class="tel-row">
+            <span>Rakuten STAY 福岡薬院客服</span>
+            <a class="tel-link" href="tel:+815017252914">+81-50-1725-2914</a>
+          </div>
+          <div class="tel-row">
+            <span>七輪炭火焼 啓修庵（由布院）</span>
+            <a class="tel-link" href="tel:0977768533">0977-76-8533</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <div class="info warnbox">
-      <h4><span class="dot"></span>冬季山路：雪胎與規制</h4>
-      <ul>
-        <li>12/8（太宰府→由布院，經湯布院IC）同 12/10（由布院→小倉，經由布岳／日出JCT）兩段都在山區，<b>清晨同夜間可能結冰</b>。</li>
-        <li>大分自動車道 湯布院IC～由布岳スマートIC 一帶，落雪時會實施 <b>冬タイヤ規制</b>（冇雪胎唔准入）。</li>
-        <li>租車時<b>明確要求 スタッドレス（雪胎）</b>，唔要「チェーン規制対応」就算；九州租車公司未必隻隻車有，要早訂。</li>
-        <li>出發前查 <b>NEXCO 西日本 通行止め・規制情報</b>（w-nexco.co.jp）。有規制就改行 九州道（湯布院IC → 鳥栖JCT → 小倉東IC），多約 20 分鐘但全高速主線。</li>
-        <li>結冰路面唔好急煞、唔好大角度扭方向；落坡用低速檔。</li>
-      </ul>
-    </div>
+    <!-- 06 POINT-AND-SHOW JAPANESE CARDS -->
+    <section id="jp-cards" class="no-print">
+      <div class="sec-head">
+        <span class="sec-num">06</span>
+        <h2>🗣️ 指指點點大字日文卡</h2>
+        <span class="sec-sub">點擊卡片即彈出全螢幕高對比大字，直接遞部電話俾店員睇</span>
+      </div>
+      <div id="jp-grid" class="grid-2"></div>
+    </section>
 
-    <div class="info okbox">
-      <h4><span class="dot"></span>紅葉 Plan B（兩個點都平坦）</h4>
-      <ul>
-        <li><b>舞鶴公園落葉</b> → 友泉亭公園（平坦日式庭園，紅葉＋茶室）或大濠公園（銀杏）。</li>
-        <li><b>太宰府落葉</b> → 照去，銀杏＋境內建築仍然好行；加九州国立博物館（室內）。</li>
-        <li><b>唔建議</b>：千如寺、大興善寺、秋月城跡 — 全部樓梯多，長者辛苦。</li>
-        <li>查詢：tenki.jp/koyo（出發前 3 日睇一次就夠）。</li>
-      </ul>
-    </div>
+    <!-- 07 OFFLINE MEMO & SOUVENIR LIST -->
+    <section id="memo-pad" class="no-print">
+      <div class="sec-head">
+        <span class="sec-num">07</span>
+        <h2>📝 行程備忘錄／手信清單</h2>
+        <span class="sec-sub">支援分類篩選、打剔及刪除 · 自動離線儲存</span>
+      </div>
+      <div class="card">
+        <div class="memo-form">
+          <select id="memo-cat">
+            <option value="手信">🎁 手信</option>
+            <option value="泊車">🅿️ 泊車</option>
+            <option value="餐廳">🍽️ 餐廳</option>
+            <option value="其他">📝 其他</option>
+          </select>
+          <input id="memo-input" type="text" placeholder="輸入手信、停車場樓層車位或待辦事項..." />
+          <button class="memo-add-btn" onclick="addMemo()">＋ 新增</button>
+        </div>
+        <div id="memo-filters" class="filter-bar"></div>
+        <ul id="memo-list" class="memo-list"></ul>
+      </div>
+    </section>
 
-    <div class="info">
-      <h4><span class="dot"></span>長者同行 · 樓梯地圖</h4>
-      <ul>
-        <li><b>零樓梯（推介）</b>：太宰府天満宮（免費借輪椅、有無障礙參拜路線）、小倉城（天守閣有電梯）、リバーウォーク、旦過市場、魚町銀天街（有蓋）、門司港レトロ（平地）、唐戶市場（1 樓平地）、皿倉山（纜車＋室內展望台）、舞鶴公園・大濠公園、別府海地獄（平地環路）。</li>
-        <li><b>少量樓梯（要扶）</b>：柳川川下り上落船（如加，2–3 級）、関門トンネル行人隧道（有斜路）、別府個別池邊濕滑。</li>
-        <li><b>唔安排</b>：皿倉山登山步道、由布岳登山口、千如寺、大興善寺。</li>
-        <li>每個景點之間預留 15 分鐘休息；車上放摺凳同暖水。</li>
-      </ul>
-    </div>
+  </main>
 
-    <div class="info">
-      <h4><span class="dot"></span>泊車與道路</h4>
-      <ul>
-        <li>博多／天神泊車 ¥300–600／小時；<b>你住薬院 → 泊「タイムズ白金2丁目」24 小時上限 ¥900</b>（車高 2.1m，唔可以預約；滿咗泊白金1丁目第6 ¥800／24h）。</li>
-        <li><b>小倉</b>：小倉駅周邊酒店停車場多數 ¥1,000–1,500／晚、先到先得，部分車高限制 1.55–2.1m；旦過市場附近 ¥200／30 分。</li>
-        <li><b>由布院</b>：<b>你住嘅「響」有免費車位 1 台</b>（屋前）；湯の坪街道一帶 ¥500–1,000，旺季 10 點前到。</li>
-        <li><b>門司港</b>：レトロ 駐車場 ¥300／小時左右；<b>唐戶市場</b> ¥200／小時，週末爆滿，11:00 前到。</li>
-        <li>太宰府周末停車場爆滿，最好 10 點前到。</li>
-        <li>加油站：自助（セルフ）先付款；還車前加滿並保留單據。</li>
-      </ul>
-    </div>
+  <footer>
+    福岡・九州北部 8 日 7 夜自駕行程（2026.12.05–12.12）｜100% 離線自包含手冊 · 祝旅途平安順遂 🚗✨
+  </footer>
 
-    <div class="info">
-      <h4><span class="dot"></span>應急與實用</h4>
-      <ul>
-        <li>警察 <b>110</b>、消防救護 <b>119</b>；租車公司有 24 小時道路救援電話，貼在車上。</li>
-        <li>香港／澳門旅客免簽 90 日；護照有效期 6 個月以上。</li>
-        <li>小倉城天守閣 ¥350，開放 9:00–17:00（最後入館 16:30）。</li>
-        <li>皿倉山 ケーブルカー 來回約 ¥1,230，運行至 22:00 左右（冬季班次較疏，上山前查時刻表）。</li>
-        <li>日本多數地方仍收現金；便利店可 ATM 提款。</li>
-      </ul>
-    </div>
-  </div>
-</section>
+  <script>
+    // ==========================================
+    // 1. SAFE STORAGE (Works in sandboxed iframes)
+    // ==========================================
+    const memStore = {};
+    const safeStore = {
+      get(k) {
+        try { return window.localStorage.getItem(k); }
+        catch (e) { return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null; }
+      },
+      set(k, v) {
+        try { window.localStorage.setItem(k, v); }
+        catch (e) { memStore[k] = String(v); }
+      }
+    };
 
-<!-- ============ 應變 ============ -->
-<section id="risk">
-  <div class="sec-head">
-    <span class="num">08</span>
-    <h2>突發應變表</h2>
-    <span class="sub">出事唔用腦，照住做</span>
-  </div>
-  <div class="rule"></div>
-
-  <table class="risk">
-    <tr><th style="width:170px">情況</th><th>即刻做</th></tr>
-    <tr><td>湯布院山路段結冰／通行止</td><td>睇 NEXCO 規制情報；改行 九州道（湯布院IC → 鳥栖JCT → 小倉東IC），多約 20 分鐘。如果全日封閉，延後至下午出發，或取消別府改留由布院。</td></tr>
-    <tr><td>租車冇雪胎</td><td>即場要求換車，或問清楚「チェーン規制時可唔可以裝鏈」；唔得就盡量行 九州道 主線，避免走山區一般道。</td></tr>
-    <tr><td>だんごあん 冇開 / 已收季</td><td>冬季只開週六日而且要預約，12 月上旬可能已收季。<b>出發前一星期打電話 0946-25-0506 確認</b>。冇開就只行秋月城下町（免費、平坦），或者改食甘木市區／太宰府；唔好白走 48 km。</td></tr>
-    <tr><td>秋月排隊太長</td><td>週末排 1–2 小時係常態。如果 15:45 到見到長龍，<b>直接放棄、只行城下町</b>（紅葉免費），唔好為食飯搞到 18:00 先返到博多。或者改 12/6 10:00 開門第一批去（要放棄糸島）。</td></tr>
-    <tr><td>舞鶴公園已落葉</td><td>改友泉亭公園（平坦日式庭園，紅葉＋茶室）或大濠公園（銀杏）；太宰府照去，兩個點都平坦。</td></tr>
-    <tr><td>太宰府人太多／落雨</td><td>改去九州国立博物館（室內、電扶梯）；或提早 13:00 出發去由布院，早啲 check-in 浸溫泉。</td></tr>
-    <tr><td>長者行到攰 / 唔想行</td><td>即場刪下一個景點，返車或找咖啡店休息；太宰府可借輪椅；小倉全部景點有電梯／平路，唔使逼長者行樓梯。</td></tr>
-    <tr><td>落雨</td><td>室內替補：九州国立博物館（太宰府）、リバーウォーク北九州、小倉城、魚町銀天街（有蓋）、teamLab Forest、アミュプラザ博多。</td></tr>
-    <tr><td>高速塞車／事故</td><td>改用国道 3 号（博多–小倉）／国道 10 号（小倉–別府）／国道 202 号（糸島）；預留 buffer，重要預約打電話通知。</td></tr>
-    <tr><td>Day 8 路上塞車</td><td>09:45 出車，實際車程 1 小時 15 分、排 1 小時 30 分，離起飛 2 小時 15 分。如果 11:00 仍未到太宰府IC，即刻打電話通知航空公司同租車公司，唔好自己硬闖；必要時跳過入油同驗車拍照，直接交車。</td></tr>
-    <tr><td>有人病／受傷</td><td>119 叫救護車（有中文翻譯服務）；旅遊保險熱線先開 case，保留收據。</td></tr>
-    <tr><td>租車撞花</td><td>報警（110）攞事故證明，影相，通知租車公司；有 NOC 補償就交定額，唔好私下和解。</td></tr>
-  </table>
-</section>
-
-</main>
-
-<footer>
-  <div class="wrap">
-    <div>福岡・九州北部 8 日 7 夜｜2026.12.05 – 12.12｜4 成人 · 自駕 · 3 基地（博多 / 由布院 / 小倉）</div>
-    <div>更新：2026-11-14 · 航班 HB2386 / HB309 · 租車 Budget 140821738 · 住宿 Rakuten STAY 薬院 / 金鱗湖温泉宿 響 · 雪胎同小倉住宿待確認</div>
-  </div>
-</footer>
-
-<script>
-(function(){
-  /* ---------- 行程篩選 ---------- */
-  var btns = document.querySelectorAll('#filters button');
-  var days = document.querySelectorAll('.day');
-  btns.forEach(function(b){
-    b.addEventListener('click', function(){
-      btns.forEach(function(x){x.classList.remove('on')});
-      b.classList.add('on');
-      var f = b.getAttribute('data-f');
-      days.forEach(function(d){
-        if(f === 'all' || d.getAttribute('data-tags').indexOf(f) > -1){
-          d.classList.remove('dim');
-        } else {
-          d.classList.add('dim');
-        }
-      });
-    });
-  });
-
-  /* ---------- 預算計算 ---------- */
-  var ids = ['b-people','b-nights','b-room','b-yufuin','b-clean','b-cardays','b-carrate','b-carextra','b-meal','b-ticket','b-misc','b-fx'];
-  var defaults = {};
-  ids.forEach(function(id){ defaults[id] = document.getElementById(id).value; });
-
-  function num(id){ var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? 0 : v; }
-  function yen(n){ return '¥' + Math.round(n).toLocaleString('en-US'); }
-
-  function calc(){
-    var people = Math.max(1, num('b-people'));
-    var nights = num('b-nights');
-    var room   = num('b-room');
-    var yufuin = num('b-yufuin');
-    var clean  = num('b-clean');
-    var cdays  = num('b-cardays');
-    var crate  = num('b-carrate');
-    var cextra = num('b-carextra');
-    var meal   = num('b-meal');
-    var ticket = num('b-ticket');
-    var misc   = num('b-misc');
-    var fx     = num('b-fx');
-
-    /* 由布院 2 晚獨立計，其餘晚數用 room 價 */
-    var stay = Math.max(0, nights - 2) * room + yufuin + clean;
-    var car  = cdays * crate + cextra;
-    var eat  = people * cdays * meal;
-    var tick = people * ticket;
-    var shop = people * misc;
-    var total = stay + car + eat + tick + shop;
-    var per = total / people;
-
-    document.getElementById('b-total').textContent = yen(total);
-    document.getElementById('b-per').textContent =
-      '每人 ' + yen(per) + ' · 約 MOP ' + Math.round(per * fx).toLocaleString('en-US');
-    document.getElementById('b-daily').textContent = yen(per / Math.max(1, cdays));
-
-    var rows = [
-      ['住宿', stay, '#b23b2e'],
-      ['租車+交通', car, '#c07a3e'],
-      ['餐飲', eat, '#a98552'],
-      ['門票活動', tick, '#4a7c59'],
-      ['購物雜費', shop, '#5b6b7a']
+    // ==========================================
+    // 2. COMPLETE 8-DAY TRIP DATA
+    // ==========================================
+    const tripData = [
+      {
+        day: 1, date: "12/05", wk: "SAT", color: "#b84a27",
+        title: "抵達福岡 → 放棄秋月，直入博多休息",
+        meta: "輕鬆安頓 · 車程約 25 分",
+        stay: "住 博多 (1/3)",
+        stops: [
+          { time: "13:00", name: "福岡機場 FUK 抵達（HB2386）", lat: 33.5859, lng: 130.4507, mapcode: "13 295 369*63", desc: "國際線入境及取行李，預留約 45–50 分鐘。" },
+          { time: "14:00", name: "Budget 福岡機場出發航站樓店取車", lat: 33.5916, lng: 130.4408, mapcode: "13 295 628*22", desc: "國際線 1F Counter 報到 → 接駁車 5 分鐘到店（榎田 2-7-3）。", note: "✅ 預約號 #140821738｜Serena 8人車｜¥100,730（含免責＋ETC卡，無雪胎）。", booked: true },
+          { time: "15:10", name: "タイムズ白金2丁目泊車 / Rakuten STAY 福岡薬院", lat: 33.5785, lng: 130.4060, mapcode: "13 288 455*11", desc: "泊隔壁 Times（¥900/24h，限高 2.1m，38位），15:00 後自助 Check-in 休息。", note: "放棄秋月 だんごあん，長者落機後可直接喺房小睡充電。" },
+          { time: "18:00", name: "博多もつ鍋 ＋ 博多駅「光之街」燈飾", lat: 33.5902, lng: 130.4207, mapcode: "13 320 403*44", desc: "食暖笠笠嘅博多牛腸鍋，順便睇博多站前聖誕燈飾。" }
+        ]
+      },
+      {
+        day: 2, date: "12/06", wk: "SUN", color: "#216869",
+        title: "呼子朝市 · 糸島海岸 · 伊都菜彩",
+        meta: "趁日照先睇海 · 伊都菜彩調至尾站",
+        stay: "住 博多 (2/3)",
+        stops: [
+          { time: "08:30", name: "薬院出發往呼子", lat: 33.5785, lng: 130.4060, desc: "福岡都市高速 → 西九州道 → 唐津（車程約 1 小時 15 分），提早出發避開假日排隊。" },
+          { time: "09:45", name: "呼子朝市 ＋ 河太郎/いか本家活魷魚午餐", lat: 33.5414, lng: 129.8922, mapcode: "521 638 063*82", desc: "先抽活魷魚整理券，再行全平路呼子朝市。活魷魚店建議要求一樓平層座位。" },
+          { time: "13:50", name: "桜井二見ヶ浦（夫婦岩白色鳥居）", lat: 33.6406, lng: 130.1932, mapcode: "224 762 496*55", desc: "停車場行 2 分鐘即達，全程平坦，趁陽光正好影海景。" },
+          { time: "14:40", name: "櫻井神社", lat: 33.6197, lng: 130.2038, mapcode: "224 673 744*22", desc: "車程 10 分鐘，境內平坦有樹蔭同長椅。" },
+          { time: "15:25", name: "UOVO 糸島", lat: 33.6352, lng: 130.1815, mapcode: "224 731 582*11", desc: "趁 17:10 日落前坐 Terrace 睇海，食天上卵布甸、軟雪糕配咖啡。" },
+          { time: "16:40", name: "JA糸島產直市場 伊都菜彩", lat: 33.5625, lng: 130.2233, mapcode: "224 527 408*33", desc: "營業至 18:00。尾站買糸島士多啤梨、明太子及特產，買完直接返酒店入雪櫃！" }
+        ]
+      },
+      {
+        day: 3, date: "12/07", wk: "MON", color: "#5c6b73",
+        title: "福岡市內紅葉 · 天神慢遊",
+        meta: "市內唔揸車搭的士 · 最輕鬆",
+        stay: "住 博多 (3/3)",
+        stops: [
+          { time: "09:30", name: "舞鶴公園・大濠公園", lat: 33.5861, lng: 130.3764, mapcode: "13 316 534*14", desc: "將車泊喺薬院唔郁，4 人搭的士過來。全平路、長椅多、有洗手間。" },
+          { time: "13:00", name: "天神商圈午餐及購物", lat: 33.5915, lng: 130.3989, mapcode: "13 318 677*00", desc: "天神地下街及百貨室內暖氣充足，行攰隨時坐低飲茶。" }
+        ]
+      },
+      {
+        day: 4, date: "12/08", wk: "TUE", color: "#7b4b94",
+        title: "博多 → 太宰府 → 日田豆田町 → 由布院",
+        meta: "移動日 · 順路慢遊",
+        stay: "住 由布院 (1/2)",
+        stops: [
+          { time: "09:00", name: "薬院退房 → 09:30 太宰府天満宮", lat: 33.5215, lng: 130.5349, mapcode: "55 364 114*55", desc: "境內平坦、免費借輪椅、無障礙參拜路線，必食熱辣辣梅枝餅。" },
+          { time: "11:45", name: "日田豆田町老街 ＋ 午餐", lat: 33.3292, lng: 130.9355, mapcode: "202 889 452*66", desc: "九州小京都平坦老街，中途休息食日田炒麵或鰻魚飯。" },
+          { time: "15:15", name: "金鱗湖温泉宿 響（一棟貸・素泊）", lat: 33.2665, lng: 131.3695, mapcode: "269 359 551*44", desc: "免費 1 車位、私人源泉風呂。如大分道有冬胎規制，由日田改行國道 210 號入由布院。" }
+        ]
+      },
+      {
+        day: 5, date: "12/09", wk: "WED", color: "#d17a22",
+        title: "金鱗湖晨霧 · 別府海地獄 · 啓修庵",
+        meta: "由布院慢活 · 已訂晚餐",
+        stay: "住 由布院 (2/2)",
+        stops: [
+          { time: "07:30", name: "金鱗湖晨霧", lat: 33.2666, lng: 131.3696, mapcode: "269 359 582*12", desc: "民宿行 1 分鐘即達湖邊，睇完冬季晨霧返屋企食早餐、再浸晨湯。" },
+          { time: "10:30", name: "別府海地獄等平坦園區", lat: 33.3156, lng: 131.4694, mapcode: "46 521 486*17", desc: "精選海地獄等平坦園區，輕鬆行逛。氣溫低時避開狹霧台山路。" },
+          { time: "19:00", name: "晚餐：七輪炭火焼 啓修庵", lat: 33.2669, lng: 131.3676, mapcode: "269 359 428*74", desc: "由「響」步行幾分鐘即達！主打大分冠地雞、豐後牛七輪炭火燒。", note: "✅ 已預約 #SE8880144｜4名禁煙桌椅席｜0977-76-8533｜大分県由布市湯布院町川上1542-1", booked: true }
+        ]
+      },
+      {
+        day: 6, date: "12/10", wk: "THU", color: "#2d6a4f",
+        title: "由布院 → 小倉城 · 皿倉山夜景",
+        meta: "東九州道北上 · 約 1 小時 45 分",
+        stay: "住 小倉 (1/2)",
+        stops: [
+          { time: "09:00", name: "由布院出發往小倉", lat: 33.2665, lng: 131.3695, desc: "經東九州道北上（若受天氣影響，改行國道 210 號落大分市再北上）。" },
+          { time: "11:30", name: "小倉城・旦過市場", lat: 33.8844, lng: 130.8743, mapcode: "16 502 682*33", desc: "市區平路為主，輕鬆午餐及行逛後 Check-in 小倉酒店。" },
+          { time: "17:00", name: "皿倉山纜車夜景", lat: 33.8548, lng: 130.8065, mapcode: "16 439 455*11", desc: "搭登山纜車＋斜坡車直上山頂，免行樓梯睇新日本三大夜景。" }
+        ]
+      },
+      {
+        day: 7, date: "12/11", wk: "FRI", color: "#1d4e89",
+        title: "下關唐戶市場（週五限定）· 門司港",
+        meta: "關門海峽一日遊",
+        stay: "住 小倉 (2/2)",
+        stops: [
+          { time: "09:15", name: "小倉出發往關門海峽", lat: 33.8867, lng: 130.8825, desc: "經關門隧道或關門橋過海至山口縣下關（車程約 35 分鐘）。" },
+          { time: "10:00", name: "下關唐戶市場（週五限定屋台）", lat: 33.9562, lng: 130.9464, mapcode: "16 717 175*55", desc: "活きいき馬関街 10:00 開市！即買即食河豚刺身、大拖羅壽司、海膽丼，全平路。" },
+          { time: "13:30", name: "門司港懷舊區", lat: 33.9461, lng: 130.9628, mapcode: "16 687 694*22", desc: "平坦海濱步道影復古建築、藍翼門司吊橋，坐低食燒咖哩飲下午茶。" }
+        ]
+      },
+      {
+        day: 8, date: "12/12", wk: "SAT", color: "#6d597a",
+        title: "小倉 → 福岡機場還車 → 返香港",
+        meta: "提早 45 分鐘出發 · 輕鬆唔趕機",
+        stay: "回程返家",
+        stops: [
+          { time: "09:00", name: "小倉提早出發往福岡機場", lat: 33.8867, lng: 130.8825, desc: "九州自動車道南下（約 75–80 km），充裕緩衝應對週六車流。" },
+          { time: "10:15", name: "機場附近入滿油 → 10:30 Budget 還車", lat: 33.5916, lng: 130.4408, mapcode: "13 295 628*22", desc: "加滿 Regular 保留收據，交回車輛及 ETC 卡，搭免費接駁車去國際線。" },
+          { time: "11:00", name: "福岡機場報到（13:45 HB309 返香港）", lat: 33.5859, lng: 130.4507, mapcode: "13 295 369*63", desc: "提早超過 2.5 小時到場，從容托運行李買手信，16:50 抵達香港。" }
+        ]
+      }
     ];
-    var html = '';
-    rows.forEach(function(r){
-      var pct = total > 0 ? (r[1] / total * 100) : 0;
-      html += '<div class="brow"><div class="n">' + r[0] + '</div>' +
-              '<div class="btrack"><div class="bfill" style="width:' + pct.toFixed(1) + '%;background:' + r[2] + '"></div></div>' +
-              '<div class="bval">' + yen(r[1]) + '</div></div>';
+
+    // ==========================================
+    // 3. SVG MAP PROJECTION, ZOOM, PAN & RENDER
+    // ==========================================
+    const LON_MIN = 129.75, LON_MAX = 131.65;
+    const LAT_MIN = 33.15, LAT_MAX = 34.05;
+    const SVG_W = 1000, SVG_H = 560;
+
+    function project(lat, lng) {
+      const x = ((lng - LON_MIN) / (LON_MAX - LON_MIN)) * SVG_W;
+      const y = ((LAT_MAX - lat) / (LAT_MAX - LAT_MIN)) * SVG_H;
+      return { x, y };
+    }
+
+    const svgEl = document.getElementById('kyushu-svg');
+    let vb = { x: 0, y: 0, w: SVG_W, h: SVG_H };
+    let animFrame = null;
+
+    function applyViewBox() {
+      svgEl.setAttribute('viewBox', `${vb.x.toFixed(1)} ${vb.y.toFixed(1)} ${vb.w.toFixed(1)} ${vb.h.toFixed(1)}`);
+    }
+
+    function animateViewBox(target, duration = 360) {
+      if (animFrame) cancelAnimationFrame(animFrame);
+      const start = { ...vb };
+      const t0 = performance.now();
+      function step(now) {
+        const p = Math.min(1, (now - t0) / duration);
+        const ease = 1 - Math.pow(1 - p, 3);
+        vb.x = start.x + (target.x - start.x) * ease;
+        vb.y = start.y + (target.y - start.y) * ease;
+        vb.w = start.w + (target.w - start.w) * ease;
+        vb.h = start.h + (target.h - start.h) * ease;
+        applyViewBox();
+        if (p < 1) animFrame = requestAnimationFrame(step);
+      }
+      animFrame = requestAnimationFrame(step);
+    }
+
+    window.zoomMap = function(factor) {
+      const newW = Math.max(160, Math.min(SVG_W, vb.w * factor));
+      const newH = newW * (SVG_H / SVG_W);
+      const cx = vb.x + vb.w / 2;
+      const cy = vb.y + vb.h / 2;
+      animateViewBox({
+        x: Math.max(-100, Math.min(SVG_W - newW + 100, cx - newW / 2)),
+        y: Math.max(-80, Math.min(SVG_H - newH + 80, cy - newH / 2)),
+        w: newW,
+        h: newH
+      }, 220);
+    };
+
+    window.resetMapView = function() {
+      animateViewBox({ x: 0, y: 0, w: SVG_W, h: SVG_H }, 320);
+    };
+
+    function fitPoints(points) {
+      if (!points.length) { resetMapView(); return; }
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      points.forEach(p => {
+        if (p.x < minX) minX = p.x;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.y > maxY) maxY = p.y;
+      });
+      const pad = 75;
+      let bw = Math.max(240, (maxX - minX) + pad * 2);
+      let bh = Math.max(135, (maxY - minY) + pad * 2);
+      const ratio = SVG_W / SVG_H;
+      if (bw / bh > ratio) bh = bw / ratio;
+      else bw = bh * ratio;
+      if (bw > SVG_W) { bw = SVG_W; bh = SVG_H; }
+      const cx = (minX + maxX) / 2;
+      const cy = (minY + maxY) / 2;
+      animateViewBox({
+        x: Math.max(-40, Math.min(SVG_W - bw + 40, cx - bw / 2)),
+        y: Math.max(-30, Math.min(SVG_H - bh + 30, cy - bh / 2)),
+        w: bw,
+        h: bh
+      });
+    }
+
+    // Drag Panning (Mouse & Touch)
+    let isDragging = false, dragStart = null, vbStart = null;
+    svgEl.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.map-pin')) return;
+      isDragging = true;
+      dragStart = { x: e.clientX, y: e.clientY };
+      vbStart = { ...vb };
+      svgEl.setPointerCapture(e.pointerId);
     });
-    document.getElementById('b-bars').innerHTML = html;
-  }
-
-  window.resetBudget = function(){
-    ids.forEach(function(id){ document.getElementById(id).value = defaults[id]; });
-    calc();
-  };
-  ids.forEach(function(id){
-    document.getElementById(id).addEventListener('input', calc);
-  });
-  calc();
-
-  /* ---------- 勾選清單（localStorage） ---------- */
-  var KEY = 'fukuoka2026.checklist.v2';
-  var boxes = Array.prototype.slice.call(document.querySelectorAll('.ck input'));
-  var saved = {};
-  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { saved = {}; }
-
-  function refresh(){
-    var done = boxes.filter(function(b){ return b.checked; }).length;
-    document.getElementById('ck-count').textContent = done + ' / ' + boxes.length;
-    document.getElementById('ck-bar').style.width = (boxes.length ? done / boxes.length * 100 : 0) + '%';
-  }
-  boxes.forEach(function(b){
-    if(saved[b.getAttribute('data-k')]) b.checked = true;
-    b.addEventListener('change', function(){
-      saved[b.getAttribute('data-k')] = b.checked;
-      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {}
-      refresh();
+    svgEl.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const rect = svgEl.getBoundingClientRect();
+      const dx = (e.clientX - dragStart.x) * (vbStart.w / rect.width);
+      const dy = (e.clientY - dragStart.y) * (vbStart.h / rect.height);
+      vb.x = Math.max(-150, Math.min(SVG_W - vb.w + 150, vbStart.x - dx));
+      vb.y = Math.max(-100, Math.min(SVG_H - vb.h + 100, vbStart.y - dy));
+      applyViewBox();
     });
-  });
-  refresh();
+    svgEl.addEventListener('pointerup', () => { isDragging = false; });
+    svgEl.addEventListener('pointercancel', () => { isDragging = false; });
 
-  window.resetChecks = function(){
-    boxes.forEach(function(b){ b.checked = false; });
-    saved = {};
-    try { localStorage.removeItem(KEY); } catch(e) {}
-    refresh();
-  };
+    let activeDay = 'all';
 
-  /* ---------- 行程選項（會記住） ---------- */
-  var OPT_KEY = 'fukuoka2026.options.v2';
-  var optState = {};
-  try { optState = JSON.parse(localStorage.getItem(OPT_KEY) || '{}'); } catch(e) { optState = {}; }
-  var optBtns = Array.prototype.slice.call(document.querySelectorAll('.opt-btn'));
+    function renderSvgMap() {
+      const routesG = document.getElementById('svg-routes');
+      const pinsG = document.getElementById('svg-pins');
+      const days = activeDay === 'all' ? tripData : tripData.filter(d => d.day === activeDay);
 
-  function optRefresh(){
-    var names = [];
-    optBtns.forEach(function(b){
-      var k = b.getAttribute('data-k');
-      var card = b.closest('.opt');
-      var on = !!optState[k];
-      card.classList.toggle('on', on);
-      b.textContent = on ? '已加入 ✓' : '加入行程';
-      if(on) names.push(card.querySelector('h4').textContent);
-    });
-    document.getElementById('opt-count').textContent = names.length;
-    document.getElementById('opt-list').textContent = names.length ? '：' + names.join('、') : '';
-  }
+      let routesHtml = '';
+      let pinsHtml = '';
+      const allPts = [];
 
-  optBtns.forEach(function(b){
-    b.addEventListener('click', function(){
-      var k = b.getAttribute('data-k');
-      if(optState[k]) { delete optState[k]; } else { optState[k] = true; }
-      try { localStorage.setItem(OPT_KEY, JSON.stringify(optState)); } catch(e) {}
-      optRefresh();
-    });
-  });
+      days.forEach(d => {
+        const pts = d.stops.map(s => project(s.lat, s.lng));
+        pts.forEach(p => allPts.push(p));
 
-  window.resetOpts = function(){
-    optState = {};
-    try { localStorage.removeItem(OPT_KEY); } catch(e) {}
-    optRefresh();
-  };
-  optRefresh();
+        if (pts.length > 1) {
+          const ptsStr = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+          routesHtml += `<polyline class="route-line" points="${ptsStr}" stroke="${d.color}" stroke-width="3.2" opacity="0.88" />`;
+        }
 
-  /* ---------- 導航高亮 ---------- */
-  var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
-  var targets = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
-  function spy(){
-    var y = window.scrollY + 120, idx = 0;
-    targets.forEach(function(t, i){
-      if(t && t.offsetTop <= y) idx = i;
-    });
-    links.forEach(function(a, i){ a.classList.toggle('on', i === idx); });
-  }
-  window.addEventListener('scroll', spy, {passive:true});
-  spy();
-})();
-</script>
+        d.stops.forEach((s, idx) => {
+          const p = pts[idx];
+          // Slight offset if multiple pins share identical coords
+          const jitterX = (d.day % 3 - 1) * (activeDay === 'all' ? 4 : 0);
+          const jitterY = (idx % 2 === 0 ? -2 : 2) * (activeDay === 'all' ? 1.5 : 0);
+          const px = p.x + jitterX;
+          const py = p.y + jitterY;
+          pinsHtml += `
+            <g class="map-pin" transform="translate(${px.toFixed(1)}, ${py.toFixed(1)})" onclick="openStopInfo(${d.day}, ${idx})">
+              <circle class="pin-bg" r="12" fill="${d.color}" stroke="#ffffff" stroke-width="2.5" filter="url(#pinShadow)" />
+              <text y="3.8" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800" pointer-events="none">D${d.day}</text>
+            </g>
+          `;
+        });
+      });
+
+      routesG.innerHTML = routesHtml;
+      pinsG.innerHTML = pinsHtml;
+
+      if (activeDay === 'all') resetMapView();
+      else fitPoints(allPts);
+    }
+
+    window.openStopInfo = function(dayNum, stopIdx) {
+      const d = tripData.find(x => x.day === dayNum);
+      if (!d || !d.stops[stopIdx]) return;
+      const s = d.stops[stopIdx];
+      const card = document.getElementById('map-info-card');
+      const badge = document.getElementById('mic-badge');
+      badge.textContent = `Day ${d.day} (${d.date}) · ${s.time}`;
+      badge.style.background = d.color;
+      document.getElementById('mic-title').textContent = s.name;
+      document.getElementById('mic-desc').textContent = s.desc;
+
+      const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}`;
+      let btns = `<a class="btn-sm btn-teal" href="${gmapUrl}" target="_blank" rel="noopener noreferrer">🗺️ Google Maps 導航</a>`;
+      if (s.mapcode) {
+        btns += `<button class="btn-sm btn-mono" onclick="copyText('${s.mapcode}')">📋 ${s.mapcode}</button>`;
+      }
+      document.getElementById('mic-actions').innerHTML = btns;
+      card.classList.add('open');
+    };
+
+    window.closeMapInfo = function() {
+      document.getElementById('map-info-card').classList.remove('open');
+    };
+
+    window.focusStop = function(dayNum, stopIdx) {
+      const d = tripData.find(x => x.day === dayNum);
+      if (!d || !d.stops[stopIdx]) return;
+      const s = d.stops[stopIdx];
+      if (activeDay !== 'all' && activeDay !== dayNum) {
+        selectDay(dayNum);
+      }
+      document.getElementById('map-section').scrollIntoView({ behavior: 'smooth' });
+      const p = project(s.lat, s.lng);
+      const w = 320, h = w * (SVG_H / SVG_W);
+      animateViewBox({
+        x: Math.max(-40, Math.min(SVG_W - w + 40, p.x - w / 2)),
+        y: Math.max(-30, Math.min(SVG_H - h + 30, p.y - h / 2)),
+        w, h
+      }, 360);
+      openStopInfo(dayNum, stopIdx);
+    };
+
+    // ==========================================
+    // 4. HELPERS (Toast, Clipboard, Google Maps)
+    // ==========================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    window.copyText = function(text) {
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast(`✅ 已複製 MapCode：${text}`); }
+        catch (e) { showToast(`MapCode：${text}`); }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(`✅ 已複製 MapCode：${text}`)).catch(fallback);
+      } else {
+        fallback();
+      }
+    };
+
+    function dayRouteUrl(stops) {
+      if (stops.length === 1) return `https://www.google.com/maps/search/?api=1&query=${stops[0].lat},${stops[0].lng}`;
+      const origin = `${stops[0].lat},${stops[0].lng}`;
+      const dest = `${stops[stops.length - 1].lat},${stops[stops.length - 1].lng}`;
+      const wp = stops.slice(1, -1).map(s => `${s.lat},${s.lng}`).join('|');
+      let u = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(dest)}&travelmode=driving`;
+      if (wp) u += `&waypoints=${encodeURIComponent(wp)}`;
+      return u;
+    }
+
+    // ==========================================
+    // 5. RENDER FILTERS, ITINERARY & MAPCODES
+    // ==========================================
+    function renderFilters() {
+      const bar = document.getElementById('filter-bar');
+      bar.innerHTML = `<button class="pill-btn ${activeDay === 'all' ? 'active' : ''}" onclick="selectDay('all')">全部 8 日環線</button>` +
+        tripData.map(d => `
+          <button class="pill-btn ${activeDay === d.day ? 'active' : ''}" onclick="selectDay(${d.day})">
+            <span class="dot" style="background:${d.color}"></span>Day ${d.day} (${d.date})
+          </button>
+        `).join('');
+    }
+
+    function renderItinerary() {
+      const list = document.getElementById('itinerary-list');
+      const days = activeDay === 'all' ? tripData : tripData.filter(d => d.day === activeDay);
+      list.innerHTML = days.map(d => `
+        <article class="day-card">
+          <div class="day-side" style="border-top:5px solid ${d.color}">
+            <div>
+              <div class="d-num">DAY ${d.day}</div>
+              <div class="d-date">${d.date}</div>
+              <div class="d-wk">${d.wk}</div>
+            </div>
+            <div class="d-stay">${d.stay}</div>
+          </div>
+          <div class="day-body">
+            <div class="day-top">
+              <div>
+                <h3>${d.title}</h3>
+                <span class="day-meta">${d.meta}</span>
+              </div>
+              <a class="btn-sm btn-teal no-print" href="${dayRouteUrl(d.stops)}" target="_blank" rel="noopener noreferrer">🗺️ 開啟當日 Google Maps 駕駛路線</a>
+            </div>
+            <ul class="timeline">
+              ${d.stops.map((s, idx) => `
+                <li class="stop-row">
+                  <div class="stop-time">${s.time}</div>
+                  <div>
+                    <div class="stop-name">${s.name}</div>
+                    <p class="stop-desc">${s.desc}</p>
+                    ${s.note ? `<div class="stop-note ${s.booked ? 'booked' : ''}">${s.note}</div>` : ''}
+                    <div class="btn-row no-print">
+                      <button class="btn-sm btn-teal-soft" onclick="focusStop(${d.day}, ${idx})">📍 地圖定位</button>
+                      <a class="btn-sm btn-accent-soft" href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}" target="_blank" rel="noopener noreferrer">🧭 Google Maps</a>
+                      ${s.mapcode ? `<button class="btn-sm btn-mono" onclick="copyText('${s.mapcode}')">📋 複製 MapCode: ${s.mapcode}</button>` : ''}
+                    </div>
+                  </div>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderMapCodeTable() {
+      const tbody = document.getElementById('mapcode-tbody');
+      const rows = [];
+      tripData.forEach(d => {
+        d.stops.forEach(s => {
+          if (s.mapcode) {
+            rows.push(`
+              <tr>
+                <td><span class="mic-badge" style="background:${d.color};margin:0;">Day ${d.day}</span></td>
+                <td><strong>${s.name}</strong></td>
+                <td class="mc-code">${s.mapcode}</td>
+                <td class="no-print" style="text-align:right;">
+                  <button class="btn-sm btn-mono" onclick="copyText('${s.mapcode}')">📋 複製</button>
+                </td>
+              </tr>
+            `);
+          }
+        });
+      });
+      tbody.innerHTML = rows.join('');
+    }
+
+    window.selectDay = function(day) {
+      activeDay = day;
+      closeMapInfo();
+      renderFilters();
+      renderItinerary();
+      renderSvgMap();
+    };
+
+    // ==========================================
+    // 6. POINT-AND-SHOW JAPANESE CARDS
+    // ==========================================
+    const jpCards = [
+      { cat: "自駕加油", jp: "レギュラー、満タンでお願いします。返却用のレシートをください。", zh: "唔該幫我加滿 Regular（普通汽油），並俾張還車用收據我。" },
+      { cat: "啓修庵預約", jp: "19時に予約している『kan chon in』です。4名です。予約番号：SE8880144", zh: "我係預約咗 19:00 嘅 kan chon in，4 位，預約編號 SE8880144。" },
+      { cat: "長者座位", jp: "高齢者がおりますので、1階のテーブル席はありますか？", zh: "同行有長者，請問有一樓嘅一般桌椅座位嗎？" },
+      { cat: "路況查詢", jp: "ノーマルタイヤですが、由布院への道は雪や凍結はありませんか？", zh: "我哋係普通胎（冇雪胎），請問去由布院條路有冇積雪或結冰？" },
+      { cat: "泊車限高", jp: "車の高さは1.88mあります。駐車できますか？", zh: "架車高 1.88 米，請問泊唔泊到入去？" },
+      { cat: "免稅與洗手間", jp: "免税（タックスフリー）はできますか？／お手洗いはどこですか？", zh: "請問有冇得辦理免稅？／請問洗手間喺邊度？" }
+    ];
+
+    function renderJpCards() {
+      document.getElementById('jp-grid').innerHTML = jpCards.map((c, i) => `
+        <button class="jp-card" onclick="openJpModal(${i})">
+          <div>
+            <span class="jp-cat">${c.cat}</span>
+            <div class="jp-main">${c.jp}</div>
+          </div>
+          <div class="jp-sub">${c.zh}</div>
+        </button>
+      `).join('');
+    }
+
+    window.openJpModal = function(i) {
+      const c = jpCards[i];
+      document.getElementById('modal-cat').textContent = c.cat;
+      document.getElementById('modal-jp').textContent = c.jp;
+      document.getElementById('modal-zh').textContent = c.zh;
+      document.getElementById('jp-modal').classList.add('open');
+    };
+    window.closeJpModal = function() {
+      document.getElementById('jp-modal').classList.remove('open');
+    };
+
+    // ==========================================
+    // 7. OFFLINE MEMO & SOUVENIR LIST
+    // ==========================================
+    const MEMO_KEY = 'fukuoka_trip_2612_memos_svg_v1';
+    const defaultMemos = [
+      { id: 1, cat: '餐廳', text: '訂 Day 4（12/8）由布院晚餐（由布まぶし 心 或 超市買和牛自煮）', done: false },
+      { id: 2, cat: '泊車', text: '確認小倉酒店停車場限高（Serena 車高約 1.88m）', done: false },
+      { id: 3, cat: '手信', text: '伊都菜彩買糸島士多啤梨＋明太子返酒店入雪櫃', done: false }
+    ];
+    let memos = [];
+    let memoFilter = '全部';
+
+    function initMemos() {
+      try {
+        const raw = safeStore.get(MEMO_KEY);
+        memos = raw ? JSON.parse(raw) : [...defaultMemos];
+      } catch (e) {
+        memos = [...defaultMemos];
+      }
+      renderMemoFilters();
+      renderMemos();
+    }
+
+    function saveMemos() {
+      try { safeStore.set(MEMO_KEY, JSON.stringify(memos)); } catch (e) {}
+    }
+
+    function renderMemoFilters() {
+      const cats = ['全部', '手信', '泊車', '餐廳', '其他'];
+      document.getElementById('memo-filters').innerHTML = cats.map(c => `
+        <button class="pill-btn ${memoFilter === c ? 'active' : ''}" onclick="setMemoFilter('${c}')">${c}</button>
+      `).join('');
+    }
+
+    function renderMemos() {
+      const list = document.getElementById('memo-list');
+      const items = memoFilter === '全部' ? memos : memos.filter(m => m.cat === memoFilter);
+      if (!items.length) {
+        list.innerHTML = `<li style="text-align:center;color:var(--muted);padding:16px;font-size:13.5px;">暫時未有呢類記錄，喺上面輸入新增啦！</li>`;
+        return;
+      }
+      list.innerHTML = items.map(m => `
+        <li class="memo-item ${m.done ? 'done' : ''}">
+          <label class="memo-label">
+            <input type="checkbox" ${m.done ? 'checked' : ''} onchange="toggleMemo(${m.id})" />
+            <span class="memo-tag">${m.cat}</span>
+            <span class="memo-text">${m.text}</span>
+          </label>
+          <button class="memo-del" onclick="deleteMemo(${m.id})" title="刪除">🗑️</button>
+        </li>
+      `).join('');
+    }
+
+    window.addMemo = function() {
+      const input = document.getElementById('memo-input');
+      const cat = document.getElementById('memo-cat').value;
+      const text = input.value.trim();
+      if (!text) return;
+      memos.unshift({ id: Date.now(), cat, text, done: false });
+      input.value = '';
+      saveMemos();
+      renderMemos();
+      showToast('✅ 已新增至備忘錄');
+    };
+    window.toggleMemo = function(id) {
+      const m = memos.find(x => x.id === id);
+      if (m) { m.done = !m.done; saveMemos(); renderMemos(); }
+    };
+    window.deleteMemo = function(id) {
+      memos = memos.filter(x => x.id !== id);
+      saveMemos();
+      renderMemos();
+    };
+    window.setMemoFilter = function(cat) {
+      memoFilter = cat;
+      renderMemoFilters();
+      renderMemos();
+    };
+
+    // ==========================================
+    // 8. BOOTSTRAP
+    // ==========================================
+    renderFilters();
+    renderItinerary();
+    renderMapCodeTable();
+    renderSvgMap();
+    renderJpCards();
+    initMemos();
+  </script>
 </body>
 </html>
