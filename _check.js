@@ -364,7 +364,10 @@
     function renderItinerary() {
       const list = document.getElementById('itinerary-list');
       const days = activeDay === 'all' ? tripData : tripData.filter(d => d.day === activeDay);
-      list.innerHTML = days.map(d => `
+      const dsel = tripData.find(d => d.day === activeDay);
+      const stateBar = activeDay === 'all' ? '' :
+        `<div class="filter-state">👀 而家只顯示 Day ${dsel.day}（${dsel.date}）<button onclick="selectDay('all')">顯示全部 8 日</button></div>`;
+      list.innerHTML = stateBar + days.map(d => `
         <article class="day-card">
           <div class="day-side" style="border-top:5px solid ${d.color}">
             <div>

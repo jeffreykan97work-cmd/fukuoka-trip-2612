@@ -499,6 +499,18 @@
       color: var(--muted);
     }
 
+    .filter-state {
+      display:flex; flex-wrap:wrap; align-items:center; gap:10px;
+      background:var(--accent-soft); border:1px solid var(--accent);
+      color:var(--accent-dark); border-radius:12px;
+      padding:10px 14px; margin-bottom:14px; font-size:14px; font-weight:700;
+    }
+    .filter-state button {
+      border:none; background:var(--ink); color:#fff; font-weight:800;
+      font-size:13.5px; padding:8px 14px; border-radius:9px; cursor:pointer;
+    }
+    .filter-state button:hover { background:var(--accent); }
+
     @media (max-width: 720px) {
       .day-card { grid-template-columns: 1fr; }
       .day-side { flex-direction: row; align-items: center; padding: 14px 16px; }
@@ -551,7 +563,7 @@
     <div class="wrap nav-inner">
       <a href="#map-section">🗺️ 互動地圖</a>
       <a href="#bases">🏨 基地與預訂</a>
-      <a href="#itinerary">📋 逐日行程</a>
+      <a href="#itinerary" onclick="selectDay('all')">📋 逐日行程</a>
       <a href="#mapcode-sheet">🚗 MapCode速查</a>
       <a href="#notices">⚠️ 注意事項</a>
       <a href="#jp-cards">🗣️ 指指點點日文卡</a>
@@ -1217,7 +1229,10 @@
     function renderItinerary() {
       const list = document.getElementById('itinerary-list');
       const days = activeDay === 'all' ? tripData : tripData.filter(d => d.day === activeDay);
-      list.innerHTML = days.map(d => `
+      const dsel = tripData.find(d => d.day === activeDay);
+      const stateBar = activeDay === 'all' ? '' :
+        `<div class="filter-state">👀 而家只顯示 Day ${dsel.day}（${dsel.date}）<button onclick="selectDay('all')">顯示全部 8 日</button></div>`;
+      list.innerHTML = stateBar + days.map(d => `
         <article class="day-card">
           <div class="day-side" style="border-top:5px solid ${d.color}">
             <div>
