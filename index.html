@@ -527,6 +527,38 @@
     .flight-list li { margin: 3px 0; }
     .flight-list strong { color: var(--ink); }
 
+    /* ===== 日程表（一圖睇哂） ===== */
+    .cal-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 10px; font-size: 13.2px; color: var(--muted); font-weight: 700; }
+    .cal-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+    #cal { background: #fff; border: 1px solid var(--sand); border-radius: 16px; padding: 6px 14px; box-shadow: var(--shadow); }
+    .cal-row { display: grid; grid-template-columns: 62px minmax(0,1fr); gap: 12px; align-items: start; padding: 12px 0; border-bottom: 1px dashed var(--sand); text-decoration: none; color: var(--ink); }
+    .cal-row:last-child { border-bottom: 0; }
+    .cal-row:hover { background: #fbf7f2; }
+    .cal-day { border-radius: 12px; padding: 6px 0 7px; text-align: center; color: #fff; line-height: 1.15; }
+    .cal-day .n { display: block; font-size: 10px; letter-spacing: .14em; opacity: .85; }
+    .cal-day .d { display: block; font-size: 22px; font-weight: 900; }
+    .cal-day .w { display: block; font-size: 10.5px; opacity: .9; margin-top: 1px; }
+    .cal-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 3px; }
+    .cal-base { font-size: 11.5px; font-weight: 800; color: #fff; padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
+    .cal-theme { font-size: 16px; font-weight: 800; line-height: 1.35; }
+    .cal-flow { font-size: 14px; color: #4a524e; line-height: 1.7; overflow-wrap: anywhere; }
+    .cal-flow b { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .cal-flow .ar { color: #c9bda6; }
+    .cal-foot { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 5px 6px; align-items: center; }
+    .cal-meta { font-size: 12.8px; color: var(--muted); }
+    .cal-flag { font-size: 12.2px; font-weight: 700; background: var(--warn-bg); border: 1px solid var(--warn-border); color: #7a4300; border-radius: 99px; padding: 1px 8px; }
+    .cal-row.is-today { background: #fff8ee; box-shadow: inset 3px 0 0 var(--accent); }
+    @media (max-width: 430px) {
+      .cal-row { grid-template-columns: 56px minmax(0,1fr); gap: 10px; }
+      .cal-theme { font-size: 15px; }
+      .cal-flow { font-size: 13.4px; }
+      .cal-flag { font-size: 11.8px; }
+    }
+    @media print {
+      .cal-row { break-inside: avoid; padding: 8px 0; }
+      #cal { box-shadow: none; }
+    }
+
     /* ===== v3 redesign：dashboard / 預訂卡 / 手機底 bar ===== */
     :root { --danger:#b42318; --danger-bg:#fef0ee; }
     .meta-line { font-size: 13.5px; color: #eddfd6; margin: 10px 0 0; line-height: 1.7; }
@@ -637,6 +669,7 @@
   <!-- Sticky Navigation -->
   <nav class="no-print">
     <div class="wrap nav-inner">
+      <a href="#calendar">📅 日程表</a>
       <a href="#itinerary" onclick="selectDay('all')">📋 逐日行程</a>
       <a href="#book">🎫 預訂與確認</a>
       <a href="#map-section">🗺️ 互動地圖</a>
@@ -660,20 +693,41 @@
       <a href="#sos" class="wide"><span class="k">求助</span><span class="v">📞 110 警察 / 119 救護</span></a>
     </section>
 
-    <!-- 01 8-DAY ITINERARY -->
-    <section id="itinerary">
+    <!-- 01 CALENDAR OVERVIEW (1 圖睇哂) -->
+    <section id="calendar">
       <div class="sec-head">
         <span class="sec-num">01</span>
+        <h2>📅 日程表 · 一圖睇哂</h2>
+        <span class="sec-sub">8 日 × 住宿基地 × 每日重點 · 撳任何一行跳去詳細時間表</span>
+      </div>
+      <div class="cal-legend">
+        <span><i style="background:#216869"></i>博多 3 晚</span>
+        <span><i style="background:#b84a27"></i>由布院 2 晚</span>
+        <span><i style="background:#3d5a80"></i>小倉 2 晚</span>
+        <span><i style="background:#6b6b6b"></i>回程</span>
+        <span>✈️ 航班</span>
+        <span>🚗 取／還車</span>
+        <span>🏨 換基地</span>
+        <span>🍽️ 已訂</span>
+        <span>⚠️ 山路／雪胎</span>
+      </div>
+      <div id="cal" role="list"></div>
+    </section>
+
+    <!-- 02 8-DAY ITINERARY -->
+    <section id="itinerary">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
         <h2>📋 逐日行程（Day 1 – Day 8）</h2>
         <span class="sec-sub">點擊「📍 地圖定位」自動縮放地圖 · 附 Google Maps 及 MapCode</span>
       </div>
       <div id="itinerary-list"></div>
     </section>
 
-    <!-- 02 BOOKINGS & CONFIRMATIONS -->
+    <!-- 03 BOOKINGS & CONFIRMATIONS -->
     <section id="book">
       <div class="sec-head">
-        <span class="sec-num">02</span>
+        <span class="sec-num">03</span>
         <h2>🎫 預訂與確認</h2>
         <span class="sec-sub">要出示嘅號碼全部集中呢度 · 一撳即複製</span>
       </div>
@@ -827,10 +881,10 @@
       </article>
     </section>
 
-    <!-- 03 INTERACTIVE SVG MAP -->
+    <!-- 04 INTERACTIVE SVG MAP -->
     <section id="map-section">
       <div class="sec-head">
-        <span class="sec-num">03</span>
+        <span class="sec-num">04</span>
         <h2>🗺️ 北九州離線互動地圖</h2>
         <span class="sec-sub">100% 內置向量地圖 · 支援拖曳、縮放、按日篩選及點擊景點導航</span>
       </div>
@@ -951,10 +1005,10 @@
       </div>
     </section>
 
-    <!-- 04 MAPCODE QUICK REFERENCE -->
+    <!-- 05 MAPCODE QUICK REFERENCE -->
     <section id="mapcode-sheet">
       <div class="sec-head">
-        <span class="sec-num">04</span>
+        <span class="sec-num">05</span>
         <h2>🚗 車機 MapCode 速查表</h2>
         <span class="sec-sub">副駕專用 · 一鍵複製輸入日本車載導航</span>
       </div>
@@ -976,7 +1030,7 @@
     <!-- 05 IMPORTANT NOTICES -->
     <section id="notices">
       <div class="sec-head">
-        <span class="sec-num">05</span>
+        <span class="sec-num">06</span>
         <h2>⚠️ 注意事項</h2>
         <span class="sec-sub">冇雪胎應變 · 泊車限高 · 長者保暖 · 緊急電話</span>
       </div>
@@ -1036,7 +1090,7 @@
     <!-- 06 POINT-AND-SHOW JAPANESE CARDS -->
     <section id="jp-cards" class="no-print">
       <div class="sec-head">
-        <span class="sec-num">06</span>
+        <span class="sec-num">07</span>
         <h2>🗣️ 指指點點大字日文卡</h2>
         <span class="sec-sub">點擊卡片即彈出全螢幕高對比大字，直接遞部電話俾店員睇</span>
       </div>
@@ -1046,7 +1100,7 @@
     <!-- 07 OFFLINE MEMO & SOUVENIR LIST -->
     <section id="memo-pad" class="no-print">
       <div class="sec-head">
-        <span class="sec-num">07</span>
+        <span class="sec-num">08</span>
         <h2>📝 行程備忘錄／手信清單</h2>
         <span class="sec-sub">支援分類篩選、打剔及刪除 · 自動離線儲存</span>
       </div>
@@ -1106,9 +1160,9 @@
         meta: "輕鬆安頓 · 車程約 25 分",
         stay: "住 博多 (1/3)",
         stops: [
-          { time: "13:00", name: "福岡機場 FUK 抵達（HB2386）", lat: 33.5859, lng: 130.4507, mapcode: "13 295 369*63", desc: "國際線入境及取行李，預留約 45–50 分鐘。" },
-          { time: "14:00", name: "Budget 福岡機場出發航站樓店取車", lat: 33.5916, lng: 130.4408, mapcode: "13 295 628*22", desc: "國際線 1F Counter 報到 → 接駁車 5 分鐘到店（榎田 2-7-3）。", note: "✅ 預約號 #140821738｜Serena 8人車｜¥100,730（含免責＋ETC卡，無雪胎）。", booked: true },
-          { time: "15:10", name: "タイムズ白金2丁目泊車 / Rakuten STAY 福岡薬院", lat: 33.5785, lng: 130.4060, mapcode: "13 288 455*11", desc: "泊隔壁 Times（¥900/24h，限高 2.1m，38位），15:00 後自助 Check-in 休息。", note: "放棄秋月 だんごあん，長者落機後可直接喺房小睡充電。" },
+          { time: "13:00", name: "福岡機場 FUK 抵達（HB2386）", key: true, lat: 33.5859, lng: 130.4507, mapcode: "13 295 369*63", desc: "國際線入境及取行李，預留約 45–50 分鐘。" },
+          { time: "14:00", name: "Budget 福岡機場出發航站樓店取車", key: true, lat: 33.5916, lng: 130.4408, mapcode: "13 295 628*22", desc: "國際線 1F Counter 報到 → 接駁車 5 分鐘到店（榎田 2-7-3）。", note: "✅ 預約號 #140821738｜Serena 8人車｜¥100,730（含免責＋ETC卡，無雪胎）。", booked: true },
+          { time: "15:10", name: "タイムズ白金2丁目泊車 / Rakuten STAY 福岡薬院", key: true, lat: 33.5785, lng: 130.4060, mapcode: "13 288 455*11", desc: "泊隔壁 Times（¥900/24h，限高 2.1m，38位），15:00 後自助 Check-in 休息。", note: "放棄秋月 だんごあん，長者落機後可直接喺房小睡充電。" },
           { time: "18:00", name: "博多もつ鍋 ＋ 博多駅「光之街」燈飾", lat: 33.5902, lng: 130.4207, mapcode: "13 320 403*44", desc: "食暖笠笠嘅博多牛腸鍋，順便睇博多站前聖誕燈飾。" }
         ]
       },
@@ -1119,11 +1173,11 @@
         stay: "住 博多 (2/3)",
         stops: [
           { time: "08:30", name: "薬院出發往呼子", lat: 33.5785, lng: 130.4060, desc: "福岡都市高速 → 西九州道 → 唐津（車程約 1 小時 15 分），提早出發避開假日排隊。" },
-          { time: "09:45", name: "呼子朝市 ＋ 河太郎/いか本家活魷魚午餐", lat: 33.5414, lng: 129.8922, mapcode: "521 638 063*82", desc: "先抽活魷魚整理券，再行全平路呼子朝市。活魷魚店建議要求一樓平層座位。" },
-          { time: "13:50", name: "桜井二見ヶ浦（夫婦岩白色鳥居）", lat: 33.6406, lng: 130.1932, mapcode: "224 762 496*55", desc: "停車場行 2 分鐘即達，全程平坦，趁陽光正好影海景。" },
+          { time: "09:45", name: "呼子朝市 ＋ 河太郎/いか本家活魷魚午餐", key: true, lat: 33.5414, lng: 129.8922, mapcode: "521 638 063*82", desc: "先抽活魷魚整理券，再行全平路呼子朝市。活魷魚店建議要求一樓平層座位。" },
+          { time: "13:50", name: "桜井二見ヶ浦（夫婦岩白色鳥居）", key: true, lat: 33.6406, lng: 130.1932, mapcode: "224 762 496*55", desc: "停車場行 2 分鐘即達，全程平坦，趁陽光正好影海景。" },
           { time: "14:40", name: "櫻井神社", lat: 33.6197, lng: 130.2038, mapcode: "224 673 744*22", desc: "車程 10 分鐘，境內平坦有樹蔭同長椅。" },
           { time: "15:25", name: "UOVO 糸島", lat: 33.6352, lng: 130.1815, mapcode: "224 731 582*11", desc: "趁 17:10 日落前坐 Terrace 睇海，食天上卵布甸、軟雪糕配咖啡。" },
-          { time: "16:40", name: "JA糸島產直市場 伊都菜彩", lat: 33.5625, lng: 130.2233, mapcode: "224 527 408*33", desc: "營業至 18:00。尾站買糸島士多啤梨、明太子及特產，買完直接返酒店入雪櫃！" }
+          { time: "16:40", name: "JA糸島產直市場 伊都菜彩", key: true, lat: 33.5625, lng: 130.2233, mapcode: "224 527 408*33", desc: "營業至 18:00。尾站買糸島士多啤梨、明太子及特產，買完直接返酒店入雪櫃！" }
         ]
       },
       {
@@ -1132,11 +1186,11 @@
         meta: "市內唔揸車搭的士 · 最輕鬆",
         stay: "住 博多 (3/3)",
         stops: [
-          { time: "09:30", name: "舞鶴公園・大濠公園（紅葉）", lat: 33.5861, lng: 130.3764, mapcode: "13 316 534*14", desc: "將車泊喺薬院唔郁，4 人搭的士過來。全平路、長椅多、有洗手間；行攰可入大濠公園日本庭園或湖邊咖啡店坐低。" },
+          { time: "09:30", name: "舞鶴公園・大濠公園（紅葉）", key: true, lat: 33.5861, lng: 130.3764, mapcode: "13 316 534*14", desc: "將車泊喺薬院唔郁，4 人搭的士過來。全平路、長椅多、有洗手間；行攰可入大濠公園日本庭園或湖邊咖啡店坐低。" },
           { time: "12:00", name: "Full Full 明太子麵包 ＋ 天神／中洲午餐", lat: 33.5900, lng: 130.4017, desc: "順路買 Full Full 明太子法國麵包；午餐建議博多水炊雞或鰻魚飯，長者好啱食。" },
-          { time: "14:00", name: "櫛田神社 ＋ 川端通商店街", lat: 33.5931, lng: 130.4107, desc: "全平路、有瓦遮頭唔怕凍，老福岡味道；商店街多長椅同茶室，行攰隨時坐。" },
+          { time: "14:00", name: "櫛田神社 ＋ 川端通商店街", key: true, lat: 33.5931, lng: 130.4107, desc: "全平路、有瓦遮頭唔怕凍，老福岡味道；商店街多長椅同茶室，行攰隨時坐。" },
           { time: "16:00", name: "二選一：天神地下街／大丸 或 LaLaport 福岡（1:1 高達）", lat: 33.5915, lng: 130.3989, mapcode: "13 318 677*00", desc: "輕鬆行街版：天神地下街／大丸買手信；影相版：搭的士去 LaLaport 睇 1:1 實物大高達（全室內暖氣＋大型超市）。" },
-          { time: "18:30", name: "薬院／天神晚餐", lat: 33.5817, lng: 130.4028, desc: "燒肉、壽司或鍋物，食完行返酒店休息。" }
+          { time: "18:30", name: "薬院／天神晚餐", key: true, lat: 33.5817, lng: 130.4028, desc: "燒肉、壽司或鍋物，食完行返酒店休息。" }
         ]
       },
       {
@@ -1145,9 +1199,9 @@
         meta: "移動日 · 順路慢遊",
         stay: "住 由布院 (1/2)",
         stops: [
-          { time: "09:00", name: "薬院退房 → 09:30 太宰府天満宮", lat: 33.5215, lng: 130.5349, mapcode: "55 364 114*55", desc: "境內平坦、免費借輪椅、無障礙參拜路線，必食熱辣辣梅枝餅。" },
-          { time: "11:45", name: "日田豆田町老街 ＋ 午餐", lat: 33.3292, lng: 130.9355, mapcode: "202 889 452*66", desc: "九州小京都平坦老街，中途休息食日田炒麵或鰻魚飯。" },
-          { time: "15:15", name: "金鱗湖温泉宿 響（一棟貸・素泊）", lat: 33.2665, lng: 131.3695, mapcode: "269 359 551*44", desc: "免費 1 車位、私人源泉風呂。如大分道有冬胎規制，由日田改行國道 210 號入由布院。" }
+          { time: "09:00", name: "薬院退房 → 09:30 太宰府天満宮", key: true, lat: 33.5215, lng: 130.5349, mapcode: "55 364 114*55", desc: "境內平坦、免費借輪椅、無障礙參拜路線，必食熱辣辣梅枝餅。" },
+          { time: "11:45", name: "日田豆田町老街 ＋ 午餐", key: true, lat: 33.3292, lng: 130.9355, mapcode: "202 889 452*66", desc: "九州小京都平坦老街，中途休息食日田炒麵或鰻魚飯。" },
+          { time: "15:15", name: "金鱗湖温泉宿 響（一棟貸・素泊）", key: true, lat: 33.2665, lng: 131.3695, mapcode: "269 359 551*44", desc: "免費 1 車位、私人源泉風呂。如大分道有冬胎規制，由日田改行國道 210 號入由布院。" }
         ]
       },
       {
@@ -1156,12 +1210,12 @@
         meta: "由布院慢活 · 已訂晚餐",
         stay: "住 由布院 (2/2)",
         stops: [
-          { time: "07:30", name: "金鱗湖晨霧", lat: 33.2666, lng: 131.3696, mapcode: "269 359 582*12", desc: "民宿行 1 分鐘即達湖邊，睇完冬季晨霧返屋企食早餐、再浸晨湯。" },
+          { time: "07:30", name: "金鱗湖晨霧", key: true, lat: 33.2666, lng: 131.3696, mapcode: "269 359 582*12", desc: "民宿行 1 分鐘即達湖邊，睇完冬季晨霧返屋企食早餐、再浸晨湯。" },
           { time: "09:30", name: "九州自然動物園 African Safari", lat: 33.3540, lng: 131.4114, desc: "由布院揸車約 30–35 分鐘。坐園內 Jungle Bus 或直接揸 8 人車入野生動物區，全程坐喺車入面，長者唔使行路。玩約 2.5 小時。", note: "⚠️ 動物園喺安心院一帶海拔較高：12/9 朝早若落雪或路面結冰就果斷跳過，改留別府市區＋由布院慢遊。" },
           { time: "12:45", name: "別府市區午餐", lat: 33.2795, lng: 131.4910, desc: "地獄蒸料理或迴轉壽司，坐低食、唔趕。" },
-          { time: "14:15", name: "別府地獄（海地獄＋灶地獄）", lat: 33.3156, lng: 131.4694, mapcode: "46 521 486*17", desc: "精選海地獄＋灶地獄兩個平坦園區，輕鬆行逛。氣溫低時避開狹霧台山路。" },
+          { time: "14:15", name: "別府地獄（海地獄＋灶地獄）", key: true, lat: 33.3156, lng: 131.4694, mapcode: "46 521 486*17", desc: "精選海地獄＋灶地獄兩個平坦園區，輕鬆行逛。氣溫低時避開狹霧台山路。" },
           { time: "16:30", name: "湯之坪街道 或 返「響」浸溫泉", lat: 33.2665, lng: 131.3695, desc: "返由布院行湯之坪街道買手信，或者早啲返民宿浸私人源泉風呂抖抖，19:00 先出去食飯。" },
-          { time: "19:00", name: "晚餐：七輪炭火焼 啓修庵", lat: 33.2669, lng: 131.3676, mapcode: "269 359 428*74", desc: "由「響」步行幾分鐘即達！主打大分冠地雞、豐後牛七輪炭火燒。", note: "✅ 已預約 #SE8880144｜4名禁煙桌椅席｜0977-76-8533｜大分県由布市湯布院町川上1542-1", booked: true }
+          { time: "19:00", name: "晚餐：七輪炭火焼 啓修庵", key: true, lat: 33.2669, lng: 131.3676, mapcode: "269 359 428*74", desc: "由「響」步行幾分鐘即達！主打大分冠地雞、豐後牛七輪炭火燒。", note: "✅ 已預約 #SE8880144｜4名禁煙桌椅席｜0977-76-8533｜大分県由布市湯布院町川上1542-1", booked: true }
         ]
       },
       {
@@ -1170,10 +1224,10 @@
         meta: "東九州道北上 · 約 1 小時 45 分",
         stay: "住 小倉 (1/2)",
         stops: [
-          { time: "09:00", name: "由布院出發往小倉", lat: 33.2665, lng: 131.3695, desc: "經東九州道北上（若受天氣影響，改行國道 210 號落大分市再北上）。" },
-          { time: "11:30", name: "小倉城・小倉城庭園・旦過市場", lat: 33.88458, lng: 130.87505, mapcode: "16 502 682*33", desc: "市區平路為主。小倉城庭園好平坦，有日式茶室可以坐低飲抹茶睇景；旦過市場輕鬆午餐。" },
-        { time: "16:00", name: "Check-in：Kitakyushu 旅居（黄金 1-3-14）", lat: 33.87112, lng: 130.87924, mapcode: "16 472 520*44", desc: "Airbnb（Host Ushamy），4 名成人。放低行李、抖一抖再出動。", note: "✅ 已訂：12/10 16:00 入住 → 12/12 10:00 退房｜MapCode 16 472 520*44", booked: true },
-          { time: "17:15", name: "皿倉山纜車夜景", lat: 33.8548, lng: 130.8065, mapcode: "16 439 455*11", desc: "Check-in 放好行李後出發。搭登山纜車＋斜坡車直上山頂，免行樓梯睇新日本三大夜景。" }
+          { time: "09:00", name: "由布院出發往小倉", key: true, lat: 33.2665, lng: 131.3695, desc: "經東九州道北上（若受天氣影響，改行國道 210 號落大分市再北上）。" },
+          { time: "11:30", name: "小倉城・小倉城庭園・旦過市場", key: true, lat: 33.88458, lng: 130.87505, mapcode: "16 502 682*33", desc: "市區平路為主。小倉城庭園好平坦，有日式茶室可以坐低飲抹茶睇景；旦過市場輕鬆午餐。" },
+        { time: "16:00", name: "Check-in：Kitakyushu 旅居（黄金 1-3-14）", key: true, lat: 33.87112, lng: 130.87924, mapcode: "16 472 520*44", desc: "Airbnb（Host Ushamy），4 名成人。放低行李、抖一抖再出動。", note: "✅ 已訂：12/10 16:00 入住 → 12/12 10:00 退房｜MapCode 16 472 520*44", booked: true },
+          { time: "17:15", name: "皿倉山纜車夜景", key: true, lat: 33.8548, lng: 130.8065, mapcode: "16 439 455*11", desc: "Check-in 放好行李後出發。搭登山纜車＋斜坡車直上山頂，免行樓梯睇新日本三大夜景。" }
         ]
       },
       {
@@ -1183,10 +1237,10 @@
         stay: "住 小倉 (2/2)",
         stops: [
           { time: "09:15", name: "小倉出發往關門海峽", lat: 33.8867, lng: 130.8825, desc: "經關門隧道或關門橋過海至山口縣下關（車程約 35 分鐘）。" },
-          { time: "10:00", name: "下關唐戶市場（週五限定屋台）", lat: 33.9562, lng: 130.9464, mapcode: "16 717 175*55", desc: "活きいき馬関街 10:00 開市！即買即食河豚刺身、大拖羅壽司、海膽丼，全平路。" },
-          { time: "11:15", name: "赤間神宮", lat: 33.9597, lng: 130.9487, desc: "唐戶市場隔離，行過去就到。平坦境內，睇紅白神宮建築同關門海峽景。" },
+          { time: "10:00", name: "下關唐戶市場（週五限定屋台）", key: true, lat: 33.9562, lng: 130.9464, mapcode: "16 717 175*55", desc: "活きいき馬関街 10:00 開市！即買即食河豚刺身、大拖羅壽司、海膽丼，全平路。" },
+          { time: "11:15", name: "赤間神宮", key: true, lat: 33.9597, lng: 130.9487, desc: "唐戶市場隔離，行過去就到。平坦境內，睇紅白神宮建築同關門海峽景。" },
         { time: "12:00", name: "關門海峽海底人行隧道（本州 → 九州）", lat: 33.9653, lng: 130.9567, desc: "搭電梯落去、全平路行約 15 分鐘，可以由本州行返九州，長者通常覺得好新奇。", note: "免費；隧道內較涼，記得著夠衫。" },
-        { time: "14:30", name: "門司港懷舊區", lat: 33.9461, lng: 130.9628, mapcode: "16 687 694*22", desc: "平坦海濱步道影復古建築、藍翼門司吊橋，坐低食燒咖哩飲下午茶。" }
+        { time: "14:30", name: "門司港懷舊區", key: true, lat: 33.9461, lng: 130.9628, mapcode: "16 687 694*22", desc: "平坦海濱步道影復古建築、藍翼門司吊橋，坐低食燒咖哩飲下午茶。" }
         ]
       },
       {
@@ -1195,9 +1249,9 @@
         meta: "提早 45 分鐘出發 · 輕鬆唔趕機",
         stay: "回程返家",
         stops: [
-          { time: "09:00", name: "小倉旅居退房出發往福岡機場", lat: 33.87112, lng: 130.87924, mapcode: "16 472 520*44", desc: "09:00 退房上車（旅居 10:00 前退房，早少少走冇問題）。九州自動車道南下約 75–80 km，預留充裕緩衝應對週六車流。", note: "✅ 退房 12/12 10:00 前｜貴重物品、充電線、ETC 卡記得齊" },
-          { time: "10:15", name: "機場附近入滿油 → 10:30 Budget 還車", lat: 33.5916, lng: 130.4408, mapcode: "13 295 628*22", desc: "加滿 Regular 保留收據，交回車輛及 ETC 卡，搭免費接駁車去國際線。" },
-          { time: "11:00", name: "福岡機場報到（13:45 HB309 返香港）", lat: 33.5859, lng: 130.4507, mapcode: "13 295 369*63", desc: "提早超過 2.5 小時到場，從容托運行李買手信，16:50 抵達香港。" }
+          { time: "09:00", name: "小倉旅居退房出發往福岡機場", key: true, lat: 33.87112, lng: 130.87924, mapcode: "16 472 520*44", desc: "09:00 退房上車（旅居 10:00 前退房，早少少走冇問題）。九州自動車道南下約 75–80 km，預留充裕緩衝應對週六車流。", note: "✅ 退房 12/12 10:00 前｜貴重物品、充電線、ETC 卡記得齊" },
+          { time: "10:15", name: "機場附近入滿油 → 10:30 Budget 還車", key: true, lat: 33.5916, lng: 130.4408, mapcode: "13 295 628*22", desc: "加滿 Regular 保留收據，交回車輛及 ETC 卡，搭免費接駁車去國際線。" },
+          { time: "11:00", name: "福岡機場報到（13:45 HB309 返香港）", key: true, lat: 33.5859, lng: 130.4507, mapcode: "13 295 369*63", desc: "提早超過 2.5 小時到場，從容托運行李買手信，16:50 抵達香港。" }
         ]
       }
     ];
@@ -1642,6 +1696,62 @@
     renderSvgMap();
     renderJpCards();
     initMemos();
+    renderCalendar();
+    // ===== 日程表：由 tripData 自動生成（單一真相來源） =====
+    function renderCalendar() {
+      const wrap = document.getElementById('cal');
+      if (!wrap || typeof tripData === 'undefined') return;
+      const WK = { SAT: '六', SUN: '日', MON: '一', TUE: '二', WED: '三', THU: '四', FRI: '五' };
+      const BASES = { '博多': '#216869', '由布院': '#b84a27', '小倉': '#3d5a80', '回程': '#6b6b6b' };
+      const baseOf = (stay) => {
+        if (stay.indexOf('博多') > -1) return { name: '博多', color: BASES['博多'] };
+        if (stay.indexOf('由布院') > -1) return { name: '由布院', color: BASES['由布院'] };
+        if (stay.indexOf('小倉') > -1) return { name: '小倉', color: BASES['小倉'] };
+        return { name: '回程返家', color: BASES['回程'] };
+      };
+      const short = (n) => n.replace(/（[^）]*）/g, '').split(/\s*[＋+]\s*/)[0].trim();
+      let prev = null;
+      wrap.innerHTML = tripData.map(d => {
+        const b = baseOf(d.stay);
+        const moved = !!prev && prev !== b.name;
+        prev = b.name;
+        const keyed = d.stops.filter(s => s.key);
+        let pick;
+        if (keyed.length) pick = keyed.slice(0, 4);
+        else if (d.stops.length <= 4) pick = d.stops.slice();
+        else {
+          const first = d.stops[0];
+          const booked = d.stops.filter(s => s.booked && s !== first);
+          const last = d.stops[d.stops.length - 1];
+          pick = [first].concat(booked, [last]).filter((v, i, a) => a.indexOf(v) === i).slice(0, 3);
+        }
+        const flow = pick.map(s => '<b>' + s.time + '</b> ' + short(s.name)).join(' <span class="ar">→</span> ');
+        const names = d.stops.map(s => s.name).join(' ');
+        const f = [];
+        const fl = names.match(/HB\d{3,4}/g) || [];
+        if (fl.length) f.push('✈️ ' + fl[0]);
+        if (/取車/.test(names)) f.push('🚗 取車');
+        if (/還車/.test(names)) f.push('🚗 還車');
+        if (moved && b.name !== '回程返家') f.push('🏨 換基地');
+        if (d.stops.some(s => s.time === '19:00')) f.push('🍽️ 已訂晚餐');
+        if (d.day === 4 || d.day === 6) f.push('⚠️ 山路雪胎');
+        if (d.day === 7) f.push('🐟 週五限定');
+        return '<a class="cal-row" role="listitem" href="#day-' + d.day + '" id="cal-day-' + d.day + '">' +
+          '<div class="cal-day" style="background:' + d.color + '">' +
+            '<span class="n">DAY</span><span class="d">' + d.day + '</span>' +
+            '<span class="w">' + d.date + ' ' + (WK[d.wk] || d.wk) + '</span>' +
+          '</div>' +
+          '<div class="cal-body">' +
+            '<div class="cal-top"><span class="cal-base" style="background:' + b.color + '">' + b.name + '</span>' +
+              '<span class="cal-theme">' + d.title + '</span></div>' +
+            '<div class="cal-flow">' + flow + '</div>' +
+            '<div class="cal-foot"><span class="cal-meta">' + d.meta + '</span>' +
+              f.map(x => '<span class="cal-flag">' + x + '</span>').join('') + '</div>' +
+          '</div>' +
+        '</a>';
+      }).join('');
+    }
+
     // ===== v3：一撳複製 =====
     document.addEventListener('click', async (e) => {
       const b = e.target.closest('.copy');
