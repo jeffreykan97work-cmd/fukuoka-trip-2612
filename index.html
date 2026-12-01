@@ -527,36 +527,41 @@
     .flight-list li { margin: 3px 0; }
     .flight-list strong { color: var(--ink); }
 
-    /* ===== 日程表（一圖睇哂） ===== */
-    .cal-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 10px; font-size: 13.2px; color: var(--muted); font-weight: 700; }
+    /* ===== 日程表（週課表式時間格） ===== */
+    .cal-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 8px; font-size: 13px; color: var(--muted); font-weight: 700; }
     .cal-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
-    #cal { background: #fff; border: 1px solid var(--sand); border-radius: 16px; padding: 6px 14px; box-shadow: var(--shadow); }
-    .cal-row { display: grid; grid-template-columns: 62px minmax(0,1fr); gap: 12px; align-items: start; padding: 12px 0; border-bottom: 1px dashed var(--sand); text-decoration: none; color: var(--ink); }
-    .cal-row:last-child { border-bottom: 0; }
-    .cal-row:hover { background: #fbf7f2; }
-    .cal-day { border-radius: 12px; padding: 6px 0 7px; text-align: center; color: #fff; line-height: 1.15; }
-    .cal-day .n { display: block; font-size: 10px; letter-spacing: .14em; opacity: .85; }
-    .cal-day .d { display: block; font-size: 22px; font-weight: 900; }
-    .cal-day .w { display: block; font-size: 10.5px; opacity: .9; margin-top: 1px; }
-    .cal-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 3px; }
-    .cal-base { font-size: 11.5px; font-weight: 800; color: #fff; padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
-    .cal-theme { font-size: 16px; font-weight: 800; line-height: 1.35; }
-    .cal-flow { font-size: 14px; color: #4a524e; line-height: 1.7; overflow-wrap: anywhere; }
-    .cal-flow b { color: var(--ink); font-variant-numeric: tabular-nums; }
-    .cal-flow .ar { color: #c9bda6; }
-    .cal-foot { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 5px 6px; align-items: center; }
-    .cal-meta { font-size: 12.8px; color: var(--muted); }
-    .cal-flag { font-size: 12.2px; font-weight: 700; background: var(--warn-bg); border: 1px solid var(--warn-border); color: #7a4300; border-radius: 99px; padding: 1px 8px; }
-    .cal-row.is-today { background: #fff8ee; box-shadow: inset 3px 0 0 var(--accent); }
-    @media (max-width: 430px) {
-      .cal-row { grid-template-columns: 56px minmax(0,1fr); gap: 10px; }
-      .cal-theme { font-size: 15px; }
-      .cal-flow { font-size: 13.4px; }
-      .cal-flag { font-size: 11.8px; }
-    }
+    .cal-hint { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); }
+    .cal-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; background: #fff; border: 1px solid var(--sand); border-radius: 16px; box-shadow: var(--shadow); }
+    table.sched { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 1032px; font-size: 12px; }
+    table.sched th, table.sched td { border-right: 1px solid #efe9df; border-bottom: 1px solid #efe9df; padding: 0; vertical-align: top; }
+    table.sched th:last-child, table.sched td:last-child { border-right: 0; }
+    table.sched thead th { background: #fff; text-align: center; padding: 7px 4px 8px; border-top: 4px solid var(--sand); }
+    table.sched thead th .d { display: block; font-size: 13.5px; font-weight: 900; }
+    table.sched thead th .w { display: block; font-size: 11px; color: var(--muted); font-weight: 700; }
+    table.sched thead th .b { display: block; margin-top: 3px; font-size: 10.5px; font-weight: 800; color: #fff; border-radius: 99px; padding: 1px 6px; }
+    .sched .corner { background: #fbf8f2; border-top-color: #e6dfd2; }
+    .sched .time { position: sticky; left: 0; z-index: 2; background: #fbf8f2; width: 56px; min-width: 56px; text-align: right; padding: 6px 7px; font-size: 11px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .sched td.hour { height: 42px; min-width: 122px; padding: 3px 4px; }
+    .sched tr.now td { background: #fffaf0; }
+    .cell { display: block; border-radius: 7px; padding: 4px 6px 5px; margin-bottom: 3px; line-height: 1.4; text-decoration: none; color: var(--ink); background: #f4f6f7; border-left: 3px solid #c9d2d8; font-size: 11.8px; overflow-wrap: anywhere; }
+    .cell:last-child { margin-bottom: 0; }
+    .cell b { display: block; font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+    .cell.key { font-weight: 700; }
+    .cell.flight { background: #eaf6ef; border-left-color: #2e7d5b; }
+    .cell.car { background: #eaf3f4; border-left-color: #216869; }
+    .cell.food { background: #fdf1ec; border-left-color: var(--accent); }
+    .cell.move { background: #f5f0fa; border-left-color: #6b4f9e; }
+    .cell.key.sight { background: #eef4f6; border-left-color: #35597c; font-weight: 700; }
+    .sched tfoot td { background: #fbf8f2; border-bottom: 0; padding: 7px 6px; font-size: 11.5px; font-weight: 800; }
+    .sched tfoot .time { background: #fbf8f2; }
+    .sched tfoot td { color: var(--teal-dark); }
+    .sched tfoot .sub { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); }
     @media print {
-      .cal-row { break-inside: avoid; padding: 8px 0; }
-      #cal { box-shadow: none; }
+      .cal-wrap { overflow: visible; box-shadow: none; }
+      table.sched { min-width: 0; font-size: 8pt; }
+      table.sched td.hour { height: 32px; min-width: 0; }
+      .cell { font-size: 7.5pt; }
+      .cell b { font-size: 7pt; }
     }
 
     /* ===== v3 redesign：dashboard / 預訂卡 / 手機底 bar ===== */
@@ -693,25 +698,24 @@
       <a href="#sos" class="wide"><span class="k">求助</span><span class="v">📞 110 警察 / 119 救護</span></a>
     </section>
 
-    <!-- 01 CALENDAR OVERVIEW (1 圖睇哂) -->
+    <!-- 01 CALENDAR OVERVIEW (週課表式) -->
     <section id="calendar">
       <div class="sec-head">
         <span class="sec-num">01</span>
         <h2>📅 日程表 · 一圖睇哂</h2>
-        <span class="sec-sub">8 日 × 住宿基地 × 每日重點 · 撳任何一行跳去詳細時間表</span>
+        <span class="sec-sub">橫＝日期 · 縱＝時間 · 撳任何一格跳去詳細行程</span>
       </div>
       <div class="cal-legend">
-        <span><i style="background:#216869"></i>博多 3 晚</span>
-        <span><i style="background:#b84a27"></i>由布院 2 晚</span>
-        <span><i style="background:#3d5a80"></i>小倉 2 晚</span>
-        <span><i style="background:#6b6b6b"></i>回程</span>
-        <span>✈️ 航班</span>
-        <span>🚗 取／還車</span>
-        <span>🏨 換基地</span>
-        <span>🍽️ 已訂</span>
-        <span>⚠️ 山路／雪胎</span>
+        <span><i style="background:#2e7d5b"></i>航班</span>
+        <span><i style="background:#216869"></i>租車／泊車</span>
+        <span><i style="background:#b84a27"></i>食</span>
+        <span><i style="background:#6b4f9e"></i>移動／入住</span>
+        <span><i style="background:#35597c"></i>景點（粗＝重點）</span>
       </div>
-      <div id="cal" role="list"></div>
+      <p class="cal-hint">📱 手機左右滑睇齊 8 日 · 左邊時間欄固定 · 最底一行係當晚住宿</p>
+      <div class="cal-wrap">
+        <table class="sched" id="cal"></table>
+      </div>
     </section>
 
     <!-- 02 8-DAY ITINERARY -->
@@ -1697,59 +1701,84 @@
     renderJpCards();
     initMemos();
     renderCalendar();
-    // ===== 日程表：由 tripData 自動生成（單一真相來源） =====
+    // ===== 日程表：週課表式（由 tripData 自動生成，單一真相來源） =====
     function renderCalendar() {
-      const wrap = document.getElementById('cal');
-      if (!wrap || typeof tripData === 'undefined') return;
+      const tbl = document.getElementById('cal');
+      if (!tbl || typeof tripData === 'undefined') return;
       const WK = { SAT: '六', SUN: '日', MON: '一', TUE: '二', WED: '三', THU: '四', FRI: '五' };
       const BASES = { '博多': '#216869', '由布院': '#b84a27', '小倉': '#3d5a80', '回程': '#6b6b6b' };
       const baseOf = (stay) => {
         if (stay.indexOf('博多') > -1) return { name: '博多', color: BASES['博多'] };
         if (stay.indexOf('由布院') > -1) return { name: '由布院', color: BASES['由布院'] };
         if (stay.indexOf('小倉') > -1) return { name: '小倉', color: BASES['小倉'] };
-        return { name: '回程返家', color: BASES['回程'] };
+        return { name: '回程', color: BASES['回程'] };
       };
-      const short = (n) => n.replace(/（[^）]*）/g, '').split(/\s*[＋+]\s*/)[0].trim();
-      let prev = null;
-      wrap.innerHTML = tripData.map(d => {
-        const b = baseOf(d.stay);
-        const moved = !!prev && prev !== b.name;
-        prev = b.name;
-        const keyed = d.stops.filter(s => s.key);
-        let pick;
-        if (keyed.length) pick = keyed.slice(0, 4);
-        else if (d.stops.length <= 4) pick = d.stops.slice();
-        else {
-          const first = d.stops[0];
-          const booked = d.stops.filter(s => s.booked && s !== first);
-          const last = d.stops[d.stops.length - 1];
-          pick = [first].concat(booked, [last]).filter((v, i, a) => a.indexOf(v) === i).slice(0, 3);
-        }
-        const flow = pick.map(s => '<b>' + s.time + '</b> ' + short(s.name)).join(' <span class="ar">→</span> ');
-        const names = d.stops.map(s => s.name).join(' ');
-        const f = [];
-        const fl = names.match(/HB\d{3,4}/g) || [];
-        if (fl.length) f.push('✈️ ' + fl[0]);
-        if (/取車/.test(names)) f.push('🚗 取車');
-        if (/還車/.test(names)) f.push('🚗 還車');
-        if (moved && b.name !== '回程返家') f.push('🏨 換基地');
-        if (d.stops.some(s => s.time === '19:00')) f.push('🍽️ 已訂晚餐');
-        if (d.day === 4 || d.day === 6) f.push('⚠️ 山路雪胎');
-        if (d.day === 7) f.push('🐟 週五限定');
-        return '<a class="cal-row" role="listitem" href="#day-' + d.day + '" id="cal-day-' + d.day + '">' +
-          '<div class="cal-day" style="background:' + d.color + '">' +
-            '<span class="n">DAY</span><span class="d">' + d.day + '</span>' +
-            '<span class="w">' + d.date + ' ' + (WK[d.wk] || d.wk) + '</span>' +
-          '</div>' +
-          '<div class="cal-body">' +
-            '<div class="cal-top"><span class="cal-base" style="background:' + b.color + '">' + b.name + '</span>' +
-              '<span class="cal-theme">' + d.title + '</span></div>' +
-            '<div class="cal-flow">' + flow + '</div>' +
-            '<div class="cal-foot"><span class="cal-meta">' + d.meta + '</span>' +
-              f.map(x => '<span class="cal-flag">' + x + '</span>').join('') + '</div>' +
-          '</div>' +
-        '</a>';
-      }).join('');
+      const short = (n) => {
+        let s = n.replace(/（[^）]*）/g, '').split(/\s*[＋+]\s*/)[0].trim();
+        return s;
+      };
+      const typeOf = (n) => {
+        if (/HB\d{3,4}|起飛|抵達|返香港/.test(n)) return 'flight';
+        if (/取車|還車|入油|泊車|Budget|ETC/.test(n)) return 'car';
+        if (/餐|食|鍋|朝市|市場|咖啡|菓子/.test(n)) return 'food';
+        if (/出發|退房|Check-in|入住|返|移動/.test(n)) return 'move';
+        return 'sight';
+      };
+      // 補上航班（tripData 內冇嘅時間點）
+      const EXTRA = {
+        1: [{ time: '08:00', name: '香港起飛 08:40（HB2386）', force: 'flight' }],
+        8: [{ time: '13:00', name: '福岡起飛 13:45 → 16:50 香港（HB309）', force: 'flight' }]
+      };
+      const hours = [];
+      for (let h = 7; h <= 20; h++) hours.push(String(h).padStart(2, '0') + ':00');
+
+      // 表頭
+      let thead = '<thead><tr><th class="time corner">時間</th>';
+      tripData.forEach(d => {
+        const bs = baseOf(d.stay);
+        thead += '<th style="border-top-color:' + d.color + '">' +
+          '<span class="d">' + d.date + '</span>' +
+          '<span class="w">' + (WK[d.wk] || d.wk) + ' · DAY ' + d.day + '</span>' +
+          '<span class="b" style="background:' + bs.color + '">' + bs.name + '</span></th>';
+      });
+      thead += '</tr></thead>';
+
+      // 每格內容
+      const cellMap = {};
+      tripData.forEach(d => {
+        const extra = (EXTRA[d.day] || []).map(s => ({ t: s.time, n: s.name, k: true, force: s.force }));
+        const list = d.stops.map(s => ({ t: s.time, n: s.name, k: !!s.key })).concat(extra);
+        list.forEach(s => {
+          const hh = s.t.slice(0, 2) + ':00';
+          const key = d.day + '|' + hh;
+          (cellMap[key] = cellMap[key] || []).push(s);
+        });
+      });
+
+      let body = '<tbody>';
+      hours.forEach(hh => {
+        body += '<tr><td class="time">' + hh + '</td>';
+        tripData.forEach(d => {
+          const items = cellMap[d.day + '|' + hh] || [];
+          body += '<td class="hour">' + items.map(s => {
+            const cls = 'cell ' + (s.force || typeOf(s.n)) + (s.k ? ' key' : '');
+            return '<a class="' + cls + '" href="#day-' + d.day + '"><b>' + s.t + '</b>' + short(s.n) + '</a>';
+          }).join('') + '</td>';
+        });
+        body += '</tr>';
+      });
+      body += '</tbody>';
+
+      // 底：住宿 + 車程
+      let foot = '<tfoot><tr><td class="time">住宿</td>';
+      tripData.forEach(d => {
+        const bs = baseOf(d.stay);
+        foot += '<td><span style="color:' + bs.color + '">' + bs.name + '</span>' +
+          '<span class="sub">' + d.meta + '</span></td>';
+      });
+      foot += '</tr></tfoot>';
+
+      tbl.innerHTML = thead + body + foot;
     }
 
     // ===== v3：一撳複製 =====
