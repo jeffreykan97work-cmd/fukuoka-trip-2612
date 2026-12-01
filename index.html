@@ -59,6 +59,10 @@
       line-height: 1.2;
       font-weight: 900;
       letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    @media (max-width: 430px) {
+      header h1 { font-size: 21px; letter-spacing: -0.01em; }
     }
     .lead {
       color: #dcd6ce;
@@ -523,6 +527,80 @@
     .flight-list li { margin: 3px 0; }
     .flight-list strong { color: var(--ink); }
 
+    /* ===== v3 redesign：dashboard / 預訂卡 / 手機底 bar ===== */
+    :root { --danger:#b42318; --danger-bg:#fef0ee; }
+    .meta-line { font-size: 13.5px; color: #eddfd6; margin: 10px 0 0; line-height: 1.7; }
+    #dash { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0 4px; }
+    #dash > a, #dash > div { background: #fff; border: 1px solid var(--sand); border-radius: 14px; padding: 12px 14px; color: var(--ink); text-decoration: none; box-shadow: var(--shadow); }
+    #dash .k { font-size: 11.5px; letter-spacing: .08em; color: var(--muted); font-weight: 800; display: block; }
+    #dash .v { font-size: 15.5px; font-weight: 800; line-height: 1.45; display: block; margin-top: 3px; }
+    #dash .wide { grid-column: 1 / -1; }
+    #dash .wide .v { font-size: 17px; }
+    #dash .todo { border-color: var(--warn-border); background: var(--warn-bg); }
+
+    .group-h { font-size: 17px; margin: 26px 0 10px; }
+    .todo-bar { background: var(--danger-bg); border: 1px solid #f3c2ba; border-left: 5px solid var(--danger); border-radius: 12px; padding: 12px 14px; font-size: 14px; color: #7a1d13; margin-bottom: 14px; }
+    .todo-bar a { color: var(--danger); font-weight: 800; }
+    .bk { background: #fff; border: 1px solid var(--sand); border-radius: 14px; padding: 16px 16px 12px; box-shadow: var(--shadow); margin-bottom: 12px; }
+    .bk header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .bk h3 { margin: 0; font-size: 17.5px; }
+    .chip { font-size: 12.5px; font-weight: 800; padding: 3px 11px; border-radius: 99px; white-space: nowrap; }
+    .chip.ok { color: var(--ok-ink); background: var(--ok-bg); border: 1px solid var(--ok-border); }
+    .chip.todo { color: #7a1d13; background: var(--danger-bg); border: 1px solid #f3c2ba; }
+    .when { font-size: 17px; font-weight: 800; margin: 10px 0 6px; color: var(--teal-dark); }
+    .bk .sub { font-size: 13.5px; color: var(--muted); margin: 0 0 6px; }
+    .code-row { display: grid; grid-template-columns: 4.6em minmax(0,1fr) auto; gap: 8px; align-items: center; padding: 9px 0; border-top: 1px dashed var(--sand); }
+    .code-row > span { font-size: 12.5px; color: var(--muted); font-weight: 800; }
+    .code-row code { font: 700 17px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent-dark); overflow-wrap: anywhere; }
+    .copy { min-height: 34px; min-width: 62px; border: 1px solid var(--teal); color: var(--teal); background: #fff; border-radius: 8px; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .copy:active { background: var(--teal-soft); }
+    .kv { display: grid; grid-template-columns: 4.6em 1fr; gap: 5px 8px; margin: 10px 0 0; font-size: 14px; }
+    .kv dt { color: var(--muted); font-weight: 700; }
+    .kv dd { margin: 0; }
+    .kv dd b { color: var(--ink); }
+    .kv a { color: var(--teal); font-weight: 700; }
+    .note-warn { border-left: 4px solid var(--warn-border); background: var(--warn-bg); border-radius: 0 8px 8px 0; padding: 9px 12px; font-size: 13.5px; margin: 12px 0 0; }
+    .note-warn a { color: #7a4300; font-weight: 800; }
+    .bk details { margin-top: 10px; border-top: 1px dashed var(--sand); padding-top: 8px; }
+    .bk summary { cursor: pointer; font-size: 13.5px; font-weight: 800; color: var(--teal); list-style: none; }
+    .bk summary::-webkit-details-marker { display: none; }
+    .bk summary::before { content: "\25B8  "; }
+    .bk details[open] summary::before { content: "\25BE  "; }
+    .bk details ol, .bk details ul { margin: 8px 0 0; padding-left: 20px; font-size: 13.5px; color: var(--muted); }
+    .bk details li { margin: 4px 0; }
+    .stay-line { display: grid; gap: 12px; }
+    .stay-line .bk { border-left: 5px solid var(--teal); margin-bottom: 0; }
+    .stay-line .bk.is-todo { border-left-color: var(--danger); }
+    .prep-list { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 14px; }
+    .prep-list li { padding: 6px 0; border-bottom: 1px dotted var(--sand); }
+    .prep-list label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; font-size: 14.5px; line-height: 1.5; }
+    .prep-list input { appearance: none; -webkit-appearance: none; flex: 0 0 22px; width: 22px; height: 22px; margin: 0; border: 2px solid #bfae9a; border-radius: 6px; background: #fff; position: relative; cursor: pointer; }
+    .prep-list input:checked { background: var(--teal); border-color: var(--teal); }
+    .prep-list input:checked::after { content: ""; position: absolute; left: 6px; top: 2px; width: 6px; height: 11px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(42deg); }
+    .prep-list input:checked + span { color: var(--muted); text-decoration: line-through; }
+    .prep-count { margin: 10px 0 0; font-size: 13px; color: var(--muted); font-weight: 700; }
+
+    .bar { position: fixed; top: auto; height: auto; left: 0; right: 0; bottom: 0; display: none; grid-template-columns: repeat(5, 1fr); background: rgba(255,255,255,.98); border-top: 1px solid var(--sand); box-shadow: 0 -4px 16px rgba(0,0,0,.07); z-index: 60; padding-bottom: env(safe-area-inset-bottom); }
+    .bar a { min-height: 56px; display: grid; place-content: center; text-align: center; font-size: 12px; line-height: 1.25; text-decoration: none; color: var(--teal-dark); font-weight: 800; }
+    .bar a i { font-style: normal; font-size: 19px; display: block; margin-bottom: 1px; }
+
+    @media (max-width: 720px) {
+      .bar { display: grid; }
+      body { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+      #dash { gap: 8px; }
+      #dash .v { font-size: 14.5px; }
+      #dash .wide .v { font-size: 16px; }
+      .prep-list { grid-template-columns: 1fr; }
+      .code-row code { font-size: 16px; }
+      .day-card.is-today { outline: 3px solid var(--accent); outline-offset: 2px; }
+    }
+
+    @media print {
+      .bar, #dash, .copy, .todo-bar { display: none !important; }
+      .bk { break-inside: avoid; box-shadow: none; }
+      .code-row code { font-size: 12.5pt; color: #000; }
+    }
+
     @media print {
       .no-print, nav, .filter-bar, .map-controls, .map-info-card, #jp-cards, #memo-pad, #toast { display: none !important; }
       body { background: #fff; }
@@ -549,16 +627,9 @@
     <div class="wrap">
       <div class="eyebrow">FUKUOKA · KARATSU · ITOSHIMA · YUFUIN · KOKURA · SHIMONOSEKI</div>
       <h1>福岡・九州北部 8 日 7 夜自駕行程</h1>
-      <p class="lead">
-        四位成人（同行有長者）、三個住宿基地、一部 8 人座自駕車。博多 3 晚 → 由布院 2 晚溫泉 → 小倉 2 晚 → 福岡機場。順時針環線零折返，全程貫徹「少樓梯、多坐低、唔趕路」原則。
-      </p>
-      <div class="badges">
-        <span class="badge">📅 2026.12.05 (六) – 12.12 (六)</span>
-        <span class="badge">✈️ 去 HB2386 08:40→13:00 / 回 HB309 13:45→16:50</span>
-        <span class="badge">🆔 Trip.com 1359049009324699 · PNR QB4E9E</span>
-        <span class="badge">🚗 Budget Serena 8人車（#140821738｜¥100,730｜含免責+ETC｜無雪胎）</span>
-        <span class="badge ok">🔥 已訂：12/9 啓修庵（#SE8880144）</span>
-        <span class="badge ok">🏠 已訂：12/10–12 小倉旅居（Airbnb HM54PX83S9）</span>
+      <div class="meta-line">
+        📅 2026.12.05（六）– 12.12（六）· 8 日 7 夜 · 4 成人（同行有長者）· 博多 3 晚 → 由布院 2 晚 → 小倉 2 晚
+      </div>
       </div>
     </div>
   </header>
@@ -566,9 +637,9 @@
   <!-- Sticky Navigation -->
   <nav class="no-print">
     <div class="wrap nav-inner">
-      <a href="#map-section">🗺️ 互動地圖</a>
-      <a href="#bases">🏨 基地與預訂</a>
       <a href="#itinerary" onclick="selectDay('all')">📋 逐日行程</a>
+      <a href="#book">🎫 預訂與確認</a>
+      <a href="#map-section">🗺️ 互動地圖</a>
       <a href="#mapcode-sheet">🚗 MapCode速查</a>
       <a href="#notices">⚠️ 注意事項</a>
       <a href="#jp-cards">🗣️ 指指點點日文卡</a>
@@ -579,10 +650,187 @@
 
   <main class="wrap">
 
-    <!-- 01 INTERACTIVE SVG MAP -->
-    <section id="map-section">
+    <!-- 一眼睇晒 -->
+    <section id="dash" aria-label="一眼睇晒">
+      <div><span class="k">倒數</span><span class="v" id="dash-count">—</span></div>
+      <a id="dash-theme-link" href="#day-1"><span class="k">主題</span><span class="v" id="dash-theme">Day 1 · 抵達福岡</span></a>
+      <div class="wide"><span class="k">下一步</span><span class="v" id="dash-next">去程 12/05（六）08:40 HB2386 香港 T2</span></div>
+      <a href="#bk-stay1"><span class="k">住宿</span><span class="v" id="dash-stay">首晚：Rakuten STAY 福岡薬院</span></a>
+      <a href="#bk-stay2" class="todo"><span class="k">要留意</span><span class="v" id="dash-watch">⚠️ 由布院確認信未收</span></a>
+      <a href="#sos" class="wide"><span class="k">求助</span><span class="v">📞 110 警察 / 119 救護</span></a>
+    </section>
+
+    <!-- 01 8-DAY ITINERARY -->
+    <section id="itinerary">
       <div class="sec-head">
         <span class="sec-num">01</span>
+        <h2>📋 逐日行程（Day 1 – Day 8）</h2>
+        <span class="sec-sub">點擊「📍 地圖定位」自動縮放地圖 · 附 Google Maps 及 MapCode</span>
+      </div>
+      <div id="itinerary-list"></div>
+    </section>
+
+    <!-- 02 BOOKINGS & CONFIRMATIONS -->
+    <section id="book">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2>🎫 預訂與確認</h2>
+        <span class="sec-sub">要出示嘅號碼全部集中呢度 · 一撳即複製</span>
+      </div>
+
+      <div class="todo-bar">
+        <strong>⚠️ 1 項要跟進：</strong>由布院「金鱗湖温泉宿 響」12/8–12/10 仍未收到確認信 →
+        <a href="#bk-stay2">去睇</a>
+      </div>
+
+      <!-- 機票 -->
+      <article class="bk" id="bk-flight">
+        <header><h3>✈️ 機票（一卡兩程）</h3><span class="chip ok">✓ 已確認</span></header>
+        <p class="when">12/05（六）08:40 香港 → 13:00 福岡</p>
+        <p class="sub">回程 12/12（六）13:45 福岡 → 16:50 香港 · 大灣區航空 · 經濟艙 · B737-800 · 無餐膳</p>
+        <div class="code-row"><span>PNR</span><code>QB4E9E</code><button class="copy" type="button">複製</button></div>
+        <div class="code-row"><span>訂單號</span><code>1359049009324699</code><button class="copy" type="button">複製</button></div>
+        <dl class="kv">
+          <dt>去程</dt><dd><b>HB2386</b> 香港 <b>T2</b> 08:40 → 福岡 <b>國際線航廈</b> 13:00</dd>
+          <dt>回程</dt><dd><b>HB309</b> 福岡 <b>國際線航廈</b> 13:45 → 香港 <b>T1</b> 16:50</dd>
+          <dt>行李</dt><dd>每人：隨身物品 1 件 + 手提行李 1 件（合計 ≤ 7 kg）· 託運 <b>20 kg</b></dd>
+          <dt>乘客</dt><dd>KAN CHON IN · CHONG SOK LENG · KAN HIO TONG · KAN IONG SAN</dd>
+        </dl>
+        <details>
+          <summary>網上登機窗口（唔好miss）</summary>
+          <ul>
+            <li>去程：12/4 08:40 – 12/5 <b>07:10</b>（香港時間）</li>
+            <li>回程：12/11 13:45 – 12/12 <b>12:15</b>（福岡時間）</li>
+            <li>無餐膳 → 上機前食飽，或自備乾糧（液體過關有限制）</li>
+          </ul>
+        </details>
+      </article>
+
+      <!-- 住宿 -->
+      <h3 class="group-h">🏨 住宿 3 段（按時間順序）</h3>
+      <div class="stay-line">
+
+        <article class="bk" id="bk-stay1">
+          <header><div><h3>博多 · Rakuten STAY 福岡薬院</h3></div><span class="chip ok">✓ 已確認</span></header>
+          <p class="when">12/05（六）15:00 後 入 → 12/08（二）10:00 前 退 · 3 晚</p>
+          <div class="code-row"><span>Agoda</span><code>1797778849</code><button class="copy" type="button">複製</button></div>
+          <dl class="kv">
+            <dt>入住</dt><dd><b>無人自助</b>：密碼鎖，入住前一日電郵發登錄連結＋門鎖密碼</dd>
+            <dt>地址</dt><dd>福岡市中央区白金 2-6-4</dd>
+            <dt>泊車</dt><dd>酒店無車位 → 隔籬 <b>タイムズ白金2丁目</b>（¥900／24h · 限高 2.1m · 38 位 · 唔可以預約）</dd>
+          </dl>
+          <details>
+            <summary>要留意（長者／泊車）</summary>
+            <ul>
+              <li>家庭房係雙層床 → 4 人可能 2 位瞓上格，訂房時問可否安排長者睡下格。</li>
+              <li>柳橋連合市場行 5–8 分鐘、天神 12 分鐘；博多駅 8 分鐘車。</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="bk is-todo" id="bk-stay2">
+          <header><div><h3>由布院 · 金鱗湖温泉宿 響</h3></div><span class="chip todo">⚠️ 未見確認信</span></header>
+          <p class="when">12/08（二）入 → 12/10（四）退 · 2 晚</p>
+          <dl class="kv">
+            <dt>要跟進</dt><dd><b>信箱未有確認信</b> → 出發前補存／打電話再確認一次（<a href="#prep">加入行前清單</a>）</dd>
+            <dt>型式</dt><dd>一棟貸 3LDK（2F 三間睡房、定員 7）· 素泊 · 私人源泉風呂 24 小時</dd>
+            <dt>地址</dt><dd>大分県由布市湯布院町川上 1628</dd>
+            <dt>泊車</dt><dd>免費 1 台（屋前車位）· 8 人車要同 host 確認尺寸</dd>
+          </dl>
+          <details>
+            <summary>要注意（煮食／長者）</summary>
+            <ul>
+              <li>禁止燒肉、牛扒、火鍋等濃煙煮法 → 特別清掃費 ¥50,000。</li>
+              <li>睡房喺 2 樓，長者要上落樓梯；廚房無調味料，補給去イオン湯布院店。</li>
+              <li>取消：5 日前免費，4 日前至當日 100%。</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="bk" id="bk-stay3">
+          <header><div><h3>小倉 · KOGANE STAY（58㎡ 包棟）</h3></div><span class="chip ok">✓ 已確認</span></header>
+          <p class="when">12/10（四）16:00 後 入 → 12/12（六）10:00 前 退 · 2 晚</p>
+          <div class="code-row"><span>Airbnb</span><code>HM54PX83S9</code><button class="copy" type="button">複製</button></div>
+          <dl class="kv">
+            <dt>入住</dt><dd>無櫃台自助 · 建築物 <b>2 樓整層</b></dd>
+            <dt>地址</dt><dd>北九州市小倉北区黄金 1-3-14</dd>
+            <dt>泊車</dt><dd><b>附 2 個免費車位</b>（唔使搵停車場）</dd>
+            <dt>MapCode</dt><dd>16 472 520*44</dd>
+          </dl>
+          <details>
+            <summary>要注意</summary>
+            <ul>
+              <li>2 樓整層 → 上樓梯，4 件大行李分兩轉；長者上落要扶手。</li>
+              <li>出發前確認 host 有冇發門鎖／鎖箱指示。</li>
+            </ul>
+          </details>
+        </article>
+
+      </div>
+
+      <!-- 租車 -->
+      <h3 class="group-h">🚗 租車</h3>
+      <article class="bk" id="bk-car">
+        <header><h3>Budget（Tabirai 預約）· Serena 同級 8 人車</h3><span class="chip ok">✓ 已確認</span></header>
+        <p class="when">12/05（六）14:00 取 → 12/12（六）11:00 還</p>
+        <div class="code-row"><span>預約號</span><code>140821738</code><button class="copy" type="button">複製</button></div>
+        <div class="code-row"><span>密碼</span><code>3f448155</code><button class="copy" type="button">複製</button></div>
+        <dl class="kv">
+          <dt>門市</dt><dd>福岡機場出發航站樓店 · 福岡県福岡市博多区榎田 2-7-3</dd>
+          <dt>電話</dt><dd><a href="tel:+81927105922">092-710-5922</a></dd>
+          <dt>車型</dt><dd>【禁煙車】Serena 同等級（WA · 8 人座）· 中文導航 · ETC 裝置＋卡 · 標準附加安全方案</dd>
+          <dt>費用</dt><dd><b>¥100,730</b> · 取車當日店鋪現場付款</dd>
+          <dt>自備</dt><dd><b>USB 連接線</b>（車機唔保證 CarPlay／Android Auto／藍牙）</dd>
+          <dt>必帶</dt><dd><b>國際駕駛執照正本＋護照</b>（缺一取唔到車）</dd>
+        </dl>
+        <p class="note-warn">❄️ <b>已確認無雪胎、無雪鏈、亦無 4WD 可換</b> → 山路結冰就唔入山 · <a href="#snow">睇三級應變方案</a></p>
+        <details>
+          <summary>取車 / 還車步驟</summary>
+          <ol>
+            <li>抵達國際線航廈 <b>1F 租車櫃檯</b>報到（已登記去程 HB2386）→ 接駁車約 5 分鐘到店。</li>
+            <li>出示護照＋國際駕照正本、預約號 140821738；交車前繞車拍片記錄花痕。</li>
+            <li>還車 12/12 11:00 同一間店 → 接駁送回國際線航廈（已登記回程 HB309）；ETC 卡要交回。</li>
+          </ol>
+        </details>
+      </article>
+
+      <!-- 晚餐 -->
+      <h3 class="group-h">🍽️ 已訂餐廳</h3>
+      <article class="bk" id="bk-dinner">
+        <header><h3>七輪炭火焼 啓修庵（由布院）</h3><span class="chip ok">✓ 已確認</span></header>
+        <p class="when">12/09（三）19:00 · 4 名 · 禁煙桌椅席</p>
+        <div class="code-row"><span>預約編號</span><code>SE8880144</code><button class="copy" type="button">複製</button></div>
+        <dl class="kv">
+          <dt>電話</dt><dd><a href="tel:+81977768533">0977-76-8533</a></dd>
+          <dt>地址</dt><dd>大分県由布市湯布院町川上 1542-1</dd>
+          <dt>位置</dt><dd>由布院住宿行幾分鐘就到</dd>
+        </dl>
+      </article>
+
+      <!-- 行前清單 -->
+      <h3 class="group-h" id="prep">✅ 行前清單</h3>
+      <article class="bk">
+        <header><h3>出發前帶齊（逐項剔）</h3><span class="chip">12/04 前完成</span></header>
+        <ul class="prep-list">
+          <li><label><input type="checkbox" data-prep="passport"><span>護照 ×4（有效期 6 個月以上）</span></label></li>
+          <li><label><input type="checkbox" data-prep="idp"><span>國際駕駛執照正本</span></label></li>
+          <li><label><input type="checkbox" data-prep="macau-licence"><span>澳門車牌正本</span></label></li>
+          <li><label><input type="checkbox" data-prep="vjw"><span>Visit Japan Web 入境 QR</span></label></li>
+          <li><label><input type="checkbox" data-prep="yufuin-confirm"><span>由布院確認信（補存）</span></label></li>
+          <li><label><input type="checkbox" data-prep="screenshots"><span>機票 PNR／租車號截圖（離線）</span></label></li>
+          <li><label><input type="checkbox" data-prep="esim"><span>eSIM／數據卡</span></label></li>
+          <li><label><input type="checkbox" data-prep="cash"><span>日圓現金（市場、小店）</span></label></li>
+          <li><label><input type="checkbox" data-prep="print"><span>本手冊列印本或離線存檔</span></label></li>
+          <li><label><input type="checkbox" data-prep="elder"><span>長者藥品、暖包、頸巾</span></label></li>
+        </ul>
+        <p class="prep-count" id="prep-count">已剔 0 / 10</p>
+      </article>
+    </section>
+
+    <!-- 03 INTERACTIVE SVG MAP -->
+    <section id="map-section">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
         <h2>🗺️ 北九州離線互動地圖</h2>
         <span class="sec-sub">100% 內置向量地圖 · 支援拖曳、縮放、按日篩選及點擊景點導航</span>
       </div>
@@ -703,78 +951,6 @@
       </div>
     </section>
 
-    <!-- 02 CORE BASES & CONFIRMED BOOKINGS -->
-    <section id="bases">
-      <div class="sec-head">
-        <span class="sec-num">02</span>
-        <h2>🏨 三大住宿基地與已確認預訂</h2>
-        <span class="sec-sub">順時針環線 · 零折返</span>
-      </div>
-
-      <div class="grid-2" style="margin-bottom:16px">
-        <div class="card">
-          <div class="base-label">FLIGHT · 去程 12/05（六）· 大灣區航空</div>
-          <div class="base-title">✈️ HB2386 香港 HKG → 福岡 FUK</div>
-          <ul class="flight-list">
-            <li><strong>08:40</strong> 香港國際機場 <strong>T2</strong> 出發</li>
-            <li><strong>13:00</strong> 抵達福岡機場 <strong>國際線航廈</strong></li>
-            <li>經濟艙 · 波音 737-800 · <strong>無餐膳</strong></li>
-            <li>網上登機：<strong>12/4 08:40 – 12/5 07:10</strong>（香港時間）</li>
-            <li>行李／人：隨身物品 1 件 + 手提行李 1 件（合計 ≤ 7 kg）· 託運 <strong>20 kg</strong></li>
-          </ul>
-        </div>
-        <div class="card">
-          <div class="base-label">FLIGHT · 回程 12/12（六）· 大灣區航空</div>
-          <div class="base-title">✈️ HB309 福岡 FUK → 香港 HKG</div>
-          <ul class="flight-list">
-            <li><strong>13:45</strong> 福岡機場 <strong>國際線航廈</strong> 出發</li>
-            <li><strong>16:50</strong> 抵達香港國際機場 <strong>T1</strong></li>
-            <li>經濟艙 · 波音 737-800 · <strong>無餐膳</strong></li>
-            <li>網上登機：<strong>12/11 13:45 – 12/12 12:15</strong>（福岡時間）</li>
-            <li>乘客 4 人：KAN CHON IN · CHONG SOK LENG · KAN HIO TONG · KAN IONG SAN</li>
-            <li>PNR <strong>QB4E9E</strong> · Trip.com 訂單 <strong>1359049009324699</strong></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="grid-3">
-        <div class="card">
-          <div class="base-label">BASE 01 · 博多（3 晚｜12/05–12/08）</div>
-          <div class="base-title">Rakuten STAY 福岡薬院</div>
-          <p class="base-desc">Agoda <strong>1797778849</strong>｜12/5 15:00 後入 → 12/8 10:00 前退（3 晚）。<strong>無人自助入住</strong>：密碼鎖，入住前一日電郵發登錄連結同門鎖密碼。無專用停車場，泊隔壁 <strong>タイムズ白金2丁目</strong>（¥900/24h，限高 2.1m，38 位）。</p>
-        </div>
-        <div class="card">
-          <div class="base-label">BASE 02 · 由布院（2 晚｜12/08–12/10）</div>
-          <div class="base-title">金鱗湖温泉宿 響（素泊）</div>
-          <p class="base-desc">一棟貸、私人源泉風呂、免費 1 車位。步行 1 分鐘到金鱗湖睇晨霧，行幾分鐘即達「啓修庵」。⚠️ 目前信箱<strong>未見確認信</strong> → 出發前補存並重新確認一次（12/8 入 – 12/10 退）。</p>
-        </div>
-        <div class="card">
-          <div class="base-label">BASE 03 · 小倉（2 晚｜12/10–12/12）✅ 已訂</div>
-          <div class="base-title">Kitakyushu 旅居 / KOGANE STAY（Airbnb · Host: Ushamy）</div>
-          <p class="base-desc">Airbnb 預訂編號 <strong>HM54PX83S9</strong>｜58㎡ 日式現代包棟 · 建築物 <strong>2 樓整層</strong> · 附 <strong>2 個免費車位</strong> · 無櫃台自助入住。<br>北九州市小倉北区黄金 1-3-14（1-chōme-3-14 Kogane）。入住 12/10 16:00、退房 12/12 10:00，4 名成人。MapCode <strong>16 472 520*44</strong>。串連小倉城、皿倉山夜景、週五唐戶市場、門司港；Day 8 09:00 出車直奔機場還車。</p>
-        </div>
-      </div>
-
-      <div class="callout">
-        <strong>✅ 已確認預訂備忘（機票 · 住宿 · 租車）：</strong><br>
-        ① <strong>機票：</strong>大灣區航空，Trip.com 訂單 <strong>1359049009324699</strong>，航空公司 PNR <strong>QB4E9E</strong>。網上登機：去程 12/4 08:40 – 12/5 07:10（香港時間）、回程 12/11 13:45 – 12/12 12:15（福岡時間）。<br>
-        ② <strong>住宿 3 段：</strong>博多 Rakuten STAY 福岡薬院（Agoda <strong>1797778849</strong>，無人自助、入住前一日電郵發登錄連結＋門鎖密碼）→ 由布院 金鱗湖温泉宿 響（⚠️ 信箱未見確認信，出發前補存）→ 小倉 Kitakyushu 旅居 / KOGANE STAY（Airbnb <strong>HM54PX83S9</strong>）。<br>
-        ③ <strong>租車：</strong>Budget 福岡機場出發航站樓店（Tabirai 預約 <strong>#140821738</strong>，密碼 <strong>3f448155</strong>，TEL 092-710-5922），Serena 同級 8 人車，12/5 14:00 取 → 12/12 11:00 還，連標準附加安全方案＋ETC 卡共 <strong>¥100,730 現場付款</strong>（<strong>已確認無雪胎／無雪鏈／無 4WD</strong>；車機唔保證 CarPlay／Android Auto／藍牙 → <strong>自備 USB 連接線</strong>）。<br>
-        ④ <strong>由布院 Day 5 晚餐：</strong><strong>七輪炭火焼 啓修庵</strong>，2026/12/09（三）<strong>19:00</strong>，4 名禁煙桌椅席，預約編號 <strong>SE8880144</strong>（電話 0977-76-8533｜大分県由布市湯布院町川上1542-1）。<br>
-        ⑤ <strong>取車必帶正本：</strong>國際駕駛執照＋護照（缺一取唔到車）；預約號同密碼截圖離線保存。
-      </div>
-    </section>
-
-    <!-- 03 8-DAY ITINERARY -->
-    <section id="itinerary">
-      <div class="sec-head">
-        <span class="sec-num">03</span>
-        <h2>📋 逐日行程（Day 1 – Day 8）</h2>
-        <span class="sec-sub">點擊「📍 地圖定位」自動縮放地圖 · 附 Google Maps 及 MapCode</span>
-      </div>
-      <div id="itinerary-list"></div>
-    </section>
-
     <!-- 04 MAPCODE QUICK REFERENCE -->
     <section id="mapcode-sheet">
       <div class="sec-head">
@@ -805,7 +981,7 @@
         <span class="sec-sub">冇雪胎應變 · 泊車限高 · 長者保暖 · 緊急電話</span>
       </div>
       <div class="grid-2">
-        <div class="notice-card warn">
+        <div class="notice-card warn" id="snow">
           <h3 class="notice-title">❄️ 冇雪胎三級應變方案（12/8–10 由布院段）</h3>
           <ul>
             <li><strong>Level 1（正常冇雪）：</strong>照常行大分自動車道，避開清晨 07:00 前及入夜後行山路。</li>
@@ -832,7 +1008,7 @@
           </ul>
         </div>
 
-        <div class="notice-card">
+        <div class="notice-card" id="sos">
           <h3 class="notice-title">📞 緊急聯絡電話（點擊直撥）</h3>
           <div class="tel-row urgent">
             <strong>日本報警 / 救護・火警</strong>
@@ -891,6 +1067,14 @@
     </section>
 
   </main>
+
+  <nav class="bar no-print" aria-label="快速跳轉">
+    <a href="#day-1" data-today><i>📋</i>今日</a>
+    <a href="#itinerary"><i>🗓️</i>行程</a>
+    <a href="#book"><i>🎫</i>預訂</a>
+    <a href="#map-section"><i>🗺️</i>地圖</a>
+    <a href="#sos"><i>📞</i>緊急</a>
+  </nav>
 
   <footer>
     福岡・九州北部 8 日 7 夜自駕行程（2026.12.05–12.12）｜100% 離線自包含手冊 · 祝旅途平安順遂 🚗✨
@@ -1266,7 +1450,7 @@
       const stateBar = activeDay === 'all' ? '' :
         `<div class="filter-state">👀 而家只顯示 Day ${dsel.day}（${dsel.date}）<button onclick="selectDay('all')">顯示全部 8 日</button></div>`;
       list.innerHTML = stateBar + days.map(d => `
-        <article class="day-card">
+        <article class="day-card" id="day-${d.day}" data-date="${d.date}">
           <div class="day-side" style="border-top:5px solid ${d.color}">
             <div>
               <div class="d-num">DAY ${d.day}</div>
@@ -1458,6 +1642,86 @@
     renderSvgMap();
     renderJpCards();
     initMemos();
+    // ===== v3：一撳複製 =====
+    document.addEventListener('click', async (e) => {
+      const b = e.target.closest('.copy');
+      if (!b) return;
+      const el = b.parentElement.querySelector('code');
+      const txt = (el.textContent || '').trim();
+      try {
+        await navigator.clipboard.writeText(txt);
+        b.textContent = '✓ 已複製';
+      } catch (err) {
+        const r = document.createRange(); r.selectNodeContents(el);
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        b.textContent = '長按複製';
+      }
+      setTimeout(() => { b.textContent = '複製'; }, 2000);
+    });
+
+    // ===== v3：行前清單（記住狀態） =====
+    (function initPrep() {
+      const KEY = 'fk2612-prep';
+      const boxes = [...document.querySelectorAll('[data-prep]')];
+      if (!boxes.length) return;
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
+      const countEl = document.getElementById('prep-count');
+      const sync = () => {
+        const n = boxes.filter(b => b.checked).length;
+        if (countEl) countEl.textContent = '已剔 ' + n + ' / ' + boxes.length;
+        try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(boxes.map(b => [b.dataset.prep, b.checked])))); } catch (e) {}
+      };
+      boxes.forEach(b => { b.checked = !!saved[b.dataset.prep]; });
+      sync();
+      boxes.forEach(b => b.addEventListener('change', sync));
+    })();
+
+    // ===== v3：一眼睇晒（倒數／今日／下一步） =====
+    (function initDash() {
+      const countEl = document.getElementById('dash-count');
+      if (!countEl) return;
+      const fmt = (dt) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(dt);
+      const todayStr = new URLSearchParams(location.search).get('date') || fmt(new Date());
+      const DAY = 86400000;
+      const t0 = Date.parse(todayStr + 'T00:00:00+09:00');
+      const s0 = Date.parse('2026-12-05T00:00:00+09:00');
+      const e0 = Date.parse('2026-12-12T00:00:00+09:00');
+      const diff = Math.round((s0 - t0) / DAY);
+      const dayNo = Math.round((t0 - s0) / DAY) + 1;
+      const inTrip = t0 >= s0 && t0 <= e0;
+
+      if (diff > 0) countEl.textContent = '仲有 ' + diff + ' 日出發';
+      else if (inTrip) countEl.textContent = '第 ' + dayNo + ' 日 / 共 8 日';
+      else countEl.textContent = '行程已完結';
+
+      if (typeof tripData === 'undefined' || !tripData.length) return;
+      const day = inTrip ? tripData.find(d => d.day === dayNo) : tripData[0];
+      if (!day) return;
+
+      const themeEl = document.getElementById('dash-theme');
+      const linkEl = document.getElementById('dash-theme-link');
+      const stayEl = document.getElementById('dash-stay');
+      const nextEl = document.getElementById('dash-next');
+      themeEl.textContent = (inTrip ? '今日 · ' : 'Day ' + day.day + ' · ') + day.title;
+      linkEl.setAttribute('href', '#day-' + day.day);
+
+      if (inTrip) {
+        stayEl.innerHTML = '今晚：' + day.stay;
+        const hm = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
+        const nxt = day.stops.find(s => /^\d{2}:\d{2}$/.test(s.time) && s.time > hm) || day.stops[day.stops.length - 1];
+        if (nxt) nextEl.textContent = nxt.time + ' ' + nxt.name;
+      }
+
+      const target = inTrip ? dayNo : 1;
+      if (inTrip) {
+        const card = document.getElementById('day-' + target);
+        if (card) card.classList.add('is-today');
+      }
+      const barToday = document.querySelector('.bar a[data-today]');
+      if (barToday) barToday.setAttribute('href', '#day-' + target);
+    })();
+
   </script>
 </body>
 </html>
