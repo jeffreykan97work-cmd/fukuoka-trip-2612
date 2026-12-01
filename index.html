@@ -527,6 +527,31 @@
     .flight-list li { margin: 3px 0; }
     .flight-list strong { color: var(--ink); }
 
+    /* ===== Tabs：選單換頁 ===== */
+    /* tab 版：手機 header 收細，慳首屏空間 */
+    @media (max-width: 720px) {
+      header { padding: 22px 0 18px; }
+      header .eyebrow { display: none; }
+      header h1 { font-size: 20px; margin: 0 0 6px; }
+      .meta-line { font-size: 12.5px; line-height: 1.55; margin: 0; }
+      nav .wrap.nav-inner { padding-top: 8px; padding-bottom: 8px; }
+    }
+    body.tab-ready main > section[data-panel] { display: none; }
+    body.tab-ready #dash:not(.is-active) { display: none; }
+    body.tab-ready main > section[data-panel].is-active { display: block; }
+    #tabbar { display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; scrollbar-width: none; }
+    #tabbar::-webkit-scrollbar { display: none; }
+    .tab { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; min-height: 38px; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--sand); background: #fff; color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .tab:hover { border-color: var(--teal); }
+    .tab.is-active { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .bar-tab { min-height: 56px; display: grid; place-content: center; text-align: center; font: inherit; font-size: 12px; line-height: 1.25; font-weight: 800; color: var(--teal-dark); background: transparent; border: 0; cursor: pointer; }
+    .bar-tab i { font-style: normal; font-size: 19px; display: block; margin-bottom: 1px; }
+    .bar-tab.is-active { color: var(--accent-dark); background: #fdf4ef; }
+    .bar a, .bar button { width: 100%; }
+    @media print {
+      body.tab-ready main > section[data-panel] { display: block !important; }
+    }
+
     /* ===== 日程表（週課表式時間格） ===== */
     .cal-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 8px; font-size: 13px; color: var(--muted); font-weight: 700; }
     .cal-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
@@ -621,6 +646,7 @@
     .bar { position: fixed; top: auto; height: auto; left: 0; right: 0; bottom: 0; display: none; grid-template-columns: repeat(5, 1fr); background: rgba(255,255,255,.98); border-top: 1px solid var(--sand); box-shadow: 0 -4px 16px rgba(0,0,0,.07); z-index: 60; padding-bottom: env(safe-area-inset-bottom); }
     .bar a { min-height: 56px; display: grid; place-content: center; text-align: center; font-size: 12px; line-height: 1.25; text-decoration: none; color: var(--teal-dark); font-weight: 800; }
     .bar a i { font-style: normal; font-size: 19px; display: block; margin-bottom: 1px; }
+    .bar-tab.is-active { box-shadow: inset 0 3px 0 var(--accent); }
 
     @media (max-width: 720px) {
       .bar { display: grid; }
@@ -673,24 +699,24 @@
   </header>
 
   <!-- Sticky Navigation -->
-  <nav class="no-print">
-    <div class="wrap nav-inner">
-      <a href="#calendar">📅 日程表</a>
-      <a href="#itinerary" onclick="selectDay('all')">📋 逐日行程</a>
-      <a href="#book">🎫 預訂與確認</a>
-      <a href="#map-section">🗺️ 互動地圖</a>
-      <a href="#mapcode-sheet">🚗 MapCode速查</a>
-      <a href="#notices">⚠️ 注意事項</a>
-      <a href="#jp-cards">🗣️ 指指點點日文卡</a>
-      <a href="#memo-pad">📝 備忘錄/手信</a>
-      <button class="print-btn" onclick="window.print()">🖨️ 列印 / 存 PDF</button>
+  <nav class="no-print" aria-label="主選單">
+    <div class="wrap nav-inner" id="tabbar">
+      <button class="tab" type="button" data-panel="cal">📅 日程表</button>
+      <button class="tab" type="button" data-panel="itin">📋 逐日行程</button>
+      <button class="tab" type="button" data-panel="book">🎫 預訂</button>
+      <button class="tab" type="button" data-panel="map">🗺️ 地圖</button>
+      <button class="tab" type="button" data-panel="mc">🚗 MapCode</button>
+      <button class="tab" type="button" data-panel="notice">⚠️ 須知</button>
+      <button class="tab" type="button" data-panel="jp">🗣️ 日文卡</button>
+      <button class="tab" type="button" data-panel="memo">📝 備忘</button>
+      <button class="print-btn" type="button" onclick="window.print()">🖨️ 列印</button>
     </div>
   </nav>
 
   <main class="wrap">
 
     <!-- 一眼睇晒 -->
-    <section id="dash" aria-label="一眼睇晒">
+    <section id="dash" aria-label="一眼睇晒" data-panel="cal">
       <div><span class="k">倒數</span><span class="v" id="dash-count">—</span></div>
       <a id="dash-theme-link" href="#day-1"><span class="k">主題</span><span class="v" id="dash-theme">Day 1 · 抵達福岡</span></a>
       <div class="wide"><span class="k">下一步</span><span class="v" id="dash-next">去程 12/05（六）08:40 HB2386 香港 T2</span></div>
@@ -700,7 +726,7 @@
     </section>
 
     <!-- 01 CALENDAR OVERVIEW (週課表式) -->
-    <section id="calendar">
+    <section id="calendar" data-panel="cal">
       <div class="sec-head">
         <span class="sec-num">01</span>
         <h2>📅 日程表 · 一圖睇哂</h2>
@@ -720,7 +746,7 @@
     </section>
 
     <!-- 02 8-DAY ITINERARY -->
-    <section id="itinerary">
+    <section id="itinerary" data-panel="itin">
       <div class="sec-head">
         <span class="sec-num">02</span>
         <h2>📋 逐日行程（Day 1 – Day 8）</h2>
@@ -730,7 +756,7 @@
     </section>
 
     <!-- 03 BOOKINGS & CONFIRMATIONS -->
-    <section id="book">
+    <section id="book" data-panel="book">
       <div class="sec-head">
         <span class="sec-num">03</span>
         <h2>🎫 預訂與確認</h2>
@@ -887,7 +913,7 @@
     </section>
 
     <!-- 04 INTERACTIVE SVG MAP -->
-    <section id="map-section">
+    <section id="map-section" data-panel="map">
       <div class="sec-head">
         <span class="sec-num">04</span>
         <h2>🗺️ 北九州離線互動地圖</h2>
@@ -1011,7 +1037,7 @@
     </section>
 
     <!-- 05 MAPCODE QUICK REFERENCE -->
-    <section id="mapcode-sheet">
+    <section id="mapcode-sheet" data-panel="mc">
       <div class="sec-head">
         <span class="sec-num">05</span>
         <h2>🚗 車機 MapCode 速查表</h2>
@@ -1033,7 +1059,7 @@
     </section>
 
     <!-- 05 IMPORTANT NOTICES -->
-    <section id="notices">
+    <section id="notices" data-panel="notice">
       <div class="sec-head">
         <span class="sec-num">06</span>
         <h2>⚠️ 注意事項</h2>
@@ -1093,7 +1119,7 @@
     </section>
 
     <!-- 06 POINT-AND-SHOW JAPANESE CARDS -->
-    <section id="jp-cards" class="no-print">
+    <section id="jp-cards" class="no-print" data-panel="jp">
       <div class="sec-head">
         <span class="sec-num">07</span>
         <h2>🗣️ 指指點點大字日文卡</h2>
@@ -1103,7 +1129,7 @@
     </section>
 
     <!-- 07 OFFLINE MEMO & SOUVENIR LIST -->
-    <section id="memo-pad" class="no-print">
+    <section id="memo-pad" class="no-print" data-panel="memo">
       <div class="sec-head">
         <span class="sec-num">08</span>
         <h2>📝 行程備忘錄／手信清單</h2>
@@ -1128,11 +1154,11 @@
   </main>
 
   <nav class="bar no-print" aria-label="快速跳轉">
-    <a href="#day-1" data-today><i>📋</i>今日</a>
-    <a href="#itinerary"><i>🗓️</i>行程</a>
-    <a href="#book"><i>🎫</i>預訂</a>
-    <a href="#map-section"><i>🗺️</i>地圖</a>
-    <a href="#sos"><i>📞</i>緊急</a>
+    <button class="bar-tab" type="button" data-panel="itin" data-today><i>📋</i>今日</button>
+    <button class="bar-tab" type="button" data-panel="cal"><i>📅</i>日程</button>
+    <button class="bar-tab" type="button" data-panel="book"><i>🎫</i>預訂</button>
+    <button class="bar-tab" type="button" data-panel="map"><i>🗺️</i>地圖</button>
+    <button class="bar-tab" type="button" data-panel="notice" data-sos><i>📞</i>緊急</button>
   </nav>
 
   <footer>
@@ -1702,6 +1728,72 @@
     renderJpCards();
     initMemos();
     renderCalendar();
+    // ===== Tabs：選單換頁（含頁內 anchor 自動切 tab） =====
+    (function initTabs() {
+      const panels = [...document.querySelectorAll('main > section[data-panel]')];
+      if (!panels.length) return;
+      const tabs = [...document.querySelectorAll('.tab, .bar-tab')];
+      const DEFAULT = 'cal';
+      const has = (id) => panels.some(p => p.dataset.panel === id);
+      document.body.classList.add('tab-ready');
+
+      function activate(id, opt) {
+        opt = opt || {};
+        if (!has(id)) id = DEFAULT;
+        panels.forEach(p => p.classList.toggle('is-active', p.dataset.panel === id));
+        tabs.forEach(t => t.classList.toggle('is-active', t.dataset.panel === id));
+        try { localStorage.setItem('fk2612-tab', id); } catch (e) {}
+        if (!opt.noScroll) window.scrollTo(0, 0);
+        if (!opt.noHash) { try { history.replaceState(null, '', '#' + id); } catch (e) {} }
+        if (id === 'map' && typeof renderSvgMap === 'function') { try { renderSvgMap(); } catch (e) {} }
+        if (id === 'itin' && typeof renderItinerary === 'function') { try { renderItinerary(); } catch (e) {} }
+        document.dispatchEvent(new CustomEvent('tabchange', { detail: { panel: id } }));
+      }
+      window.showPanel = activate;
+
+      tabs.forEach(t => t.addEventListener('click', () => {
+        const id = t.dataset.panel;
+        activate(id);
+        if (t.hasAttribute('data-today')) {
+          const card = document.querySelector('.day-card.is-today') || document.getElementById('day-1');
+          if (card) setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+        }
+        if (t.hasAttribute('data-sos')) {
+          const sos = document.getElementById('sos');
+          if (sos) setTimeout(() => sos.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+        }
+      }));
+
+      // 頁內 anchor（#day-3、#sos、#bk-car…）→ 先切去目標所屬 tab 再捲
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('a[href^="#"]');
+        if (!a) return;
+        const id = (a.getAttribute('href') || '').slice(1);
+        if (!id) return;
+        const el = document.getElementById(id);
+        if (!el) return;
+        const panel = el.closest('main > section[data-panel]');
+        if (!panel) return;
+        e.preventDefault();
+        activate(panel.dataset.panel, { noScroll: true, noHash: true });
+        setTimeout(() => {
+          const t2 = document.getElementById(id) || el;
+          if (t2) t2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 80);
+        try { history.replaceState(null, '', '#' + id); } catch (err) {}
+      }, true);
+
+      addEventListener('hashchange', () => {
+        const h = location.hash.replace('#', '');
+        if (has(h)) activate(h, { noScroll: true });
+      });
+
+      const h = location.hash.replace('#', '');
+      let saved = DEFAULT;
+      try { saved = localStorage.getItem('fk2612-tab') || DEFAULT; } catch (e) {}
+      activate(has(h) ? h : saved, { noScroll: true, noHash: true });
+    })();
+
     // ===== 日程表：週課表式（由 tripData 自動生成，單一真相來源） =====
     function renderCalendar() {
       const tbl = document.getElementById('cal');
