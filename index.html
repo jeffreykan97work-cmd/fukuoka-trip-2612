@@ -390,6 +390,13 @@
     tr:last-child td { border-bottom: none; }
     .mc-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; color: var(--accent); white-space: nowrap; }
 
+    /* keyvox 自助入住卡 */
+    .keyvox-box { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; margin: 12px 0 4px; padding: 14px; border: 1px dashed var(--warn-border); border-radius: 12px; background: var(--warn-bg); }
+    .keyvox-box img { width: 190px; height: auto; border-radius: 10px; border: 1px solid var(--sand); background: #fff; }
+    .keyvox-title { font-weight: 900; font-size: 14px; margin-bottom: 6px; }
+    .keyvox-warn { font-size: 12.5px; color: #8a5a12; margin: 8px 0 0; line-height: 1.65; max-width: 430px; }
+    @media print { .keyvox-box { break-inside: avoid; } }
+
     /* Live info（紅葉 × 天氣） */
     .wx-wet { background: #fff6f2; }
     .wx-wet td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
@@ -1006,6 +1013,14 @@
           <header><div><h3>小倉 · KOGANE STAY（58㎡ 包棟）</h3></div><span class="chip ok">✓ 已確認</span></header>
           <p class="when">12/10（四）16:00 後 入 → 12/12（六）10:00 前 退 · 2 晚</p>
           <div class="code-row"><span>Airbnb</span><code>HM54PX83S9</code><button class="copy" type="button">複製</button></div>
+          <div class="keyvox-box">
+            <div>
+              <div class="keyvox-title">🔑 自助入住電子鎖（keyvox）</div>
+              <div class="code-row"><span>PIN／暗証番号</span><code>417267</code><button class="copy" type="button">複製</button></div>
+              <p class="keyvox-warn">⚠️ 卡片標示：入住 <b>2026.12.12 15:50</b> → 退房 <b>2026.12.14 10:00</b>，同本頁行程（12/10 入、12/12 10:00 退、12/12 13:45 HB309 返港）<b>相差兩日</b>。到埗前要同 host 對清楚邊組日期為準。</p>
+            </div>
+            <img src="kogane-keyvox.jpeg" alt="KOGANE STAY keyvox 自助入住 QR code 及 PIN 417267">
+          </div>
           <dl class="kv">
             <dt>入住</dt><dd>無櫃台自助 · 建築物 <b>2 樓整層</b></dd>
             <dt>地址</dt><dd>北九州市小倉北区黄金 1-3-14</dd>
@@ -1016,7 +1031,8 @@
             <summary>要注意</summary>
             <ul>
               <li>2 樓整層 → 上樓梯，4 件大行李分兩轉；長者上落要扶手。</li>
-              <li>出發前確認 host 有冇發門鎖／鎖箱指示。</li>
+              <li>門鎖指示已收到：keyvox 電子鎖，PIN <b>417267</b>（見上卡；QR 到門口掃）。</li>
+              <li>⚠️ keyvox 卡上日期（12/12 入、12/14 退）同行程（12/10 入、12/12 退）唔一致 → 入住前一定要同 host 確認。</li>
             </ul>
           </details>
         </article>
